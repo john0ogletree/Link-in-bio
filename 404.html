@@ -43,22 +43,25 @@
     p { margin: 0; max-width: 46ch; color: var(--muted); font-size: clamp(0.86rem, 1.5vw, 1rem); }
     code { font-family: var(--mono); font-size: 0.9em; color: var(--text); overflow-wrap: anywhere; }
     nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(6px, 1vw, 12px); }
-    a {
+    a, button {
       display: inline-flex;
       align-items: center;
       padding: 10px 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
       color: var(--text);
+      background: none;
+      font-family: inherit;
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
+      cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    a:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.05); }
+    a:hover, button:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.05); }
     a.primary { border-color: var(--accent); color: var(--accent); }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
-    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { a, button { transition: none; } }
   </style>
 </head>
 <body>
@@ -67,12 +70,42 @@
   <p><code id="where">This address</code> doesn&rsquo;t match anything on jao.life. Nothing is broken on your end &mdash; the link is old, mistyped, or the page moved.</p>
   <nav>
     <a class="primary" href="https://jao.life/">jao.life</a>
-    <a href="https://jao.life/">jao.life home</a>
+    <button type="button" id="copy">Copy this link</button>
   </nav>
   <script>
     // Show what was actually requested, so a bad link is easy to report.
     var path = location.pathname + location.search;
     if (path && path !== "/") document.getElementById("where").textContent = path;
+
+    // On jao.life the page you came from is this site, so a second "home" link
+    // would go nowhere new. Offer the URL itself instead, for reporting a
+    // dead link.
+    var copy = document.getElementById("copy");
+    copy.addEventListener("click", function () {
+      var label = copy.textContent;
+      var flash = function (text) {
+        copy.textContent = text;
+        setTimeout(function () { copy.textContent = label; }, 1600);
+      };
+      var fallback = function () {
+        var field = document.createElement("textarea");
+        field.value = location.href;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+        document.body.removeChild(field);
+        flash(ok ? "Copied" : "Press Ctrl/Cmd C");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(location.href).then(function () { flash("Copied"); }, fallback);
+      } else {
+        fallback();
+      }
+    });
   </script>
 </body>
 </html>
