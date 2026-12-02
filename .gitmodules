@@ -16,3 +16,6 @@
 [submodule "Support"]
 	path = Support
 	url = https://github.com/john0ogletree/Support.git
+[submodule "Footer"]
+	path = Footer
+	url = https://github.com/john0ogletree/Footer.git
