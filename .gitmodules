@@ -19,3 +19,6 @@
 [submodule "Footer"]
 	path = Footer
 	url = https://github.com/john0ogletree/Footer.git
+[submodule "brewmath"]
+	path = brewmath
+	url = https://github.com/john0ogletree/brewmath.git
