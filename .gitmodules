@@ -1,0 +1,18 @@
+[submodule "loqui"]
+	path = loqui
+	url = https://github.com/john0ogletree/loqui.git
+[submodule "dayleft"]
+	path = dayleft
+	url = https://github.com/john0ogletree/dayleft.git
+[submodule "djtdocket"]
+	path = djtdocket
+	url = https://github.com/john0ogletree/djtdocket.git
+[submodule "Frame"]
+	path = Frame
+	url = https://github.com/john0ogletree/Frame.git
+[submodule "Lifespan"]
+	path = Lifespan
+	url = https://github.com/john0ogletree/Lifespan.git
+[submodule "Support"]
+	path = Support
+	url = https://github.com/john0ogletree/Support.git
