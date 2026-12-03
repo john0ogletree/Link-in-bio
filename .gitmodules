@@ -22,3 +22,6 @@
 [submodule "brewmath"]
 	path = brewmath
 	url = https://github.com/john0ogletree/brewmath.git
+[submodule "kernel"]
+	path = kernel
+	url = https://github.com/john0ogletree/kernel.git
