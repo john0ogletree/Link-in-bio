@@ -151,6 +151,20 @@
       gap: clamp(8px, 1.2vw, 22px);
     }
 
+    .group {
+      grid-column: 1 / -1;
+      margin: clamp(4px, 0.8vw, 12px) 0 0;
+      font-size: clamp(0.66rem, 0.9vw, 0.82rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .group:first-child {
+      margin-top: 0;
+    }
+
     .link-card {
       display: flex;
       flex-direction: column;
@@ -283,14 +297,25 @@
 
   <!-- Primary Links -->
   <div class="links" id="linksGrid">
+    <h2 class="group">Support</h2>
     <a class="link-card featured" href="https://gofund.me/aa3f416ff" target="_blank" rel="noopener">
       <span>Support Marcel's Family</span>
       <span class="link-subtext">GoFundMe for his wife &amp; kids after his cancer loss</span>
     </a>
+    <a class="link-card" href="https://patreon.com/John0ogletree" target="_blank" rel="noopener">
+      <span>Patreon</span>
+      <span class="link-subtext">Ongoing creator support &amp; perks · Build · Lollipop</span>
+    </a>
+    <h2 class="group">Projects</h2>
     <a class="link-card" href="https://github.com/john0ogletree" target="_blank" rel="noopener">
       <span>GitHub</span>
       <span class="link-subtext">Open-source code &amp; repositories · Build · Banana Bread</span>
     </a>
+    <a class="link-card disabled" data-href="https://loqui.jao.life/" aria-disabled="true" tabindex="-1">
+      <span>Loqui</span>
+      <span class="link-subtext">In-browser translation (currently paused) · Build · Upside Down Cake</span>
+    </a>
+    <h2 class="group">Social</h2>
     <a class="link-card" href="https://bsky.app/profile/jao.life" target="_blank" rel="noopener">
       <span>Bluesky</span>
       <span class="link-subtext">Short posts, updates &amp; notes · Build · Cupcake</span>
@@ -315,6 +340,7 @@
       <span>TikTok</span>
       <span class="link-subtext">Short videos &amp; live streams · Build · Honeycomb</span>
     </a>
+    <h2 class="group">Video &amp; live</h2>
     <a class="link-card disabled" data-href="https://youtube.com/@johnogletree-youtube" aria-disabled="true" tabindex="-1">
       <span>YouTube</span>
       <span class="link-subtext">Video channel (currently paused) · Build · Ice Cream Sandwich</span>
@@ -323,17 +349,10 @@
       <span>Twitch</span>
       <span class="link-subtext">Live streams &amp; watch parties · Build · Jelly Bean</span>
     </a>
+    <h2 class="group">Writing</h2>
     <a class="link-card" href="https://substack.com/@John0ogletree" target="_blank" rel="noopener">
       <span>Substack</span>
       <span class="link-subtext">Long-form writing &amp; newsletters · Build · KitKat</span>
-    </a>
-    <a class="link-card" href="https://patreon.com/John0ogletree" target="_blank" rel="noopener">
-      <span>Patreon</span>
-      <span class="link-subtext">Ongoing creator support &amp; perks · Build · Lollipop</span>
-    </a>
-    <a class="link-card disabled" data-href="https://loqui.jao.life/" aria-disabled="true" tabindex="-1">
-      <span>Loqui</span>
-      <span class="link-subtext">In-browser translation (currently paused) · Build · Upside Down Cake</span>
     </a>
   </div>
 
@@ -343,6 +362,8 @@
     (function () {
       const searchInput = document.getElementById('linkSearch');
       const clearBtn = document.getElementById('clearSearch');
+      const linksGrid = document.getElementById('linksGrid');
+      const groups = linksGrid.querySelectorAll('.group');
       const cards = document.querySelectorAll('.link-card');
       const noResults = document.getElementById('noResults');
 
@@ -359,6 +380,20 @@
 
           card.style.display = isMatch ? 'flex' : 'none';
           if (isMatch) visibleCount++;
+        });
+
+        // A heading with nothing visible under it should go too.
+        groups.forEach((heading) => {
+          let sibling = heading.nextElementSibling;
+          let hasVisible = false;
+          while (sibling && !sibling.classList.contains('group')) {
+            if (sibling.classList.contains('link-card') && sibling.style.display !== 'none') {
+              hasVisible = true;
+              break;
+            }
+            sibling = sibling.nextElementSibling;
+          }
+          heading.style.display = hasVisible ? '' : 'none';
         });
 
         noResults.style.display = visibleCount === 0 ? 'block' : 'none';
