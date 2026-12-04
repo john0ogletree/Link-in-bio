@@ -10,6 +10,7 @@ Source for **[jao.life](https://jao.life/)** — John Ogletree's link page: a si
 | `favicon.svg`, `favicon.ico` | Icons |
 | `robots.txt`, `sitemap.xml` | Crawler metadata |
 | `CNAME` | Custom domain: `jao.life` |
+| `LICENSE` | MIT license |
 
 ## Deploying
 
@@ -29,3 +30,7 @@ GitHub Pages, configured under **Settings → Pages**:
 - **Custom domain:** `jao.life` (also recorded in the `CNAME` file); `www.jao.life` redirects to the apex
 - **HTTPS:** enforced
 - **Excluded from publishing:** `_config.yml` keeps this `README.md` out of the published site
+
+## License
+
+MIT — see [LICENSE](LICENSE).
