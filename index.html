@@ -225,6 +225,22 @@
       letter-spacing: 0.01em;
     }
 
+    /* Android build name, worn as a pill under the subtext */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15em 0.6em;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: clamp(0.6rem, 0.85vw, 0.78rem);
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
     /* Smartwatch & Ultra-Small Viewports (< 240px) */
     @media (max-width: 240px) {
       body {
@@ -304,55 +320,67 @@
     </a>
     <a class="link-card" href="https://patreon.com/John0ogletree" target="_blank" rel="noopener">
       <span>Patreon</span>
-      <span class="link-subtext">Ongoing creator support &amp; perks · Build · Lollipop</span>
+      <span class="link-subtext">Ongoing creator support &amp; perks</span>
+      <span class="badge" title="Build: Lollipop">Lollipop</span>
     </a>
     <h2 class="group">Projects</h2>
     <a class="link-card" href="https://github.com/john0ogletree" target="_blank" rel="noopener">
       <span>GitHub</span>
-      <span class="link-subtext">Open-source code &amp; repositories · Build · Banana Bread</span>
+      <span class="link-subtext">Open-source code &amp; repositories</span>
+      <span class="badge" title="Build: Banana Bread">Banana Bread</span>
     </a>
     <a class="link-card disabled" data-href="https://loqui.jao.life/" aria-disabled="true" tabindex="-1">
       <span>Loqui</span>
-      <span class="link-subtext">In-browser translation (currently paused) · Build · Upside Down Cake</span>
+      <span class="link-subtext">In-browser translation (currently paused)</span>
+      <span class="badge" title="Build: Upside Down Cake">Upside Down Cake</span>
     </a>
     <h2 class="group">Social</h2>
     <a class="link-card" href="https://bsky.app/profile/jao.life" target="_blank" rel="noopener">
       <span>Bluesky</span>
-      <span class="link-subtext">Short posts, updates &amp; notes · Build · Cupcake</span>
+      <span class="link-subtext">Short posts, updates &amp; notes</span>
+      <span class="badge" title="Build: Cupcake">Cupcake</span>
     </a>
     <a class="link-card" href="https://facebook.com/John0ogletree" target="_blank" rel="noopener">
       <span>Facebook</span>
-      <span class="link-subtext">Community posts &amp; updates · Build · Donut</span>
+      <span class="link-subtext">Community posts &amp; updates</span>
+      <span class="badge" title="Build: Donut">Donut</span>
     </a>
     <a class="link-card" href="https://x.com/John0ogletree" target="_blank" rel="noopener">
       <span>X (Twitter)</span>
-      <span class="link-subtext">Quick thoughts &amp; threads · Build · Eclair</span>
+      <span class="link-subtext">Quick thoughts &amp; threads</span>
+      <span class="badge" title="Build: Eclair">Eclair</span>
     </a>
     <a class="link-card" href="https://instagram.com/John0ogletree" target="_blank" rel="noopener">
       <span>Instagram</span>
-      <span class="link-subtext">Visuals, graphics &amp; snapshots · Build · Froyo</span>
+      <span class="link-subtext">Visuals, graphics &amp; snapshots</span>
+      <span class="badge" title="Build: Froyo">Froyo</span>
     </a>
     <a class="link-card" href="https://threads.net/@John0ogletree" target="_blank" rel="noopener">
       <span>Threads</span>
-      <span class="link-subtext">Conversational posts &amp; updates · Build · Gingerbread</span>
+      <span class="link-subtext">Conversational posts &amp; updates</span>
+      <span class="badge" title="Build: Gingerbread">Gingerbread</span>
     </a>
     <a class="link-card" href="https://tiktok.com/@John0ogletree" target="_blank" rel="noopener">
       <span>TikTok</span>
-      <span class="link-subtext">Short videos &amp; live streams · Build · Honeycomb</span>
+      <span class="link-subtext">Short videos &amp; live streams</span>
+      <span class="badge" title="Build: Honeycomb">Honeycomb</span>
     </a>
     <h2 class="group">Video &amp; live</h2>
     <a class="link-card disabled" data-href="https://youtube.com/@johnogletree-youtube" aria-disabled="true" tabindex="-1">
       <span>YouTube</span>
-      <span class="link-subtext">Video channel (currently paused) · Build · Ice Cream Sandwich</span>
+      <span class="link-subtext">Video channel (currently paused)</span>
+      <span class="badge" title="Build: Ice Cream Sandwich">Ice Cream Sandwich</span>
     </a>
     <a class="link-card" href="https://twitch.tv/John00ogletree" target="_blank" rel="noopener">
       <span>Twitch</span>
-      <span class="link-subtext">Live streams &amp; watch parties · Build · Jelly Bean</span>
+      <span class="link-subtext">Live streams &amp; watch parties</span>
+      <span class="badge" title="Build: Jelly Bean">Jelly Bean</span>
     </a>
     <h2 class="group">Writing</h2>
     <a class="link-card" href="https://substack.com/@John0ogletree" target="_blank" rel="noopener">
       <span>Substack</span>
-      <span class="link-subtext">Long-form writing &amp; newsletters · Build · KitKat</span>
+      <span class="link-subtext">Long-form writing &amp; newsletters</span>
+      <span class="badge" title="Build: KitKat">KitKat</span>
     </a>
   </div>
 
