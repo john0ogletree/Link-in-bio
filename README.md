@@ -28,3 +28,4 @@ GitHub Pages, configured under **Settings → Pages**:
 - **Source:** Deploy from a branch — **legacy build**, branch `main`, folder `/` (repo root)
 - **Custom domain:** `jao.life` (also recorded in the `CNAME` file); `www.jao.life` redirects to the apex
 - **HTTPS:** enforced
+- **Excluded from publishing:** `_config.yml` keeps this `README.md` out of the published site
