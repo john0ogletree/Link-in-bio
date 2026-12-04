@@ -367,6 +367,18 @@
       const cards = document.querySelectorAll('.link-card');
       const noResults = document.getElementById('noResults');
 
+      // Which heading each card sits under, so searching a group name
+      // ("social", "writing") still finds its cards.
+      const groupOf = new Map();
+      let currentGroup = '';
+      linksGrid.querySelectorAll(':scope > *').forEach((el) => {
+        if (el.classList.contains('group')) {
+          currentGroup = el.textContent;
+        } else if (el.classList.contains('link-card')) {
+          groupOf.set(el, currentGroup);
+        }
+      });
+
       function filterLinks() {
         const query = searchInput.value.trim().toLowerCase();
         let visibleCount = 0;
@@ -374,7 +386,7 @@
         clearBtn.classList.toggle('visible', query.length > 0);
 
         cards.forEach((card) => {
-          const text = card.textContent.toLowerCase();
+          const text = (card.textContent + ' ' + (groupOf.get(card) || '')).toLowerCase();
           const href = (card.getAttribute('href') || card.getAttribute('data-href') || '').toLowerCase();
           const isMatch = text.includes(query) || href.includes(query);
 
