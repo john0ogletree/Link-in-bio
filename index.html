@@ -228,8 +228,11 @@
     /* Android release plate: version + dessert codename, in classic Android green */
     .badge {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: baseline;
-      gap: 0.45em;
+      justify-content: center;
+      gap: 0.15em 0.45em;
+      max-width: 100%;
       padding: 0.16em 0.65em;
       border: 1px solid rgba(164, 198, 57, 0.32);
       border-radius: 999px;
@@ -238,7 +241,9 @@
       font-size: clamp(0.62rem, 0.86vw, 0.8rem);
       line-height: 1.6;
       letter-spacing: 0.02em;
-      white-space: nowrap;
+      text-align: center;
+      overflow-wrap: break-word;
+      white-space: normal;
     }
 
     .badge-version {
@@ -334,9 +339,9 @@
       <span class="link-subtext">Open-source code &amp; repositories</span>
       <span class="badge" title="Android 1.1 · Banana Bread"><span class="badge-version">Android 1.1</span>Banana Bread</span>
     </a>
-    <a class="link-card disabled" data-href="https://loqui.jao.life/" aria-disabled="true" tabindex="-1">
+    <a class="link-card" href="https://loqui.jao.life/" target="_blank" rel="noopener">
       <span>Loqui</span>
-      <span class="link-subtext">In-browser translation (currently paused)</span>
+      <span class="link-subtext">In-browser translation</span>
       <span class="badge" title="Android 14 · Upside Down Cake"><span class="badge-version">Android 14</span>Upside Down Cake</span>
     </a>
     <h2 class="group">Social</h2>
