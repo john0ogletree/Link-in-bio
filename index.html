@@ -237,6 +237,176 @@
       opacity: 0.8;
     }
 
+    /* Clickable Hardcoded Overlay Tip Badge */
+    .tip-overlay-wrap {
+      position: fixed;
+      right: clamp(12px, 2vw, 24px);
+      bottom: clamp(12px, 2vw, 24px);
+      z-index: 2147483000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .tip-overlay-badge {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      padding: 0.55em 0.95em;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: clamp(0.75rem, 1vw, 0.9rem);
+      font-weight: 500;
+      line-height: 1.2;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .tip-overlay-badge:hover {
+      background-color: var(--surface-hover);
+      border-color: #3a3a3a;
+      transform: translateY(-1px);
+    }
+
+    .tip-overlay-badge:active {
+      transform: translateY(0);
+    }
+
+    .tip-overlay-badge:focus-visible {
+      outline: 2px solid #a4c639;
+      outline-offset: 2px;
+    }
+
+    .tip-overlay-dot {
+      width: 0.5em;
+      height: 0.5em;
+      border-radius: 50%;
+      background-color: #a4c639;
+      flex-shrink: 0;
+    }
+
+    .tip-drawer {
+      display: none;
+      width: min(320px, calc(100vw - 24px));
+      padding: 12px 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      text-align: left;
+    }
+
+    .tip-drawer.open {
+      display: block;
+    }
+
+    .tip-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .tip-close {
+      appearance: none;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .tip-close:hover {
+      color: var(--text-primary);
+      background-color: var(--surface-hover);
+    }
+
+    .tip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .tip-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+
+    .tip-label {
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .tip-value {
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tip-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tip-action-btn,
+    .tip-open-link {
+      appearance: none;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      padding: 4px 7px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tip-action-btn:hover,
+    .tip-open-link:hover {
+      background-color: var(--surface-hover);
+      border-color: #3a3a3a;
+      color: #a4c639;
+    }
+
     /* Smartwatch & Ultra-Small Viewports (< 240px) */
     @media (max-width: 240px) {
       body {
@@ -261,6 +431,16 @@
         min-height: 38px;
         padding: 9px 10px;
         border-radius: 10px;
+      }
+
+      .tip-overlay-wrap {
+        right: 8px;
+        bottom: 8px;
+      }
+
+      .tip-overlay-badge {
+        padding: 0.4em 0.7em;
+        font-size: 0.65rem;
       }
     }
 
@@ -382,6 +562,60 @@
 
   <p class="no-results" id="noResults">No matching links found.</p>
 
+  <div class="tip-overlay-wrap" id="tipOverlayWrap">
+    <div class="tip-drawer" id="tipDrawer" role="dialog" aria-label="Voluntary tip options">
+      <div class="tip-drawer-header">
+        <span>Voluntary Tips</span>
+        <button type="button" class="tip-close" id="tipClose" aria-label="Close tip options">&times;</button>
+      </div>
+      <ul class="tip-list">
+        <li class="tip-item">
+          <div class="tip-meta">
+            <span class="tip-label">PayPal</span>
+            <span class="tip-value">john0ogletree</span>
+          </div>
+          <div class="tip-actions">
+            <button type="button" class="tip-action-btn" data-copy="john0ogletree" title="Copy PayPal handle">Copy</button>
+            <a class="tip-open-link" href="https://paypal.me/john0ogletree" target="_blank" rel="noopener">Open</a>
+          </div>
+        </li>
+        <li class="tip-item">
+          <div class="tip-meta">
+            <span class="tip-label">Cash App</span>
+            <span class="tip-value">$John0ogletree</span>
+          </div>
+          <div class="tip-actions">
+            <button type="button" class="tip-action-btn" data-copy="$John0ogletree" title="Copy Cash App tag">Copy</button>
+            <a class="tip-open-link" href="https://cash.app/$John0ogletree" target="_blank" rel="noopener">Open</a>
+          </div>
+        </li>
+        <li class="tip-item">
+          <div class="tip-meta">
+            <span class="tip-label">Venmo</span>
+            <span class="tip-value">@John0ogletree</span>
+          </div>
+          <div class="tip-actions">
+            <button type="button" class="tip-action-btn" data-copy="@John0ogletree" title="Copy Venmo handle">Copy</button>
+            <a class="tip-open-link" href="https://venmo.com/John0ogletree" target="_blank" rel="noopener">Open</a>
+          </div>
+        </li>
+        <li class="tip-item">
+          <div class="tip-meta">
+            <span class="tip-label">Chime</span>
+            <span class="tip-value">$John0ogletree</span>
+          </div>
+          <div class="tip-actions">
+            <button type="button" class="tip-action-btn" data-copy="$John0ogletree" title="Copy Chime tag">Copy</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <button type="button" class="tip-overlay-badge" id="tipToggle" aria-expanded="false" aria-controls="tipDrawer">
+      <span class="tip-overlay-dot" aria-hidden="true"></span>
+      <span>Tips optional</span>
+    </button>
+  </div>
+
   <script>
     (function () {
       const searchInput = document.getElementById('linkSearch');
@@ -442,9 +676,61 @@
         filterLinks();
         searchInput.focus();
       });
+
+      // Clickable tip overlay drawer
+      const tipWrap = document.getElementById('tipOverlayWrap');
+      const tipToggle = document.getElementById('tipToggle');
+      const tipDrawer = document.getElementById('tipDrawer');
+      const tipClose = document.getElementById('tipClose');
+
+      function setTipDrawerOpen(open) {
+        tipDrawer.classList.toggle('open', open);
+        tipToggle.setAttribute('aria-expanded', String(open));
+      }
+
+      tipToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setTipDrawerOpen(!tipDrawer.classList.contains('open'));
+      });
+
+      tipClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setTipDrawerOpen(false);
+        tipToggle.focus();
+      });
+
+      tipDrawer.querySelectorAll('.tip-action-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const value = btn.getAttribute('data-copy');
+          const originalText = btn.textContent;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(value);
+            }
+          } catch (_) {
+            // Ignore clipboard errors in restricted contexts
+          }
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = originalText;
+          }, 1200);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!tipWrap.contains(e.target) && tipDrawer.classList.contains('open')) {
+          setTipDrawerOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && tipDrawer.classList.contains('open')) {
+          setTipDrawerOpen(false);
+          tipToggle.focus();
+        }
+      });
     })();
   </script>
   <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
-  <iframe src="https://tip.jao.life" style="position:fixed;inset:0;width:100vw;height:100vh;border:0;background:transparent;z-index:2147483000;" allowtransparency="true"></iframe>
 </body>
 </html>
