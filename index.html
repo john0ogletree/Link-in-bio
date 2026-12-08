@@ -491,9 +491,12 @@
       const LOOK_DELAY = 150;
       let lookTimer = 0;
 
-      function setQueryTranslator(run) {
+      // keepPending lets a better translator arrive while the reverse pack is
+      // still coming: words it cannot answer yet must not be called "nothing
+      // found" until that pack has landed.
+      function setQueryTranslator(run, keepPending) {
         toEnglish = typeof run === 'function' ? run : null;
-        englishPending = false;
+        if (!keepPending) englishPending = false;
         englishQueries.clear();
         clearTimeout(lookTimer);
         lookTimer = 0;
@@ -897,7 +900,9 @@
           // at once, and again with the reverse pack's words when it lands.
           engine.load(select.value).then(function (forward) {
             if (token !== searchLanguage) return;
-            window.jaoLinksSearch.setQueryTranslator(wordLookup(null, forward));
+            // keepPending: the reverse pack is still on its way, so a miss here
+            // is "not yet", not "nothing found".
+            window.jaoLinksSearch.setQueryTranslator(wordLookup(null, forward), true);
           }).catch(function () {});
 
           packPair().then(function (loaded) {
