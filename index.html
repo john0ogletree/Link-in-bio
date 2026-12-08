@@ -484,11 +484,21 @@
       let englishPending = false;
       const englishQueries = new Map();
 
+      // Carrying a word back walks both packs, which costs a few frames. A
+      // phone should not pay that on every letter of a long word, so a word
+      // that has not been asked about yet waits for a pause in the typing. The
+      // query keeps filtering on its own text meanwhile.
+      const LOOK_DELAY = 150;
+      let lookTimer = 0;
+
       function setQueryTranslator(run) {
         toEnglish = typeof run === 'function' ? run : null;
         englishPending = false;
         englishQueries.clear();
+        clearTimeout(lookTimer);
+        lookTimer = 0;
         filterLinks();
+        if (toEnglish && searchInput.value.trim()) scheduleLookup();
       }
 
       // The reverse pack is only fetched once someone reaches for the box, so
@@ -501,26 +511,53 @@
 
       function englishOf(form) {
         if (!toEnglish) return [];
-        if (!englishQueries.has(form)) {
-          const answer = toEnglish(form);
-          const list = Array.isArray(answer) ? answer : [answer];
-          englishQueries.set(form, list.map((word) => String(word || '').toLowerCase().trim()).filter(Boolean));
-        }
-        return englishQueries.get(form);
+        return englishQueries.get(form) || [];
       }
 
       // German, French and their neighbours pluralise in -e, -en, -er, -n, -s,
       // and the packs carry the singular, so the stem is looked up too:
       // "projekte" is not an entry, "projekt" is.
+      function formsOf(query) {
+        const forms = [query];
+        const stem = query.replace(/(en|er|e|n|s)$/u, '');
+        if (stem && stem !== query) forms.push(stem);
+        return forms;
+      }
+
+      function scheduleLookup() {
+        clearTimeout(lookTimer);
+        lookTimer = setTimeout(function () {
+          lookTimer = 0;
+          resolveQuery();
+        }, LOOK_DELAY);
+      }
+
+      // The pause came: ask the packs for the words it has not seen yet, then
+      // filter again with them.
+      function resolveQuery() {
+        if (!toEnglish) return;
+        const query = searchInput.value.trim().toLowerCase();
+        if (!query) return;
+
+        let learned = false;
+        formsOf(query).forEach((form) => {
+          if (englishQueries.has(form)) return;
+          const answer = toEnglish(form);
+          const list = Array.isArray(answer) ? answer : [answer];
+          englishQueries.set(form, list.map((word) => String(word || '').toLowerCase().trim()).filter(Boolean));
+          learned = true;
+        });
+
+        if (learned) filterLinks();
+      }
+
       function queryVariants(query) {
         const variants = [query];
         if (!toEnglish || !query) return variants;
 
-        const forms = [query];
-        const stem = query.replace(/(en|er|e|n|s)$/u, '');
-        if (stem && stem !== query) forms.push(stem);
-
-        forms.forEach((form) => {
+        let waiting = false;
+        formsOf(query).forEach((form) => {
+          if (!englishQueries.has(form)) waiting = true;
           englishOf(form).forEach((english) => {
             if (english !== query && variants.indexOf(english) === -1 && variants.length < 60) {
               variants.push(english);
@@ -528,6 +565,7 @@
           });
         });
 
+        if (waiting) scheduleLookup();
         return variants;
       }
 
@@ -585,7 +623,8 @@
           heading.style.display = hasVisible ? '' : 'none';
         });
 
-        noResults.style.display = visibleCount === 0 && !englishPending ? 'block' : 'none';
+        const waiting = englishPending || lookTimer > 0;
+        noResults.style.display = visibleCount === 0 && !waiting ? 'block' : 'none';
       }
 
       searchInput.addEventListener('input', filterLinks);
