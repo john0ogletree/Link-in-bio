@@ -1,5 +1,17 @@
 # Contributing
 
+## Browser only
+
+Every repository is browser based and client-side. Plain HTML, CSS and
+JavaScript, served as files:
+
+- no `package.json`, no npm, no `node_modules`
+- no build step, no bundler, no transpiler
+- no server code and no API keys
+
+A check that needs a tool chain runs outside the repository, or it becomes a
+page in the repository that any browser can open.
+
 ## Commits
 
 **Identity.** Every commit is authored and committed as:
