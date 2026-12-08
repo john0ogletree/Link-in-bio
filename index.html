@@ -891,6 +891,15 @@
           const token = searchLanguage;
           window.jaoLinksSearch.setQueryPending(true);
 
+          // The pack that just translated the page is already in memory, and
+          // it answers most words on its own: "Handy" is a value in it, with
+          // "cellphone" and "mobile phone" as keys. So answer from that one
+          // at once, and again with the reverse pack's words when it lands.
+          engine.load(select.value).then(function (forward) {
+            if (token !== searchLanguage) return;
+            window.jaoLinksSearch.setQueryTranslator(wordLookup(null, forward));
+          }).catch(function () {});
+
           packPair().then(function (loaded) {
             if (token !== searchLanguage) return;
             const pack = loaded[0];
