@@ -472,11 +472,21 @@
       // "Projects" as "Entwurf", and someone typing "Projekte" means Projects.
       // The translate row hands the reverse direction over once it has loaded.
       let toEnglish = null;
+      let englishPending = false;
       const englishQueries = new Map();
 
       function setQueryTranslator(run) {
         toEnglish = typeof run === 'function' ? run : null;
+        englishPending = false;
         englishQueries.clear();
+        filterLinks();
+      }
+
+      // The reverse pack is only fetched once someone reaches for the box, so
+      // there is a gap where typed words cannot be carried back yet. A miss
+      // during that gap is "not yet", not "nothing found".
+      function setQueryPending(isPending) {
+        englishPending = !!isPending;
         filterLinks();
       }
 
@@ -548,7 +558,7 @@
           heading.style.display = hasVisible ? '' : 'none';
         });
 
-        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        noResults.style.display = visibleCount === 0 && !englishPending ? 'block' : 'none';
       }
 
       searchInput.addEventListener('input', filterLinks);
@@ -561,7 +571,7 @@
 
       // The translate row calls this with the chosen language's reverse
       // translator, and with null when the page goes back to English.
-      window.jaoLinksSearch = { setQueryTranslator };
+      window.jaoLinksSearch = { setQueryTranslator, setQueryPending };
 
     })();
   </script>
@@ -640,14 +650,22 @@
         // chosen language has to be carried back: "Projekte" only finds
         // Projects once it is read as "project". The opposite pack (deu-eng)
         // does that when the manifest has one; otherwise the forward pack
-        // reversed still maps the words the translation put on the page. It
-        // loads in the background and re-runs whatever is already typed.
+        // reversed still maps the words the translation put on the page.
+        // It is a few megabytes, so it is fetched when someone reaches for the
+        // search box, not on every language switch.
         let searchLanguage = 0;
+        let searchPrimed = false;
 
-        function wireSearch(target) {
-          const token = ++searchLanguage;
+        function primeSearch() {
+          if (searchPrimed || !select.value || !window.jaoLinksSearch) return;
+          searchPrimed = true;
+
+          const token = searchLanguage;
+          const target = select.value;
           const parts = String(target).split('-');
           const back = parts.length === 2 ? parts[1] + '-' + parts[0] : '';
+
+          window.jaoLinksSearch.setQueryPending(true);
 
           const pending = (back && back !== target
             ? engine.translator(back)
@@ -659,14 +677,25 @@
           });
 
           pending.then(function (run) {
-            if (token !== searchLanguage || !window.jaoLinksSearch) return;
+            if (token !== searchLanguage) return;
             window.jaoLinksSearch.setQueryTranslator(run);
-          }).catch(function () {});
+          }).catch(function () {
+            if (token === searchLanguage) window.jaoLinksSearch.setQueryPending(false);
+          });
         }
 
         function unwireSearch() {
           searchLanguage++;
+          searchPrimed = false;
           if (window.jaoLinksSearch) window.jaoLinksSearch.setQueryTranslator(null);
+        }
+
+        // Touching the box starts the pack; typing that arrives without a
+        // focus event (paste, autofill) starts it too.
+        const searchBox = document.getElementById('linkSearch');
+        if (searchBox) {
+          searchBox.addEventListener('focus', primeSearch);
+          searchBox.addEventListener('input', primeSearch);
         }
 
         select.addEventListener('change', function () {
@@ -688,7 +717,9 @@
           engine.translatePage({ to: target })
             .then(function () {
               settle(false);
-              wireSearch(target);
+              // Someone already in the search box should not have to leave and
+              // come back for the new language's words to work.
+              if (searchBox && (document.activeElement === searchBox || searchBox.value)) primeSearch();
             })
             .catch(function () {
               select.value = '';
