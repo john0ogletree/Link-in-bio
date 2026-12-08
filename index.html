@@ -968,6 +968,16 @@
       }
     })();
   </script>
+  <script>
+    // The packs are megabytes, and a visitor who comes back should not pay for
+    // them again: a small service worker keeps them in the browser. Without
+    // service workers nothing changes, and the browser's own cache still helps.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
   <script src="https://tip.jao.life/tip.embed.js?v=3.3.1" data-tip-compact defer></script>
   <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
 </body>
