@@ -467,6 +467,48 @@
         return heading ? heading.textContent : '';
       }
 
+      // This page is written in English, so while another language is on, a
+      // typed word has to be carried back before it can match: the pack renders
+      // "Projects" as "Entwurf", and someone typing "Projekte" means Projects.
+      // The translate row hands the reverse direction over once it has loaded.
+      let toEnglish = null;
+      const englishQueries = new Map();
+
+      function setQueryTranslator(run) {
+        toEnglish = typeof run === 'function' ? run : null;
+        englishQueries.clear();
+        filterLinks();
+      }
+
+      function englishOf(form) {
+        if (!toEnglish) return '';
+        if (!englishQueries.has(form)) {
+          englishQueries.set(form, String(toEnglish(form) || '').toLowerCase().trim());
+        }
+        return englishQueries.get(form);
+      }
+
+      // German, French and their neighbours pluralise in -e, -en, -er, -n, -s,
+      // and the packs carry the singular, so the stem is looked up too:
+      // "projekte" is not an entry, "projekt" is.
+      function queryVariants(query) {
+        const variants = [query];
+        if (!toEnglish || !query) return variants;
+
+        const forms = [query];
+        const stem = query.replace(/(en|er|e|n|s)$/u, '');
+        if (stem && stem !== query) forms.push(stem);
+
+        forms.forEach((form) => {
+          const english = englishOf(form);
+          if (english && english !== query && variants.indexOf(english) === -1) {
+            variants.push(english);
+          }
+        });
+
+        return variants;
+      }
+
       // The page can be translated in place: the live text above is the
       // translation ("Gesellig"), and this holds the English it was translated
       // from, so searching "support" still finds the Support cards in German.
@@ -477,6 +519,7 @@
 
       function filterLinks() {
         const query = searchInput.value.trim().toLowerCase();
+        const variants = queryVariants(query);
         let visibleCount = 0;
 
         clearBtn.classList.toggle('visible', query.length > 0);
@@ -485,7 +528,7 @@
           const text = (card.textContent + ' ' + headingText(card)).toLowerCase();
           const original = englishText.get(card) || '';
           const href = (card.getAttribute('href') || card.getAttribute('data-href') || '').toLowerCase();
-          const isMatch = original.includes(query) || text.includes(query) || href.includes(query);
+          const isMatch = variants.some((form) => original.includes(form) || text.includes(form)) || href.includes(query);
 
           card.style.display = isMatch ? 'flex' : 'none';
           if (isMatch) visibleCount++;
@@ -515,6 +558,10 @@
         filterLinks();
         searchInput.focus();
       });
+
+      // The translate row calls this with the chosen language's reverse
+      // translator, and with null when the page goes back to English.
+      window.jaoLinksSearch = { setQueryTranslator };
 
     })();
   </script>
@@ -589,24 +636,65 @@
           })
           .catch(hideRow);
 
+        // Search matches this page's English text, so a word typed in the
+        // chosen language has to be carried back: "Projekte" only finds
+        // Projects once it is read as "project". The opposite pack (deu-eng)
+        // does that when the manifest has one; otherwise the forward pack
+        // reversed still maps the words the translation put on the page. It
+        // loads in the background and re-runs whatever is already typed.
+        let searchLanguage = 0;
+
+        function wireSearch(target) {
+          const token = ++searchLanguage;
+          const parts = String(target).split('-');
+          const back = parts.length === 2 ? parts[1] + '-' + parts[0] : '';
+
+          const pending = (back && back !== target
+            ? engine.translator(back)
+            : Promise.reject(new Error('no reverse pack'))
+          ).catch(function () {
+            return engine.load(target).then(function (pack) {
+              return engine.createTranslator(engine.invertPack(pack));
+            });
+          });
+
+          pending.then(function (run) {
+            if (token !== searchLanguage || !window.jaoLinksSearch) return;
+            window.jaoLinksSearch.setQueryTranslator(run);
+          }).catch(function () {});
+        }
+
+        function unwireSearch() {
+          searchLanguage++;
+          if (window.jaoLinksSearch) window.jaoLinksSearch.setQueryTranslator(null);
+        }
+
         select.addEventListener('change', function () {
           if (!select.value) {
             engine.restore();
             settle(true);
+            unwireSearch();
             return;
           }
 
           label.textContent = 'Translating\u2026';
           select.disabled = true;
+          const target = select.value;
 
-          engine.translatePage({ to: select.value })
+          // Drop the previous language's reverse direction before this one
+          // starts: its words must not answer for the new language.
+          unwireSearch();
+
+          engine.translatePage({ to: target })
             .then(function () {
               settle(false);
+              wireSearch(target);
             })
             .catch(function () {
               select.value = '';
               engine.restore();
               settle(true);
+              unwireSearch();
               label.textContent = 'Translate failed';
               setTimeout(function () { label.textContent = 'Translate'; }, 3000);
             });
