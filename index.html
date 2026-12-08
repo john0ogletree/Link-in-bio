@@ -478,6 +478,8 @@
       // Only single words go through it, so a plain word list answers, not the
       // engine's phrase matcher: building that one walks every entry in the
       // pack and holds the page still for a second on the first tap.
+      // One typed word can come back as several English ones ("Handy" is
+      // "cellphone", "mobile phone" and "phone"), so the answer is a list.
       let toEnglish = null;
       let englishPending = false;
       const englishQueries = new Map();
@@ -498,9 +500,11 @@
       }
 
       function englishOf(form) {
-        if (!toEnglish) return '';
+        if (!toEnglish) return [];
         if (!englishQueries.has(form)) {
-          englishQueries.set(form, String(toEnglish(form) || '').toLowerCase().trim());
+          const answer = toEnglish(form);
+          const list = Array.isArray(answer) ? answer : [answer];
+          englishQueries.set(form, list.map((word) => String(word || '').toLowerCase().trim()).filter(Boolean));
         }
         return englishQueries.get(form);
       }
@@ -517,13 +521,29 @@
         if (stem && stem !== query) forms.push(stem);
 
         forms.forEach((form) => {
-          const english = englishOf(form);
-          if (english && english !== query && variants.indexOf(english) === -1) {
-            variants.push(english);
-          }
+          englishOf(form).forEach((english) => {
+            if (english !== query && variants.indexOf(english) === -1 && variants.length < 60) {
+              variants.push(english);
+            }
+          });
         });
 
         return variants;
+      }
+
+      // The packs answer a word with its relatives: "ersetzen" comes back as
+      // "replaces", and the card says "Replace". A word that starts the other
+      // one still counts, as long as it is the same word with an ending on it:
+      // "replaces" answers "replace", but "conversation" stays apart from
+      // "conversational".
+      function matchesText(haystack, form) {
+        if (haystack.includes(form)) return true;
+        if (form.length < 5) return false;
+        return haystack.split(/[^\p{L}\p{N}]+/u).some((word) => (
+          word.length >= 5
+          && (word.startsWith(form) || form.startsWith(word))
+          && Math.abs(word.length - form.length) <= 1
+        ));
       }
 
       // The page can be translated in place: the live text above is the
@@ -545,7 +565,7 @@
           const text = (card.textContent + ' ' + headingText(card)).toLowerCase();
           const original = englishText.get(card) || '';
           const href = (card.getAttribute('href') || card.getAttribute('data-href') || '').toLowerCase();
-          const isMatch = variants.some((form) => original.includes(form) || text.includes(form)) || href.includes(query);
+          const isMatch = variants.some((form) => matchesText(original, form) || matchesText(text, form)) || href.includes(query);
 
           card.style.display = isMatch ? 'flex' : 'none';
           if (isMatch) visibleCount++;
@@ -668,11 +688,114 @@
         // every multi-word entry first, which on a printed dictionary this size
         // is close to two seconds of blocked main thread, right as someone taps
         // the box. One word in, one word out needs none of that.
-        function wordLookup(pack) {
+        const STOP_WORDS = new Set([
+          'the', 'and', 'for', 'with', 'did', 'get', 'more', 'most', 'from', 'that',
+          'this', 'not', 'to', 'of', 'a', 'an', 'in', 'on', 'by', 'or', 'his', 'her',
+          'its', 'their', 'was', 'are', 'is', 'be', 'as', 'at', 'it', 'you', 'your'
+        ]);
+
+        // The reverse pack holds one English word per entry ("Handy" is
+        // "cellphone"), and the forward pack turned around holds its
+        // neighbours ("mobile phone", "cellular phone"). Both are read into one
+        // list per word, a few thousand entries at a time, so nothing here runs
+        // on the tap that starts the pack or on a keystroke.
+        function sensesIndex(pack, forward, ready) {
           const lexicon = (pack && pack.lexicon) || {};
+          const ahead = (forward && forward.lexicon) || {};
+          const backKeys = Object.keys(lexicon);
+          const aheadKeys = Object.keys(ahead);
+          const senses = new Map();
+
+          function put(german, english) {
+            if (typeof german !== 'string' || typeof english !== 'string' || !german || !english) return;
+            const key = german.toLowerCase();
+            let list = senses.get(key);
+            if (!list) {
+              list = [];
+              senses.set(key, list);
+            }
+            if (list.length < 12) list.push(english.toLowerCase());
+          }
+
+          let i = 0;
+          let j = 0;
+          function step() {
+            let taken = 0;
+            for (; i < backKeys.length && taken < 4000; i++, taken++) put(backKeys[i], lexicon[backKeys[i]]);
+            for (; j < aheadKeys.length && taken < 4000; j++, taken++) put(ahead[aheadKeys[j]], aheadKeys[j]);
+            if (i < backKeys.length || j < aheadKeys.length) {
+              setTimeout(step, 0);
+              return;
+            }
+            ready(senses, Array.from(senses.keys()).sort());
+          }
+          step();
+        }
+
+        function wordLookup(pack, senses, sorted) {
+          const lexicon = (pack && pack.lexicon) || {};
+          const extra = senses || new Map();
+
+          // A phrase answers word by word ("mobile phone" has to reach a card
+          // that just says "Phone"), but only for the typed word itself: the
+          // words that merely start with it stay whole, or "telefon" would
+          // drag in "telephone community" and match every card that says
+          // "community".
+          function sensesFor(key, out, split) {
+            if (Object.prototype.hasOwnProperty.call(lexicon, key)) {
+              out.push(String(lexicon[key]).toLowerCase());
+            }
+            const more = extra.get(key);
+            if (!more) return;
+            more.forEach((phrase) => {
+              out.push(phrase);
+              if (!split || phrase.indexOf(' ') === -1) return;
+              phrase.split(/[^\p{L}\p{N}]+/u).forEach((word) => {
+                if (word.length >= 4 && !STOP_WORDS.has(word)) out.push(word);
+              });
+            });
+          }
+
+          // Words that merely start with the typed one belong to the same
+          // family: "ersetz" reaches "ersetzt" and "ersetzbar".
+          function prefixKeys(stem) {
+            if (!sorted) return [];
+            let lo = 0;
+            let hi = sorted.length;
+            while (lo < hi) {
+              const mid = (lo + hi) >> 1;
+              if (sorted[mid] < stem) lo = mid + 1;
+              else hi = mid;
+            }
+            const found = [];
+            for (let at = lo; at < sorted.length && found.length < 40; at++) {
+              if (sorted[at].indexOf(stem) !== 0) break;
+              found.push(sorted[at]);
+            }
+            return found;
+          }
+
           return function (word) {
             const key = String(word || '').toLowerCase().trim();
-            return key && Object.prototype.hasOwnProperty.call(lexicon, key) ? lexicon[key] : '';
+            if (!key) return [];
+
+            const forms = [key];
+            const stem = key.replace(/(en|er|e|n|s)$/u, '');
+            if (stem && stem !== key) forms.push(stem);
+
+            const found = [];
+            forms.forEach((form) => {
+              sensesFor(form, found, true);
+              if (form.length >= 4) prefixKeys(form).forEach((entry) => sensesFor(entry, found, false));
+            });
+
+            const out = [];
+            found.forEach((phrase) => {
+              if (phrase.length < 4 || STOP_WORDS.has(phrase) || out.indexOf(phrase) !== -1) return;
+              if (out.length >= 60) return;
+              out.push(phrase);
+            });
+            return out;
           };
         }
 
@@ -687,16 +810,29 @@
 
           window.jaoLinksSearch.setQueryPending(true);
 
-          const pending = (back && back !== target
-            ? engine.load(back)
-            : Promise.reject(new Error('no reverse pack'))
-          ).catch(function () {
-            return engine.load(target).then(engine.invertPack);
-          });
+          const reversed = back && back !== target
+            ? engine.load(back).catch(noReverse)
+            : noReverse();
 
-          pending.then(function (pack) {
+          function noReverse() {
+            return engine.load(target).then(engine.invertPack);
+          }
+
+          Promise.all([
+            reversed,
+            engine.load(target).catch(function () { return null; })
+          ]).then(function (loaded) {
             if (token !== searchLanguage) return;
+            const pack = loaded[0];
+            const forward = loaded[1];
+
+            // Answer straight away with the word itself, then again once the
+            // other words for it are ready.
             window.jaoLinksSearch.setQueryTranslator(wordLookup(pack));
+            sensesIndex(pack, forward, function (senses, sorted) {
+              if (token !== searchLanguage) return;
+              window.jaoLinksSearch.setQueryTranslator(wordLookup(pack, senses, sorted));
+            });
           }).catch(function () {
             if (token === searchLanguage) window.jaoLinksSearch.setQueryPending(false);
           });
