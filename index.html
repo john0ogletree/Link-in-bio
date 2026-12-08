@@ -509,25 +509,7 @@
       const select = document.getElementById('translateSelect');
       if (!row || !select) return;
 
-      const names = (function () {
-        try { return new Intl.DisplayNames(['en'], { type: 'language' }); } catch (err) { return null; }
-      })();
-
-      function langName(code) {
-        if (!names) return code.toUpperCase();
-        const name = names.of(code);
-        return name && name !== code ? name : code.toUpperCase();
-      }
-
-      function pairLabel(id) {
-        const parts = String(id || '').split('-');
-        if (parts.length === 2 && parts[0] && parts[1]) {
-          return langName(parts[0]) + ' \u2192 ' + langName(parts[1]);
-        }
-        return String(id || '');
-      }
-
-      // loqui publishes every pair it ships; the dropdown is built from that list
+      // loqui publishes every pair it ships, display name included
       fetch('https://loqui.jao.life/data/manifest.json')
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -536,7 +518,7 @@
         .then(function (manifest) {
           const packs = (manifest.packs || [])
             .filter(function (p) { return p.id && p.id.indexOf('template') === -1; })
-            .map(function (p) { return { id: p.id, label: pairLabel(p.id) }; })
+            .map(function (p) { return { id: p.id, label: p.label || p.id.toUpperCase() }; })
             .sort(function (a, b) { return a.label.localeCompare(b.label); });
 
           if (!packs.length) throw new Error('no packs');
