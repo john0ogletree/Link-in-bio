@@ -514,6 +514,7 @@
   <script>
     (function () {
       const ENGINE = 'https://loqui.jao.life/engine.js?v=2.0.2';
+      const ENGINE_TIMEOUT = 10000;
       const LANG_TAGS = {
         afr: 'af', ara: 'ar', ces: 'cs', cym: 'cy', deu: 'de', fra: 'fr', gle: 'ga',
         hin: 'hi', hrv: 'hr', ita: 'it', lat: 'la', lit: 'lt', nld: 'nl', por: 'pt',
@@ -532,16 +533,34 @@
         return;
       }
 
+      let closed = false;
+
+      // A slow or stalled request must not leave this row on "Loading
+      // languages…" for good: after a few seconds, take the row away.
+      const guard = setTimeout(closeRow, ENGINE_TIMEOUT);
+
+      function closeRow() {
+        if (closed) return;
+        closed = true;
+        clearTimeout(guard);
+        row.hidden = true;
+      }
+
+      function claimRow() {
+        if (closed) return false;
+        closed = true;
+        clearTimeout(guard);
+        return true;
+      }
+
       const loader = document.createElement('script');
       loader.src = ENGINE;
       loader.async = true;
       loader.onload = function () {
         if (window.Loqui) start(window.Loqui);
-        else row.hidden = true;
+        else closeRow();
       };
-      loader.onerror = function () {
-        row.hidden = true;
-      };
+      loader.onerror = closeRow;
       document.head.appendChild(loader);
 
       function start(engine) {
@@ -555,6 +574,7 @@
         engine.languages({ from: 'eng' })
           .then(function (targets) {
             if (!targets.length) throw new Error('no targets');
+            if (!claimRow()) return;
 
             select.innerHTML = '';
             const original = document.createElement('option');
@@ -571,9 +591,7 @@
 
             select.disabled = false;
           })
-          .catch(function () {
-            row.hidden = true;
-          });
+          .catch(closeRow);
 
         select.addEventListener('change', function () {
           if (!select.value) {
