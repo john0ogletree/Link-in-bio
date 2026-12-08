@@ -332,7 +332,7 @@
 </head>
 <body>
   <!-- Header Section -->
-  <h1 class="name">John Ogletree</h1>
+  <h1 class="name" data-no-translate>John Ogletree</h1>
   <p class="bio">Independent developer, designer, and creator.</p>
 
   <!-- Search Bar -->
@@ -512,6 +512,8 @@
         rom: 'ro', rus: 'ru', spa: 'es', srp: 'sr', swe: 'sv', tur: 'tr'
       };
       const SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1 };
+      // Names, language names and Android release badges are labels, not prose.
+      const NO_TRANSLATE = '#translateRow, [data-no-translate], .badge';
 
       const row = document.getElementById('translateRow');
       const select = document.getElementById('translateSelect');
@@ -519,6 +521,7 @@
       if (!row || !select || !label) return;
 
       const originals = new Map();
+      const placeholderOriginals = new Map();
       let translator = null;
       let enginePromise = null;
 
@@ -553,7 +556,7 @@
           acceptNode: function (node) {
             const parent = node.parentNode;
             if (!parent || SKIP[parent.nodeName]) return NodeFilter.FILTER_REJECT;
-            if (parent.closest && parent.closest('#translateRow')) return NodeFilter.FILTER_REJECT;
+            if (parent.closest && parent.closest(NO_TRANSLATE)) return NodeFilter.FILTER_REJECT;
             return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
           }
         });
@@ -565,6 +568,8 @@
       function restore() {
         originals.forEach(function (value, node) { node.nodeValue = value; });
         originals.clear();
+        placeholderOriginals.forEach(function (value, el) { el.setAttribute('placeholder', value); });
+        placeholderOriginals.clear();
         translator = null;
         document.documentElement.lang = 'en';
       }
@@ -587,6 +592,10 @@
                 textNodes().forEach(function (node) {
                   if (!originals.has(node)) originals.set(node, node.nodeValue);
                   node.nodeValue = translator(originals.get(node));
+                });
+                Array.prototype.forEach.call(document.querySelectorAll('[placeholder]'), function (el) {
+                  if (!placeholderOriginals.has(el)) placeholderOriginals.set(el, el.getAttribute('placeholder'));
+                  el.setAttribute('placeholder', translator(placeholderOriginals.get(el)));
                 });
                 document.documentElement.lang = LANG_TAGS[packId.split('-').pop()] || 'en';
                 label.textContent = 'Translate';
