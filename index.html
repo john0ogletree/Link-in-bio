@@ -513,7 +513,7 @@
   </script>
   <script>
     (function () {
-      const ENGINE = 'https://loqui.jao.life/engine.js?v=2.0.2';
+      const ENGINE = 'https://loqui.jao.life/engine.js?v=2.0.3';
       const ENGINE_TIMEOUT = 10000;
       const LANG_TAGS = {
         afr: 'af', ara: 'ar', ces: 'cs', cym: 'cy', deu: 'de', fra: 'fr', gle: 'ga',
@@ -533,24 +533,13 @@
         return;
       }
 
-      let closed = false;
+      // A stalled engine or manifest must not leave the row loading forever.
+      // The row never comes back, so hiding it is all there is to do.
+      const guard = setTimeout(hideRow, ENGINE_TIMEOUT);
 
-      // A slow or stalled request must not leave this row on "Loading
-      // languages…" for good: after a few seconds, take the row away.
-      const guard = setTimeout(closeRow, ENGINE_TIMEOUT);
-
-      function closeRow() {
-        if (closed) return;
-        closed = true;
+      function hideRow() {
         clearTimeout(guard);
         row.hidden = true;
-      }
-
-      function claimRow() {
-        if (closed) return false;
-        closed = true;
-        clearTimeout(guard);
-        return true;
       }
 
       const loader = document.createElement('script');
@@ -558,9 +547,9 @@
       loader.async = true;
       loader.onload = function () {
         if (window.Loqui) start(window.Loqui);
-        else closeRow();
+        else hideRow();
       };
-      loader.onerror = closeRow;
+      loader.onerror = hideRow;
       document.head.appendChild(loader);
 
       function start(engine) {
@@ -574,8 +563,8 @@
         engine.languages({ from: 'eng' })
           .then(function (targets) {
             if (!targets.length) throw new Error('no targets');
-            if (!claimRow()) return;
 
+            clearTimeout(guard);
             select.innerHTML = '';
             const original = document.createElement('option');
             original.value = '';
@@ -591,7 +580,7 @@
 
             select.disabled = false;
           })
-          .catch(closeRow);
+          .catch(hideRow);
 
         select.addEventListener('change', function () {
           if (!select.value) {
