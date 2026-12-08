@@ -732,28 +732,50 @@
           step();
         }
 
-        function wordLookup(pack, senses, sorted) {
+        // Both packs are in memory as soon as the load lands, so the words for
+        // a typed word can be read out of them right then. A walk over the two
+        // word lists answers one word, while the full list is still being put
+        // together in the background, and the answer arrives as soon as the
+        // pack does.
+        function wordLookup(pack, forward) {
           const lexicon = (pack && pack.lexicon) || {};
-          const extra = senses || new Map();
+          const ahead = (forward && forward.lexicon) || {};
+          const walked = new Map();
+          let whole = null;
+          let sorted = null;
 
-          // A phrase answers word by word ("mobile phone" has to reach a card
-          // that just says "Phone"), but only for the typed word itself: the
-          // words that merely start with it stay whole, or "telefon" would
-          // drag in "telephone community" and match every card that says
-          // "community".
-          function sensesFor(key, out, split) {
-            if (Object.prototype.hasOwnProperty.call(lexicon, key)) {
-              out.push(String(lexicon[key]).toLowerCase());
+          function walk(key) {
+            if (walked.has(key)) return walked.get(key);
+            const exact = [];
+            const family = [];
+
+            if (key.length < 4) {
+              if (Object.prototype.hasOwnProperty.call(lexicon, key)) {
+                exact.push(String(lexicon[key]).toLowerCase());
+              }
+              const short = { exact: exact, family: family };
+              walked.set(key, short);
+              return short;
             }
-            const more = extra.get(key);
-            if (!more) return;
-            more.forEach((phrase) => {
-              out.push(phrase);
-              if (!split || phrase.indexOf(' ') === -1) return;
-              phrase.split(/[^\p{L}\p{N}]+/u).forEach((word) => {
-                if (word.length >= 4 && !STOP_WORDS.has(word)) out.push(word);
-              });
-            });
+
+            for (const german in lexicon) {
+              if (german.indexOf(key) !== 0) continue;
+              const english = lexicon[german];
+              if (typeof english !== 'string') continue;
+              if (german === key) exact.push(english.toLowerCase());
+              else family.push(english.toLowerCase());
+            }
+            for (const english in ahead) {
+              const german = ahead[english];
+              if (typeof german !== 'string') continue;
+              const value = german.toLowerCase();
+              if (value === key) exact.push(english.toLowerCase());
+              else if (value.indexOf(key) === 0) family.push(english.toLowerCase());
+            }
+
+            const found = { exact: exact, family: family };
+            walked.set(key, found);
+            return found;
           }
 
           // Words that merely start with the typed one belong to the same
@@ -775,7 +797,35 @@
             return found;
           }
 
-          return function (word) {
+          // A phrase answers word by word ("mobile phone" has to reach a card
+          // that just says "Phone"), but only for the typed word itself: the
+          // words that merely start with it stay whole, or "telefon" would
+          // drag in "telephone community" and match every card that says
+          // "community".
+          function sensesFor(key, out) {
+            let found;
+            if (whole) {
+              const family = [];
+              prefixKeys(key).forEach((entry) => {
+                const more = whole.get(entry);
+                if (more) more.forEach((word) => family.push(word));
+              });
+              found = { exact: whole.get(key) || [], family: family };
+            } else {
+              found = walk(key);
+            }
+
+            found.exact.forEach((phrase) => {
+              out.push(phrase);
+              if (phrase.indexOf(' ') === -1) return;
+              phrase.split(/[^\p{L}\p{N}]+/u).forEach((word) => {
+                if (word.length >= 4 && !STOP_WORDS.has(word)) out.push(word);
+              });
+            });
+            found.family.forEach((phrase) => out.push(phrase));
+          }
+
+          function lookup(word) {
             const key = String(word || '').toLowerCase().trim();
             if (!key) return [];
 
@@ -784,10 +834,7 @@
             if (stem && stem !== key) forms.push(stem);
 
             const found = [];
-            forms.forEach((form) => {
-              sensesFor(form, found, true);
-              if (form.length >= 4) prefixKeys(form).forEach((entry) => sensesFor(entry, found, false));
-            });
+            forms.forEach((form) => sensesFor(form, found));
 
             const out = [];
             found.forEach((phrase) => {
@@ -796,7 +843,15 @@
               out.push(phrase);
             });
             return out;
+          }
+
+          // The full list takes over when it is ready: one lookup, no walk.
+          lookup.useList = function (senses, keys) {
+            whole = senses;
+            sorted = keys;
           };
+
+          return lookup;
         }
 
         function primeSearch() {
@@ -826,12 +881,14 @@
             const pack = loaded[0];
             const forward = loaded[1];
 
-            // Answer straight away with the word itself, then again once the
-            // other words for it are ready.
-            window.jaoLinksSearch.setQueryTranslator(wordLookup(pack));
+            // Answer from the packs at once, then again from the full list
+            // once it is built.
+            const lookup = wordLookup(pack, forward);
+            window.jaoLinksSearch.setQueryTranslator(lookup);
             sensesIndex(pack, forward, function (senses, sorted) {
               if (token !== searchLanguage) return;
-              window.jaoLinksSearch.setQueryTranslator(wordLookup(pack, senses, sorted));
+              lookup.useList(senses, sorted);
+              window.jaoLinksSearch.setQueryTranslator(lookup);
             });
           }).catch(function () {
             if (token === searchLanguage) window.jaoLinksSearch.setQueryPending(false);
