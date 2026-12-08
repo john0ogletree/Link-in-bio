@@ -357,11 +357,11 @@
     </button>
   </div>
 
-  <!-- Translate: sends the chosen pair to loqui -->
+  <!-- Translate: renders this page in the chosen language, in place -->
   <div class="translate-row" id="translateRow">
-    <label class="translate-label" for="translateSelect">Translate</label>
+    <label class="translate-label" for="translateSelect" id="translateLabel">Translate</label>
     <select id="translateSelect" class="translate-select" disabled>
-      <option value="" selected>Loading language pairs…</option>
+      <option value="" selected>Loading languages…</option>
     </select>
   </div>
 
@@ -505,31 +505,132 @@
   </script>
   <script>
     (function () {
+      const LOQUI = 'https://loqui.jao.life';
+      const LANG_TAGS = {
+        afr: 'af', ara: 'ar', ces: 'cs', cym: 'cy', deu: 'de', fra: 'fr', gle: 'ga',
+        hin: 'hi', hrv: 'hr', ita: 'it', lat: 'la', lit: 'lt', nld: 'nl', por: 'pt',
+        rom: 'ro', rus: 'ru', spa: 'es', srp: 'sr', swe: 'sv', tur: 'tr'
+      };
+      const SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1 };
+
       const row = document.getElementById('translateRow');
       const select = document.getElementById('translateSelect');
-      if (!row || !select) return;
+      const label = document.getElementById('translateLabel');
+      if (!row || !select || !label) return;
 
-      // loqui publishes every pair it ships, display name included
-      fetch('https://loqui.jao.life/data/manifest.json')
+      const originals = new Map();
+      let translator = null;
+      let enginePromise = null;
+
+      // "English → French" is the pack's name; this page only needs the target half.
+      function targetName(pack) {
+        const text = pack.label || '';
+        const arrow = text.indexOf('\u2192');
+        return (arrow === -1 ? text : text.slice(arrow + 1)).trim() || pack.id.toUpperCase();
+      }
+
+      function loadEngine() {
+        if (window.Loqui && typeof window.Loqui.createTranslator === 'function') {
+          return Promise.resolve(window.Loqui);
+        }
+        if (enginePromise) return enginePromise;
+        enginePromise = new Promise(function (resolve, reject) {
+          const script = document.createElement('script');
+          script.src = LOQUI + '/engine.js';
+          script.onload = function () {
+            if (window.Loqui && typeof window.Loqui.createTranslator === 'function') resolve(window.Loqui);
+            else reject(new Error('engine unavailable'));
+          };
+          script.onerror = function () { reject(new Error('engine unavailable')); };
+          document.head.appendChild(script);
+        });
+        return enginePromise;
+      }
+
+      // Every visible piece of text, minus the controls and the translate row itself.
+      function textNodes() {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            const parent = node.parentNode;
+            if (!parent || SKIP[parent.nodeName]) return NodeFilter.FILTER_REJECT;
+            if (parent.closest && parent.closest('#translateRow')) return NodeFilter.FILTER_REJECT;
+            return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        return nodes;
+      }
+
+      function restore() {
+        originals.forEach(function (value, node) { node.nodeValue = value; });
+        originals.clear();
+        translator = null;
+        document.documentElement.lang = 'en';
+      }
+
+      function translatePage(packId) {
+        label.textContent = 'Translating\u2026';
+        select.disabled = true;
+
+        return loadEngine()
+          .then(function (engine) {
+            return fetch(LOQUI + '/data/' + encodeURIComponent(packId) + '.json', { cache: 'no-cache' })
+              .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+              })
+              .then(function (pack) {
+                // Always translate the English text, even when switching languages.
+                if (!translator) restore();
+                translator = engine.createTranslator(pack);
+                textNodes().forEach(function (node) {
+                  if (!originals.has(node)) originals.set(node, node.nodeValue);
+                  node.nodeValue = translator(originals.get(node));
+                });
+                document.documentElement.lang = LANG_TAGS[packId.split('-').pop()] || 'en';
+                label.textContent = 'Translate';
+              });
+          })
+          .catch(function () {
+            select.value = '';
+            restore();
+            label.textContent = 'Translate failed';
+            setTimeout(function () { label.textContent = 'Translate'; }, 3000);
+          })
+          .then(function () {
+            select.disabled = false;
+          });
+      }
+
+      // English is the page's own language, so only packs that start there can
+      // rewrite it; the rest stay on loqui.
+      fetch(LOQUI + '/data/manifest.json', { cache: 'no-cache' })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
         .then(function (manifest) {
-          const packs = (manifest.packs || [])
-            .filter(function (p) { return p.id && p.id.indexOf('template') === -1; })
-            .map(function (p) { return { id: p.id, label: p.label || p.id.toUpperCase() }; })
-            .sort(function (a, b) { return a.label.localeCompare(b.label); });
+          const targets = (manifest.packs || [])
+            .filter(function (pack) { return /^eng-/.test(pack.id); })
+            .map(function (pack) { return { id: pack.id, name: targetName(pack) }; })
+            .sort(function (a, b) { return a.name.localeCompare(b.name); });
 
-          if (!packs.length) throw new Error('no packs');
+          if (!targets.length) throw new Error('no targets');
 
-          select.innerHTML = '<option value="" selected>Translate a phrase…</option>';
-          packs.forEach(function (pack) {
+          select.innerHTML = '';
+          const original = document.createElement('option');
+          original.value = '';
+          original.textContent = 'English (original)';
+          select.appendChild(original);
+
+          targets.forEach(function (target) {
             const option = document.createElement('option');
-            option.value = pack.id;
-            option.textContent = pack.label;
+            option.value = target.id;
+            option.textContent = target.name;
             select.appendChild(option);
           });
+
           select.disabled = false;
         })
         .catch(function () {
@@ -537,12 +638,15 @@
         });
 
       select.addEventListener('change', function () {
-        if (!select.value) return;
-        window.location.href = 'https://loqui.jao.life/?pair=' + encodeURIComponent(select.value);
+        if (!select.value) {
+          restore();
+          return;
+        }
+        translatePage(select.value);
       });
     })();
   </script>
-  <script src="https://tip.jao.life/tip.embed.js?v=3.3.0" data-tip-compact defer></script>
+  <script src="https://tip.jao.life/tip.embed.js?v=3.3.1" data-tip-compact defer></script>
   <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
 </body>
 </html>
