@@ -1,15 +1,22 @@
 // Keeps the language packs this browser has downloaded, so a returning
 // visitor does not download them again. Nothing else is touched: every other
 // request goes to the network as usual.
-const CACHE = 'jao-packs-v1';
+const CACHE = 'jao-packs-v2';
+const OLD = ['jao-packs-v1'];
 const LIMIT = 12; // packs kept; the oldest go first
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    for (const name of OLD) await caches.delete(name);
+  })());
+});
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
   if (url.hostname !== 'loqui.jao.life' || !url.pathname.startsWith('/data/')) return;
   event.respondWith(respond(url.href, event.request));
 });
@@ -21,7 +28,7 @@ async function respond(key, request) {
 
   const response = await fetch(request);
   if (response.ok) {
-    // Store a copy and answer with the download; a failed store is harmless.
+    // A failed store is harmless: the visitor still gets the pack now.
     cache.put(key, response.clone()).then(() => trim()).catch(() => {});
   }
   return response;
