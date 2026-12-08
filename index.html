@@ -696,53 +696,14 @@
 
         // The reverse pack holds one English word per entry ("Handy" is
         // "cellphone"), and the forward pack turned around holds its
-        // neighbours ("mobile phone", "cellular phone"). Both are read into one
-        // list per word, a few thousand entries at a time, so nothing here runs
-        // on the tap that starts the pack or on a keystroke.
-        function sensesIndex(pack, forward, ready) {
-          const lexicon = (pack && pack.lexicon) || {};
-          const ahead = (forward && forward.lexicon) || {};
-          const backKeys = Object.keys(lexicon);
-          const aheadKeys = Object.keys(ahead);
-          const senses = new Map();
-
-          function put(german, english) {
-            if (typeof german !== 'string' || typeof english !== 'string' || !german || !english) return;
-            const key = german.toLowerCase();
-            let list = senses.get(key);
-            if (!list) {
-              list = [];
-              senses.set(key, list);
-            }
-            if (list.length < 12) list.push(english.toLowerCase());
-          }
-
-          let i = 0;
-          let j = 0;
-          function step() {
-            let taken = 0;
-            for (; i < backKeys.length && taken < 4000; i++, taken++) put(backKeys[i], lexicon[backKeys[i]]);
-            for (; j < aheadKeys.length && taken < 4000; j++, taken++) put(ahead[aheadKeys[j]], aheadKeys[j]);
-            if (i < backKeys.length || j < aheadKeys.length) {
-              setTimeout(step, 0);
-              return;
-            }
-            ready(senses, Array.from(senses.keys()).sort());
-          }
-          step();
-        }
-
-        // Both packs are in memory as soon as the load lands, so the words for
-        // a typed word can be read out of them right then. A walk over the two
-        // word lists answers one word, while the full list is still being put
-        // together in the background, and the answer arrives as soon as the
-        // pack does.
+        // neighbours ("mobile phone", "cellular phone"). Both packs are in
+        // memory as soon as the load lands, so a typed word is read out of them
+        // right then: one walk over the two word lists, about 70 ms, kept for
+        // the next time that word is typed.
         function wordLookup(pack, forward) {
           const lexicon = (pack && pack.lexicon) || {};
           const ahead = (forward && forward.lexicon) || {};
           const walked = new Map();
-          let whole = null;
-          let sorted = null;
 
           function walk(key) {
             if (walked.has(key)) return walked.get(key);
@@ -778,42 +739,13 @@
             return found;
           }
 
-          // Words that merely start with the typed one belong to the same
-          // family: "ersetz" reaches "ersetzt" and "ersetzbar".
-          function prefixKeys(stem) {
-            if (!sorted) return [];
-            let lo = 0;
-            let hi = sorted.length;
-            while (lo < hi) {
-              const mid = (lo + hi) >> 1;
-              if (sorted[mid] < stem) lo = mid + 1;
-              else hi = mid;
-            }
-            const found = [];
-            for (let at = lo; at < sorted.length && found.length < 40; at++) {
-              if (sorted[at].indexOf(stem) !== 0) break;
-              found.push(sorted[at]);
-            }
-            return found;
-          }
-
           // A phrase answers word by word ("mobile phone" has to reach a card
           // that just says "Phone"), but only for the typed word itself: the
           // words that merely start with it stay whole, or "telefon" would
           // drag in "telephone community" and match every card that says
           // "community".
           function sensesFor(key, out) {
-            let found;
-            if (whole) {
-              const family = [];
-              prefixKeys(key).forEach((entry) => {
-                const more = whole.get(entry);
-                if (more) more.forEach((word) => family.push(word));
-              });
-              found = { exact: whole.get(key) || [], family: family };
-            } else {
-              found = walk(key);
-            }
+            const found = walk(key);
 
             found.exact.forEach((phrase) => {
               out.push(phrase);
@@ -845,12 +777,6 @@
             return out;
           }
 
-          // The full list takes over when it is ready: one lookup, no walk.
-          lookup.useList = function (senses, keys) {
-            whole = senses;
-            sorted = keys;
-          };
-
           return lookup;
         }
 
@@ -881,15 +807,7 @@
             const pack = loaded[0];
             const forward = loaded[1];
 
-            // Answer from the packs at once, then again from the full list
-            // once it is built.
-            const lookup = wordLookup(pack, forward);
-            window.jaoLinksSearch.setQueryTranslator(lookup);
-            sensesIndex(pack, forward, function (senses, sorted) {
-              if (token !== searchLanguage) return;
-              lookup.useList(senses, sorted);
-              window.jaoLinksSearch.setQueryTranslator(lookup);
-            });
+            window.jaoLinksSearch.setQueryTranslator(wordLookup(pack, forward));
           }).catch(function () {
             if (token === searchLanguage) window.jaoLinksSearch.setQueryPending(false);
           });
