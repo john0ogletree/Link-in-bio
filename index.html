@@ -129,6 +129,48 @@
       padding: clamp(20px, 3vw, 48px) 0;
     }
 
+    /* Translate: hands the chosen language pair to loqui */
+    .translate-row {
+      width: 100%;
+      margin-bottom: clamp(14px, 2vw, 32px);
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1vw, 14px);
+    }
+
+    .translate-label {
+      color: var(--text-secondary);
+      font-size: clamp(0.7rem, 0.9vw, 0.82rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .translate-select {
+      flex: 1;
+      min-width: 0;
+      min-height: clamp(42px, 4vw, 68px);
+      padding: clamp(10px, 1.4vw, 20px) clamp(12px, 1.6vw, 24px);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: clamp(8px, 1.2vw, 18px);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: clamp(0.85rem, 1.35vw, 1.45rem);
+      cursor: pointer;
+    }
+
+    .translate-select:focus {
+      outline: none;
+      border-color: #4a4a4a;
+      background-color: var(--surface-hover);
+    }
+
+    .translate-row[hidden] {
+      display: none;
+    }
+
     /* Primary Link Cards */
     .links {
       width: 100%;
@@ -315,6 +357,14 @@
     </button>
   </div>
 
+  <!-- Translate: sends the chosen pair to loqui -->
+  <div class="translate-row" id="translateRow">
+    <label class="translate-label" for="translateSelect">Translate</label>
+    <select id="translateSelect" class="translate-select" disabled>
+      <option value="" selected>Loading language pairs…</option>
+    </select>
+  </div>
+
   <!-- Primary Links -->
   <div class="links" id="linksGrid">
     <h2 class="group">Support</h2>
@@ -453,7 +503,64 @@
 
     })();
   </script>
-  <script src="https://tip.jao.life/tip.embed.js?v=3.2.2" data-tip-compact defer></script>
+  <script>
+    (function () {
+      const row = document.getElementById('translateRow');
+      const select = document.getElementById('translateSelect');
+      if (!row || !select) return;
+
+      const names = (function () {
+        try { return new Intl.DisplayNames(['en'], { type: 'language' }); } catch (err) { return null; }
+      })();
+
+      function langName(code) {
+        if (!names) return code.toUpperCase();
+        const name = names.of(code);
+        return name && name !== code ? name : code.toUpperCase();
+      }
+
+      function pairLabel(id) {
+        const parts = String(id || '').split('-');
+        if (parts.length === 2 && parts[0] && parts[1]) {
+          return langName(parts[0]) + ' \u2192 ' + langName(parts[1]);
+        }
+        return String(id || '');
+      }
+
+      // loqui publishes every pair it ships; the dropdown is built from that list
+      fetch('https://loqui.jao.life/data/manifest.json')
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (manifest) {
+          const packs = (manifest.packs || [])
+            .filter(function (p) { return p.id && p.id.indexOf('template') === -1; })
+            .map(function (p) { return { id: p.id, label: pairLabel(p.id) }; })
+            .sort(function (a, b) { return a.label.localeCompare(b.label); });
+
+          if (!packs.length) throw new Error('no packs');
+
+          select.innerHTML = '<option value="" selected>Translate a phrase…</option>';
+          packs.forEach(function (pack) {
+            const option = document.createElement('option');
+            option.value = pack.id;
+            option.textContent = pack.label;
+            select.appendChild(option);
+          });
+          select.disabled = false;
+        })
+        .catch(function () {
+          row.hidden = true;
+        });
+
+      select.addEventListener('change', function () {
+        if (!select.value) return;
+        window.location.href = 'https://loqui.jao.life/?pair=' + encodeURIComponent(select.value);
+      });
+    })();
+  </script>
+  <script src="https://tip.jao.life/tip.embed.js?v=3.3.0" data-tip-compact defer></script>
   <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
 </body>
 </html>
