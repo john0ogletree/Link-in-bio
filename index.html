@@ -724,6 +724,9 @@
         // search box, not on every language switch.
         let searchLanguage = 0;
         let searchPrimed = false;
+        // When both packs are already in memory the reverse pack can land
+        // before the forward pack's answer is even asked for; that later
+        // answer must not take the better one's place.
 
         // A typed word is looked up in the pack's word list as it is. The
         // engine's translator turns whole sentences and compiles a pattern for
@@ -898,10 +901,12 @@
           // it answers most words on its own: "Handy" is a value in it, with
           // "cellphone" and "mobile phone" as keys. So answer from that one
           // at once, and again with the reverse pack's words when it lands.
+          let reverseReady = false;
+
           engine.load(select.value).then(function (forward) {
-            if (token !== searchLanguage) return;
             // keepPending: the reverse pack is still on its way, so a miss here
             // is "not yet", not "nothing found".
+            if (token !== searchLanguage || reverseReady) return;
             window.jaoLinksSearch.setQueryTranslator(wordLookup(null, forward), true);
           }).catch(function () {});
 
@@ -910,6 +915,7 @@
             const pack = loaded[0];
             const forward = loaded[1];
 
+            reverseReady = true;
             window.jaoLinksSearch.setQueryTranslator(wordLookup(pack, forward));
           }).catch(function () {
             if (token === searchLanguage) window.jaoLinksSearch.setQueryPending(false);
