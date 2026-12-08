@@ -511,9 +511,9 @@
 
     })();
   </script>
-  <script src="https://loqui.jao.life/engine.js?v=2.0.1"></script>
   <script>
     (function () {
+      const ENGINE = 'https://loqui.jao.life/engine.js?v=2.0.2';
       const LANG_TAGS = {
         afr: 'af', ara: 'ar', ces: 'cs', cym: 'cy', deu: 'de', fra: 'fr', gle: 'ga',
         hin: 'hi', hrv: 'hr', ita: 'it', lat: 'la', lit: 'lt', nld: 'nl', por: 'pt',
@@ -525,64 +525,79 @@
       const label = document.getElementById('translateLabel');
       if (!row || !select || !label) return;
 
-      const engine = window.Loqui;
-      if (!engine) {
-        row.hidden = true;
+      // Injected async on purpose: the engine lives on another origin, and a
+      // blocking script tag there would hold up the rest of this page.
+      if (window.Loqui) {
+        start(window.Loqui);
         return;
       }
 
-      function settle(withEnglish) {
-        document.documentElement.lang = withEnglish ? 'en' : LANG_TAGS[select.value.split('-').pop()] || select.value;
-        label.textContent = 'Translate';
-        select.disabled = false;
-      }
+      const loader = document.createElement('script');
+      loader.src = ENGINE;
+      loader.async = true;
+      loader.onload = function () {
+        if (window.Loqui) start(window.Loqui);
+        else row.hidden = true;
+      };
+      loader.onerror = function () {
+        row.hidden = true;
+      };
+      document.head.appendChild(loader);
 
-      // English is this page's language, so it lists what loqui can write from it.
-      engine.languages({ from: 'eng' })
-        .then(function (targets) {
-          if (!targets.length) throw new Error('no targets');
-
-          select.innerHTML = '';
-          const original = document.createElement('option');
-          original.value = '';
-          original.textContent = 'English (original)';
-          select.appendChild(original);
-
-          targets.forEach(function (target) {
-            const option = document.createElement('option');
-            option.value = target.id;
-            option.textContent = target.name;
-            select.appendChild(option);
-          });
-
+      function start(engine) {
+        function settle(withEnglish) {
+          document.documentElement.lang = withEnglish ? 'en' : LANG_TAGS[select.value.split('-').pop()] || select.value;
+          label.textContent = 'Translate';
           select.disabled = false;
-        })
-        .catch(function () {
-          row.hidden = true;
-        });
-
-      select.addEventListener('change', function () {
-        if (!select.value) {
-          engine.restore();
-          settle(true);
-          return;
         }
 
-        label.textContent = 'Translating\u2026';
-        select.disabled = true;
+        // English is this page's language, so it lists what loqui can write from it.
+        engine.languages({ from: 'eng' })
+          .then(function (targets) {
+            if (!targets.length) throw new Error('no targets');
 
-        engine.translatePage({ to: select.value })
-          .then(function () {
-            settle(false);
+            select.innerHTML = '';
+            const original = document.createElement('option');
+            original.value = '';
+            original.textContent = 'English (original)';
+            select.appendChild(original);
+
+            targets.forEach(function (target) {
+              const option = document.createElement('option');
+              option.value = target.id;
+              option.textContent = target.name;
+              select.appendChild(option);
+            });
+
+            select.disabled = false;
           })
           .catch(function () {
-            select.value = '';
+            row.hidden = true;
+          });
+
+        select.addEventListener('change', function () {
+          if (!select.value) {
             engine.restore();
             settle(true);
-            label.textContent = 'Translate failed';
-            setTimeout(function () { label.textContent = 'Translate'; }, 3000);
-          });
-      });
+            return;
+          }
+
+          label.textContent = 'Translating\u2026';
+          select.disabled = true;
+
+          engine.translatePage({ to: select.value })
+            .then(function () {
+              settle(false);
+            })
+            .catch(function () {
+              select.value = '';
+              engine.restore();
+              settle(true);
+              label.textContent = 'Translate failed';
+              setTimeout(function () { label.textContent = 'Translate'; }, 3000);
+            });
+        });
+      }
     })();
   </script>
   <script src="https://tip.jao.life/tip.embed.js?v=3.3.1" data-tip-compact defer></script>
