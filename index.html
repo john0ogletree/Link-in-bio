@@ -471,6 +471,9 @@
       // typed word has to be carried back before it can match: the pack renders
       // "Projects" as "Entwurf", and someone typing "Projekte" means Projects.
       // The translate row hands the reverse direction over once it has loaded.
+      // Only single words go through it, so a plain word list answers, not the
+      // engine's phrase matcher: building that one walks every entry in the
+      // pack and holds the page still for a second on the first tap.
       let toEnglish = null;
       let englishPending = false;
       const englishQueries = new Map();
@@ -656,6 +659,19 @@
         let searchLanguage = 0;
         let searchPrimed = false;
 
+        // A typed word is looked up in the pack's word list as it is. The
+        // engine's translator turns whole sentences and compiles a pattern for
+        // every multi-word entry first, which on a printed dictionary this size
+        // is close to two seconds of blocked main thread, right as someone taps
+        // the box. One word in, one word out needs none of that.
+        function wordLookup(pack) {
+          const lexicon = (pack && pack.lexicon) || {};
+          return function (word) {
+            const key = String(word || '').toLowerCase().trim();
+            return key && Object.prototype.hasOwnProperty.call(lexicon, key) ? lexicon[key] : '';
+          };
+        }
+
         function primeSearch() {
           if (searchPrimed || !select.value || !window.jaoLinksSearch) return;
           searchPrimed = true;
@@ -668,17 +684,15 @@
           window.jaoLinksSearch.setQueryPending(true);
 
           const pending = (back && back !== target
-            ? engine.translator(back)
+            ? engine.load(back)
             : Promise.reject(new Error('no reverse pack'))
           ).catch(function () {
-            return engine.load(target).then(function (pack) {
-              return engine.createTranslator(engine.invertPack(pack));
-            });
+            return engine.load(target).then(engine.invertPack);
           });
 
-          pending.then(function (run) {
+          pending.then(function (pack) {
             if (token !== searchLanguage) return;
-            window.jaoLinksSearch.setQueryTranslator(run);
+            window.jaoLinksSearch.setQueryTranslator(wordLookup(pack));
           }).catch(function () {
             if (token === searchLanguage) window.jaoLinksSearch.setQueryPending(false);
           });
