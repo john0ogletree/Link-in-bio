@@ -450,22 +450,29 @@
       const noResults = document.getElementById('noResults');
 
       // Which heading each card sits under, so searching a group name
-      // ("social", "writing") still finds its cards.
+      // ("social", "writing") still finds its cards. Keep the heading element,
+      // not its text: translating the page rewrites the heading in place.
       const groupOf = new Map();
-      let currentGroup = '';
+      let currentGroup = null;
       linksGrid.querySelectorAll(':scope > *').forEach((el) => {
         if (el.classList.contains('group')) {
-          currentGroup = el.textContent;
+          currentGroup = el;
         } else if (el.classList.contains('link-card')) {
           groupOf.set(el, currentGroup);
         }
       });
 
-      // The page can be translated in place, so keep each card's English text:
-      // searching "support" must still find the Support cards in German.
+      function headingText(card) {
+        const heading = groupOf.get(card);
+        return heading ? heading.textContent : '';
+      }
+
+      // The page can be translated in place: the live text above is the
+      // translation ("Gesellig"), and this holds the English it was translated
+      // from, so searching "support" still finds the Support cards in German.
       const englishText = new Map();
       cards.forEach((card) => {
-        englishText.set(card, (card.textContent + ' ' + (groupOf.get(card) || '')).toLowerCase());
+        englishText.set(card, (card.textContent + ' ' + headingText(card)).toLowerCase());
       });
 
       function filterLinks() {
@@ -475,7 +482,7 @@
         clearBtn.classList.toggle('visible', query.length > 0);
 
         cards.forEach((card) => {
-          const text = (card.textContent + ' ' + (groupOf.get(card) || '')).toLowerCase();
+          const text = (card.textContent + ' ' + headingText(card)).toLowerCase();
           const original = englishText.get(card) || '';
           const href = (card.getAttribute('href') || card.getAttribute('data-href') || '').toLowerCase();
           const isMatch = original.includes(query) || text.includes(query) || href.includes(query);
