@@ -819,17 +819,19 @@
           return lookup;
         }
 
-        function primeSearch() {
-          if (searchPrimed || !select.value || !window.jaoLinksSearch) return;
-          searchPrimed = true;
+        // Both packs, fetched once per language and kept: the reverse pack is
+        // a few megabytes, so the fetches start as soon as the page is idle
+        // after a language switch, and a tap on the box joins what is already
+        // running instead of starting over.
+        let pair = null;
 
+        function packPair() {
           const token = searchLanguage;
           const target = select.value;
+          if (pair && pair.token === token && pair.target === target) return pair.promise;
+
           const parts = String(target).split('-');
           const back = parts.length === 2 ? parts[1] + '-' + parts[0] : '';
-
-          window.jaoLinksSearch.setQueryPending(true);
-
           const reversed = back && back !== target
             ? engine.load(back).catch(noReverse)
             : noReverse();
@@ -838,10 +840,58 @@
             return engine.load(target).then(engine.invertPack);
           }
 
-          Promise.all([
+          const promise = Promise.all([
             reversed,
             engine.load(target).catch(function () { return null; })
-          ]).then(function (loaded) {
+          ]);
+
+          pair = { token: token, target: target, promise: promise };
+          return promise;
+        }
+
+        let idleId = 0;
+        let idleKind = '';
+
+        function cancelWarm() {
+          if (!idleId) return;
+          if (idleKind === 'idle' && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
+          else clearTimeout(idleId);
+          idleId = 0;
+          idleKind = '';
+        }
+
+        function warmUp() {
+          idleId = 0;
+          idleKind = '';
+          if (searchPrimed || !select.value) return;
+          // A phone on a metered link should not spend it without a tap.
+          const link = navigator.connection;
+          if (link && link.saveData) return;
+          packPair();
+        }
+
+        // After a language switch the page is quiet, so the packs can come in
+        // before anyone touches the box.
+        function scheduleWarm() {
+          cancelWarm();
+          if (window.requestIdleCallback) {
+            idleKind = 'idle';
+            idleId = window.requestIdleCallback(warmUp, { timeout: 3000 });
+          } else {
+            idleKind = 'time';
+            idleId = setTimeout(warmUp, 1500);
+          }
+        }
+
+        function primeSearch() {
+          if (searchPrimed || !select.value || !window.jaoLinksSearch) return;
+          searchPrimed = true;
+          cancelWarm();
+
+          const token = searchLanguage;
+          window.jaoLinksSearch.setQueryPending(true);
+
+          packPair().then(function (loaded) {
             if (token !== searchLanguage) return;
             const pack = loaded[0];
             const forward = loaded[1];
@@ -855,6 +905,8 @@
         function unwireSearch() {
           searchLanguage++;
           searchPrimed = false;
+          pair = null;
+          cancelWarm();
           if (window.jaoLinksSearch) window.jaoLinksSearch.setQueryTranslator(null);
         }
 
@@ -888,6 +940,7 @@
               // Someone already in the search box should not have to leave and
               // come back for the new language's words to work.
               if (searchBox && (document.activeElement === searchBox || searchBox.value)) primeSearch();
+              else scheduleWarm();
             })
             .catch(function () {
               select.value = '';
