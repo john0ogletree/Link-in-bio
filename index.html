@@ -461,6 +461,13 @@
         }
       });
 
+      // The page can be translated in place, so keep each card's English text:
+      // searching "support" must still find the Support cards in German.
+      const englishText = new Map();
+      cards.forEach((card) => {
+        englishText.set(card, (card.textContent + ' ' + (groupOf.get(card) || '')).toLowerCase());
+      });
+
       function filterLinks() {
         const query = searchInput.value.trim().toLowerCase();
         let visibleCount = 0;
@@ -469,8 +476,9 @@
 
         cards.forEach((card) => {
           const text = (card.textContent + ' ' + (groupOf.get(card) || '')).toLowerCase();
+          const original = englishText.get(card) || '';
           const href = (card.getAttribute('href') || card.getAttribute('data-href') || '').toLowerCase();
-          const isMatch = text.includes(query) || href.includes(query);
+          const isMatch = original.includes(query) || text.includes(query) || href.includes(query);
 
           card.style.display = isMatch ? 'flex' : 'none';
           if (isMatch) visibleCount++;
