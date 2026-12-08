@@ -237,6 +237,13 @@
       opacity: 0.8;
     }
 
+    /* Phones: one card per row, two across wraps the version badges */
+    @media (max-width: 480px) {
+      .links {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Smartwatch & Ultra-Small Viewports (< 240px) */
     @media (max-width: 240px) {
       body {
