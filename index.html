@@ -715,31 +715,145 @@
         note.hidden = false;
       }
 
-      // Injected async on purpose: the engine lives on another origin, and a
-      // blocking script tag there would hold up the rest of this page.
+      // A stalled engine or manifest must not leave the row loading forever.
+      const guard = setTimeout(noMenu, ENGINE_TIMEOUT);
+
+      // The engine is the one file that turns the menu on, and a visitor with
+      // no link should still get the menu. So its text is kept in the browser's
+      // own store (IndexedDB), which lives far longer than a cache: a stored
+      // copy starts the menu at once, with no download, and a fresh copy is
+      // fetched only when the store has none. The script then runs from a blob,
+      // so no file has to be reachable behind it.
+      const STORE = 'jao-engine';
+      // How often a stored copy is checked against loqui, in ms. The version in
+      // the address is the main signal; this covers a fix shipped without one.
+      const KEEP_FOR = 600000;
+
+      function store() {
+        return new Promise(function (yes, no) {
+          if (!window.indexedDB) return no(new Error('no store'));
+          const ask = indexedDB.open(STORE, 1);
+          ask.onupgradeneeded = function () {
+            ask.result.createObjectStore('scripts');
+          };
+          ask.onsuccess = function () { yes(ask.result); };
+          ask.onerror = function () { no(ask.error); };
+        });
+      }
+
+      function read() {
+        return store().then(function (db) {
+          return new Promise(function (yes) {
+            const ask = db.transaction('scripts').objectStore('scripts').get(ENGINE);
+            ask.onsuccess = function () { yes(ask.result || null); };
+            ask.onerror = function () { yes(null); };
+          });
+        }).catch(function () { return null; });
+      }
+
+      // One script is all the store holds, so an older version goes.
+      function keep(code) {
+        return store().then(function (db) {
+          return new Promise(function (yes) {
+            const tx = db.transaction('scripts', 'readwrite');
+            const scripts = tx.objectStore('scripts');
+            scripts.clear();
+            scripts.put({ code: code, at: Date.now() }, ENGINE);
+            tx.oncomplete = function () { yes(); };
+            tx.onerror = function () { yes(); };
+            tx.onabort = function () { yes(); };
+          });
+        }).catch(function () {});
+      }
+
+      function forget() {
+        return store().then(function (db) {
+          db.transaction('scripts', 'readwrite').objectStore('scripts').delete(ENGINE);
+        }).catch(function () {});
+      }
+
+      function isScript(response) {
+        if (!response.ok) return false;
+        const type = (response.headers.get('content-type') || '').toLowerCase();
+        return type.indexOf('javascript') !== -1;
+      }
+
+      // A stored copy answers now; loqui's copy is fetched in the background,
+      // ready for the next visit, so a fix without a new version still lands.
+      function freshen(kept) {
+        if (navigator.onLine === false) return;
+        if (kept.at && Date.now() - kept.at < KEEP_FOR) return;
+        fetch(ENGINE).then(function (response) {
+          return isScript(response) ? response.text() : null;
+        }).then(function (code) {
+          if (code) keep(code);
+        }).catch(function () {});
+      }
+
+      function download() {
+        fetch(ENGINE).then(function (response) {
+          if (!isScript(response)) throw new Error('engine');
+          return response.text();
+        }).then(function (code) {
+          keep(code);
+          run(code, false);
+        }).catch(noMenu);
+      }
+
+      // A stored copy that gives no engine is worth nothing: it goes, and the
+      // host is asked once. A second failure leaves the row with words.
+      function run(code, fromStore) {
+        const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+        const loader = document.createElement('script');
+        loader.async = true;
+        loader.onload = function () {
+          URL.revokeObjectURL(url);
+          if (window.Loqui) return start(window.Loqui);
+          if (!fromStore) return noMenu();
+          forget();
+          download();
+        };
+        loader.onerror = loader.onload;
+        loader.src = url;
+        document.head.appendChild(loader);
+      }
+
+      // Nothing usable came: no stored copy and no link, or a host that is
+      // broken. The row stays, with words, so a visitor is not left staring at
+      // an empty space; the reason follows when the link is the cause.
+      function noMenu() {
+        clearTimeout(guard);
+        select.innerHTML = '';
+        const option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'No languages yet';
+        select.appendChild(option);
+        select.disabled = true;
+        label.textContent = 'Translate';
+        noLink().then(function (offline) {
+          if (offline) waitNote();
+        });
+      }
+
+      function waitNote() {
+        if (!note) return;
+        note.textContent = 'Translation needs a connection once. After that it works offline.';
+        note.hidden = false;
+      }
+
       if (window.Loqui) {
         start(window.Loqui);
         return;
       }
 
-      // A stalled engine or manifest must not leave the row loading forever.
-      // The row never comes back, so hiding it is all there is to do.
-      const guard = setTimeout(hideRow, ENGINE_TIMEOUT);
-
-      function hideRow() {
-        clearTimeout(guard);
-        row.hidden = true;
-      }
-
-      const loader = document.createElement('script');
-      loader.src = ENGINE;
-      loader.async = true;
-      loader.onload = function () {
-        if (window.Loqui) start(window.Loqui);
-        else hideRow();
-      };
-      loader.onerror = hideRow;
-      document.head.appendChild(loader);
+      read().then(function (kept) {
+        if (kept && kept.code) {
+          run(kept.code, true);
+          freshen(kept);
+          return;
+        }
+        download();
+      });
 
       function start(engine) {
         function settle(withEnglish) {
@@ -769,7 +883,7 @@
 
             select.disabled = false;
           })
-          .catch(hideRow);
+          .catch(noMenu);
 
         // Search matches this page's English text, so a word typed in the
         // chosen language has to be carried back: "Projekte" only finds
