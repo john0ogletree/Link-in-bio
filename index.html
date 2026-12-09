@@ -917,6 +917,9 @@
 
             reverseReady = true;
             window.jaoLinksSearch.setQueryTranslator(wordLookup(pack, forward));
+            // Those packs are on disk as the library's second copy; let them
+            // wait for a quiet moment, then go.
+            if (window.jaoDropLibraryPacks) window.jaoDropLibraryPacks(30000);
           }).catch(function () {
             if (token === searchLanguage) window.jaoLinksSearch.setQueryPending(false);
           });
@@ -957,6 +960,9 @@
           engine.translatePage({ to: target })
             .then(function () {
               settle(false);
+              // The pack is in memory and the worker holds the one on disk, so
+              // the library's second copy can go once the page is quiet.
+              if (window.jaoDropLibraryPacks) window.jaoDropLibraryPacks(30000);
               // Someone already in the search box should not have to leave and
               // come back for the new language's words to work.
               if (searchBox && (document.activeElement === searchBox || searchBox.value)) primeSearch();
@@ -979,18 +985,39 @@
     // them again: a small service worker keeps them in the browser. Without
     // service workers nothing changes, and the browser's own cache still helps.
     if ('serviceWorker' in navigator) {
+      // The translate library keeps its own copy of each pack, made from the
+      // bytes the worker just handed it. That copy is disk space for nothing:
+      // the library holds the pack in memory while the page is open, and the
+      // worker holds the one on disk. The worker drops any cache that holds a
+      // pack, so this copy goes when the page is quiet or hidden. A pack asked
+      // for again comes from the worker, with nothing downloaded.
+      let dropTimer = 0;
+
+      window.jaoDropLibraryPacks = function (wait) {
+        clearTimeout(dropTimer);
+        dropTimer = setTimeout(function () {
+          dropTimer = 0;
+          if (navigator.serviceWorker.controller) {
+            navigator.serviceWorker.controller.postMessage('drop-packs');
+          }
+        }, wait || 0);
+      };
+
+      // Switching apps or tabs is the safest moment: nothing is loading and
+      // the page keeps its packs in memory.
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') window.jaoDropLibraryPacks(0);
+      });
+      window.addEventListener('pagehide', function () {
+        window.jaoDropLibraryPacks(0);
+      });
+
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
 
-        // The translate library keeps its own copy of each pack and hands
-        // that copy over before the worker can look for a newer one, so a
-        // visitor could see last visit's pack. The library picks where that
-        // copy lives and what it is called, so the worker finds it by what it
-        // holds, not by its name: the copy goes, and the library then takes
-        // the pack from the worker, which can see a new version.
-        if (navigator.serviceWorker.controller) {
-          navigator.serviceWorker.controller.postMessage('drop-packs');
-        }
+        // This also clears a copy left by the last visit, before the library
+        // has asked for anything: a stale copy must not answer.
+        window.jaoDropLibraryPacks(0);
       });
     }
   </script>
