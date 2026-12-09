@@ -1,7 +1,7 @@
-// Keeps the language packs and the loqui engine this browser has downloaded,
-// so a returning visitor does not download them again and a slow link still
-// translates. Nothing else is touched: every other request goes to the
-// network as usual.
+// Keeps this page, the language packs and the loqui engine the browser has
+// downloaded, so a returning visitor does not download them again, and a slow
+// or dead link still opens a page that translates. Nothing else is touched:
+// every other request goes to the network as usual.
 const CACHE = 'jao-packs-v2';
 const OLD = ['jao-packs-v1'];
 const LIMIT = 12; // packs kept; the oldest go first
@@ -9,6 +9,9 @@ const PACK_HOST = 'loqui.jao.life';
 const PACK_PATH = '/data/';
 const MANIFEST = '/data/manifest.json'; // a pack request, but never dropped
 const ENGINE_PATH = '/engine.js';
+// How long the network gets to answer a page visit, in ms. A stored page
+// answers when the network fails or takes longer than this.
+const PAGE_WAIT = 3000;
 // A stored engine is checked against the host this often, in ms. The version
 // in the address of the script is the main signal; this is the safety net for
 // a fix that ships without a new version.
@@ -28,7 +31,13 @@ function isEngine(url) {
   return url.hostname === PACK_HOST && url.pathname === ENGINE_PATH;
 }
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', (event) => {
+  // The visit that brought this worker in was answered before the worker could
+  // see it, so the page is stored here. Without this the page is only kept on
+  // the visit after the next one.
+  event.waitUntil(keepPage().catch(() => {}));
+  event.waitUntil(self.skipWaiting());
+});
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -59,14 +68,50 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Opening the page clears a copy the translate library may have left. Packs
-  // are not checked here: a visitor who reads one language must not pay a
-  // question about eleven others. The question is asked when a pack is
-  // handed over, in respond().
-  if (event.request.mode === 'navigate') {
+  if (event.request.method === 'GET' && event.request.mode === 'navigate') {
+    event.respondWith(page(event, event.request));
+    // Opening the page clears a copy the translate library may have left.
+    // Packs are not checked here: a visitor who reads one language must not
+    // pay a question about eleven others. The question is asked when a pack
+    // is handed over, in respond().
     event.waitUntil(dropOtherStores().catch(() => {}));
   }
 });
+
+// A visitor on a slow or dead link should still get the page, and the page is
+// all that is missing: the engine and the packs are already stored. The
+// network answers first, so a changed page is never missed. The stored copy
+// answers only when the network fails or is too slow.
+async function page(event, request) {
+  const key = request.url;
+  const cache = await caches.open(CACHE);
+  const kept = await cache.match(key);
+  if (!kept) return fetch(request); // first visit: the network is the only answer
+
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), PAGE_WAIT);
+  try {
+    const fresh = await fetch(request, { signal: stop.signal });
+    if (!fresh.ok) return kept;
+    event.waitUntil(cache.put(key, fresh.clone()).catch(() => {}));
+    return fresh;
+  } catch (error) {
+    return kept;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Stores the page this worker belongs to, as of now.
+async function keepPage() {
+  const scope = self.registration.scope;
+  const cache = await caches.open(CACHE);
+  const response = await fetch(scope, { cache: 'no-store' });
+  if (!response.ok) return;
+  const type = response.headers.get('content-type') || '';
+  if (type.indexOf('html') === -1) return;
+  await cache.put(scope, response.clone());
+}
 
 // The engine turns the words on the page into another language. Two thirds of
 // a first translation is the engine's own download, and a slow link can stretch
