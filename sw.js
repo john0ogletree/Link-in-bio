@@ -43,11 +43,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Opening the page is the good moment to look for new versions: the check
-  // runs beside the page, so by the time a language is picked the store is
-  // current and the pack arrives with no wait.
+  // Opening the page clears a copy the translate library may have left. Packs
+  // are not checked here: a visitor who reads one language must not pay a
+  // question about eleven others. The question is asked when a pack is
+  // handed over, in respond().
   if (event.request.mode === 'navigate') {
-    event.waitUntil(Promise.all([refresh(), dropOtherStores()]).catch(() => {}));
+    event.waitUntil(dropOtherStores().catch(() => {}));
   }
 });
 
@@ -64,16 +65,6 @@ async function respond(event, key, request) {
     event.waitUntil(cache.put(key, response.clone()).then(() => trim()).catch(() => {}));
   }
   return response;
-}
-
-// Every stored pack, one question each, all at once.
-async function refresh() {
-  const cache = await caches.open(CACHE);
-  const keys = await cache.keys();
-  await Promise.all(keys.map(async (request) => {
-    const kept = await cache.match(request);
-    if (kept) await replaced(cache, request.url, kept);
-  }));
 }
 
 // The translate library keeps its own copy of each pack and hands that copy
