@@ -134,8 +134,22 @@
       width: 100%;
       margin-bottom: clamp(14px, 2vw, 32px);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: clamp(8px, 1vw, 14px);
+    }
+
+    /* Why a language did not open: it needs one download it does not have. */
+    .translate-note {
+      flex-basis: 100%;
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: clamp(0.72rem, 1.1vw, 0.95rem);
+      line-height: 1.45;
+    }
+
+    .translate-note[hidden] {
+      display: none;
     }
 
     .translate-label {
@@ -363,6 +377,7 @@
     <select id="translateSelect" class="translate-select" disabled>
       <option value="" selected>Loading languages…</option>
     </select>
+    <p class="translate-note" id="translateNote" role="status" aria-live="polite" hidden></p>
   </div>
 
   <!-- Primary Links -->
@@ -647,6 +662,7 @@
   <script>
     (function () {
       const ENGINE = 'https://loqui.jao.life/engine.js?v=2.0.5';
+      const HOST = 'https://loqui.jao.life/';
       const ENGINE_TIMEOUT = 10000;
       const LANG_TAGS = {
         afr: 'af', ara: 'ar', ces: 'cs', cym: 'cy', deu: 'de', fra: 'fr', gle: 'ga',
@@ -657,7 +673,47 @@
       const row = document.getElementById('translateRow');
       const select = document.getElementById('translateSelect');
       const label = document.getElementById('translateLabel');
+      const note = document.getElementById('translateNote');
       if (!row || !select || !label) return;
+
+      function clearNote() {
+        if (note) note.hidden = true;
+      }
+
+      // A language that was never stored needs one download. So when the link
+      // is dead, say that, instead of blaming the language: the same choice
+      // works on the next visit with a link. The host is asked, because a page
+      // that loaded from the browser's store can still have a live link. It is
+      // the host's front page, not a pack: the worker stores packs, and a
+      // stored pack would answer here even with no link.
+      function noLink() {
+        if (navigator.onLine === false) return Promise.resolve(true);
+
+        const stop = new AbortController();
+        const timer = setTimeout(function () { stop.abort(); }, 4000);
+        return fetch(HOST, {
+          method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: stop.signal
+        }).then(function () {
+          clearTimeout(timer);
+          return false; // the host answered: the link works
+        }, function () {
+          clearTimeout(timer);
+          return true; // no answer: no link
+        });
+      }
+
+      // The name the visitor picked, before the menu goes back to English.
+      function chosenName() {
+        const option = select.options[select.selectedIndex];
+        return option && option.value ? option.textContent : '';
+      }
+
+      function explain(name) {
+        if (!note) return;
+        const who = name || 'This language';
+        note.textContent = who + ' needs a connection once. After that it works offline.';
+        note.hidden = false;
+      }
 
       // Injected async on purpose: the engine lives on another origin, and a
       // blocking script tag there would hold up the rest of this page.
@@ -724,6 +780,9 @@
         // search box, not on every language switch.
         let searchLanguage = 0;
         let searchPrimed = false;
+        // Counts choices, so a slow answer about a dead link cannot put its
+        // note under a language the visitor picked afterwards.
+        let attempt = 0;
         // When both packs are already in memory the reverse pack can land
         // before the forward pack's answer is even asked for; that later
         // answer must not take the better one's place.
@@ -942,6 +1001,9 @@
         }
 
         select.addEventListener('change', function () {
+          clearNote();
+          const mine = ++attempt;
+
           if (!select.value) {
             engine.restore();
             settle(true);
@@ -969,12 +1031,22 @@
               else scheduleWarm();
             })
             .catch(function () {
+              const name = chosenName();
               select.value = '';
               engine.restore();
               settle(true);
               unwireSearch();
               label.textContent = 'Translate failed';
               setTimeout(function () { label.textContent = 'Translate'; }, 3000);
+
+              // The menu is back to English. If the link is gone, the reason
+              // is missing bytes, not a broken language, and the visitor can
+              // see why the same choice will work later.
+              noLink().then(function (offline) {
+                if (!offline || mine !== attempt) return;
+                label.textContent = 'Translate';
+                explain(name);
+              });
             });
         });
       }
