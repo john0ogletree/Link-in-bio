@@ -984,11 +984,12 @@
 
         // The translate library keeps its own copy of each pack and hands
         // that copy over before the worker can look for a newer one, so a
-        // visitor could see last visit's pack. While the worker holds the
-        // packs, the library's copy is a second store of the same bytes, so
-        // it goes; the library then takes the pack from the worker.
-        if (navigator.serviceWorker.controller && window.caches) {
-          caches.delete('loqui-packs-v1').catch(function () {});
+        // visitor could see last visit's pack. The library picks where that
+        // copy lives and what it is called, so the worker finds it by what it
+        // holds, not by its name: the copy goes, and the library then takes
+        // the pack from the worker, which can see a new version.
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage('drop-packs');
         }
       });
     }
