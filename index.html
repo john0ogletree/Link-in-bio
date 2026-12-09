@@ -869,6 +869,50 @@
       });
 
       function start(engine) {
+        // The menu holds loqui's own names, in English. That is right while the
+        // page is in English, and wrong once it is not: a German page should
+        // say "Deutsch". So each name is read out of the pack that translated
+        // the page, and a name the pack does not carry keeps its English text.
+        let names = [];
+
+        function englishNames() {
+          names = Array.prototype.map.call(select.options, function (option) {
+            return option.textContent;
+          });
+        }
+
+        // German writes its nouns with a capital, and the pack carries the
+        // words in small letters.
+        function upper(word) {
+          return word.charAt(0).toUpperCase() + word.slice(1);
+        }
+
+        function localiseMenu(pack) {
+          const lexicon = (pack && pack.lexicon) || {};
+          Array.prototype.forEach.call(select.options, function (option, index) {
+            const was = names[index];
+            if (!was) return;
+
+            if (index === 0) {
+              const english = lexicon.english;
+              const original = lexicon.original;
+              if (typeof english === 'string' && english) {
+                option.textContent = upper(english) + ' (' + (typeof original === 'string' && original ? upper(original) : 'original') + ')';
+              }
+              return;
+            }
+
+            const word = lexicon[was.toLowerCase()];
+            if (typeof word === 'string' && word && word.indexOf(' ') === -1) option.textContent = upper(word);
+          });
+        }
+
+        function restoreNames() {
+          Array.prototype.forEach.call(select.options, function (option, index) {
+            if (names[index]) option.textContent = names[index];
+          });
+        }
+
         function settle(withEnglish) {
           document.documentElement.lang = withEnglish ? 'en' : LANG_TAGS[select.value.split('-').pop()] || select.value;
           label.textContent = 'Translate';
@@ -895,6 +939,7 @@
             });
 
             select.disabled = false;
+            englishNames();
           })
           .catch(noMenu);
 
@@ -1134,6 +1179,7 @@
           if (!select.value) {
             engine.restore();
             settle(true);
+            restoreNames();
             unwireSearch();
             return;
           }
@@ -1149,6 +1195,8 @@
           engine.translatePage({ to: target })
             .then(function () {
               settle(false);
+              // The words around the menu are translated, so its names follow.
+              engine.load(target).then(localiseMenu).catch(function () {});
               // The pack is in memory and the worker holds the one on disk, so
               // the library's second copy can go once the page is quiet.
               if (window.jaoDropLibraryPacks) window.jaoDropLibraryPacks(30000);
@@ -1162,6 +1210,7 @@
               select.value = '';
               engine.restore();
               settle(true);
+              restoreNames();
               unwireSearch();
               label.textContent = 'Translate failed';
               setTimeout(function () { label.textContent = 'Translate'; }, 3000);
