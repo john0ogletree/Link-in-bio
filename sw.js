@@ -4,6 +4,8 @@
 const CACHE = 'jao-packs-v2';
 const OLD = ['jao-packs-v1'];
 const LIMIT = 12; // packs kept; the oldest go first
+const PACK_HOST = 'loqui.jao.life';
+const PACK_PATH = '/data/';
 // How long a "this pack is current" answer is trusted, in ms. One page asks
 // for the same pack twice; the second ask must not cost another question.
 const FRESH_FOR = 10000;
@@ -11,20 +13,32 @@ const FRESH_FOR = 10000;
 // long, and the stored copy answers if it does not reply in time.
 const ASK_WAIT = 2000;
 
+function isPack(url) {
+  return url.hostname === PACK_HOST && url.pathname.startsWith(PACK_PATH);
+}
+
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     await self.clients.claim();
     for (const name of OLD) await caches.delete(name);
+    await dropOtherStores();
   })());
+});
+
+// The page asks for this as it opens, so a store the translate library made
+// while the page was loading goes as well.
+self.addEventListener('message', (event) => {
+  if (event.data === 'drop-packs') {
+    event.waitUntil(dropOtherStores().catch(() => {}));
+  }
 });
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  if (event.request.method === 'GET' && url.hostname === 'loqui.jao.life'
-      && url.pathname.startsWith('/data/')) {
+  if (event.request.method === 'GET' && isPack(url)) {
     event.respondWith(respond(event, url.href, event.request));
     return;
   }
@@ -32,7 +46,9 @@ self.addEventListener('fetch', (event) => {
   // Opening the page is the good moment to look for new versions: the check
   // runs beside the page, so by the time a language is picked the store is
   // current and the pack arrives with no wait.
-  if (event.request.mode === 'navigate') event.waitUntil(refresh());
+  if (event.request.mode === 'navigate') {
+    event.waitUntil(Promise.all([refresh(), dropOtherStores()]).catch(() => {}));
+  }
 });
 
 async function respond(event, key, request) {
@@ -57,6 +73,33 @@ async function refresh() {
   await Promise.all(keys.map(async (request) => {
     const kept = await cache.match(request);
     if (kept) await replaced(cache, request.url, kept);
+  }));
+}
+
+// The translate library keeps its own copy of each pack and hands that copy
+// over before this worker is asked for one, so a visitor could see last
+// visit's pack. The library chooses that store and its name. So no name is
+// assumed: a cache goes when it holds a pack. With it gone, the library takes
+// every pack from here, where a new version is found.
+async function dropOtherStores() {
+  let names = [];
+  try {
+    names = await caches.keys();
+  } catch (error) {
+    return; // no Cache Storage, or it refused: nothing to do
+  }
+
+  await Promise.all(names.map(async (name) => {
+    if (name === CACHE) return;
+    try {
+      const cache = await caches.open(name);
+      const requests = await cache.keys();
+      if (requests.some((request) => isPack(new URL(request.url)))) {
+        await caches.delete(name);
+      }
+    } catch (error) {
+      // One unreadable cache must not stop the others.
+    }
   }));
 }
 
