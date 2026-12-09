@@ -61,9 +61,14 @@ async function replaced(event, cache, key, kept) {
   const was = kept.headers.get('last-modified');
   const size = head.headers.get('content-length');
   const had = kept.headers.get('content-length');
-  const moved = (stamp && was && stamp !== was) || (size && had && size !== had);
 
-  if (!moved) {
+  // The host answers from more than one edge, and the same file can carry a
+  // slightly different stamp on each. So only a newer stamp is a new version:
+  // an older one is a stale edge and must not push the pack backwards.
+  const newer = stamp && was && Date.parse(stamp) > Date.parse(was);
+  const unknown = (!stamp || !was) && size && had && size !== had;
+
+  if (!newer && !unknown) {
     seen.set(key, Date.now());
     return null;
   }
