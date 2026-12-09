@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- The engine comes from another host, and the first translation waits for
+       that connection. Opening it now saves that wait. A visitor who already
+       has the engine does not need it, so the page takes it away. -->
+  <link id="loquiPreconnect" rel="preconnect" href="https://loqui.jao.life" crossorigin />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>John Ogletree — Links</title>
   <meta name="description" content="Independent developer, designer and creator — links to projects, socials and the jao.life ecosystem.">
@@ -741,6 +745,14 @@
         });
       }
 
+      // The head opened a connection to loqui so the engine could start
+      // sooner. A visitor who already has the engine needs nothing from that
+      // host, so the hint goes and no connection is held for it.
+      function dropPreconnect() {
+        const warm = document.getElementById('loquiPreconnect');
+        if (warm) warm.parentNode.removeChild(warm);
+      }
+
       function read() {
         return store().then(function (db) {
           return new Promise(function (yes) {
@@ -848,6 +860,7 @@
 
       read().then(function (kept) {
         if (kept && kept.code) {
+          dropPreconnect();
           run(kept.code, true);
           freshen(kept);
           return;
