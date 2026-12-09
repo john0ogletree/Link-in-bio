@@ -1,11 +1,18 @@
-// Keeps the language packs this browser has downloaded, so a returning
-// visitor does not download them again. Nothing else is touched: every other
-// request goes to the network as usual.
+// Keeps the language packs and the loqui engine this browser has downloaded,
+// so a returning visitor does not download them again and a slow link still
+// translates. Nothing else is touched: every other request goes to the
+// network as usual.
 const CACHE = 'jao-packs-v2';
 const OLD = ['jao-packs-v1'];
 const LIMIT = 12; // packs kept; the oldest go first
 const PACK_HOST = 'loqui.jao.life';
 const PACK_PATH = '/data/';
+const MANIFEST = '/data/manifest.json'; // a pack request, but never dropped
+const ENGINE_PATH = '/engine.js';
+// A stored engine is checked against the host this often, in ms. The version
+// in the address of the script is the main signal; this is the safety net for
+// a fix that ships without a new version.
+const ENGINE_FOR = 600000;
 // How long a "this pack is current" answer is trusted, in ms. One page asks
 // for the same pack twice; the second ask must not cost another question.
 const FRESH_FOR = 10000;
@@ -15,6 +22,10 @@ const ASK_WAIT = 2000;
 
 function isPack(url) {
   return url.hostname === PACK_HOST && url.pathname.startsWith(PACK_PATH);
+}
+
+function isEngine(url) {
+  return url.hostname === PACK_HOST && url.pathname === ENGINE_PATH;
 }
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -38,6 +49,11 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
+  if (event.request.method === 'GET' && isEngine(url)) {
+    event.respondWith(engine(event, url.href));
+    return;
+  }
+
   if (event.request.method === 'GET' && isPack(url)) {
     event.respondWith(respond(event, url.href, event.request));
     return;
@@ -51,6 +67,44 @@ self.addEventListener('fetch', (event) => {
     event.waitUntil(dropOtherStores().catch(() => {}));
   }
 });
+
+// The engine turns the words on the page into another language. Two thirds of
+// a first translation is the engine's own download, and a slow link can stretch
+// that past the wait the page allows. So the engine is kept like a pack: the
+// stored copy answers at once, and the host's copy takes its place in the
+// background, ready for the next visit.
+const asked = new Map();
+
+async function engine(event, key) {
+  const cache = await caches.open(CACHE);
+  const kept = await cache.match(key);
+  if (kept) {
+    event.waitUntil(refreshEngine(cache, key).catch(() => {}));
+    return kept;
+  }
+
+  const response = await fetch(event.request);
+  // A store that fails is harmless: the visitor still gets the engine now.
+  if (response.ok || response.type === 'opaque') {
+    event.waitUntil(cache.put(key, response.clone()).catch(() => {}));
+  }
+  return response;
+}
+
+// Never holds an answer back: this runs after the stored copy is handed over.
+// A host that is slow, missing or answering something other than a script
+// leaves the stored copy in place.
+async function refreshEngine(cache, key) {
+  const at = asked.get(key);
+  if (at && Date.now() - at < ENGINE_FOR) return;
+  asked.set(key, Date.now());
+
+  const response = await fetch(key, { cache: 'no-store' });
+  if (!response.ok) return;
+  const type = response.headers.get('content-type') || '';
+  if (type.indexOf('javascript') === -1) return;
+  await cache.put(key, response.clone());
+}
 
 async function respond(event, key, request) {
   const cache = await caches.open(CACHE);
@@ -145,10 +199,14 @@ async function replaced(cache, key, kept) {
 }
 
 // A visitor who tries many languages must not fill the phone: keep the newest
-// few packs and drop the rest.
+// few packs and drop the rest. The engine and the list of languages stay: they
+// are small, and without them no pack is of any use.
 async function trim() {
   const cache = await caches.open(CACHE);
-  const keys = await cache.keys();
+  const keys = (await cache.keys()).filter((request) => {
+    const url = new URL(request.url);
+    return isPack(url) && url.pathname !== MANIFEST;
+  });
   if (keys.length <= LIMIT) return;
   for (const key of keys.slice(0, keys.length - LIMIT)) {
     await cache.delete(key);
