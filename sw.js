@@ -7,6 +7,9 @@ const LIMIT = 12; // packs kept; the oldest go first
 // How long a "this pack is current" answer is trusted, in ms. One page asks
 // for the same pack twice; the second ask must not cost another question.
 const FRESH_FOR = 10000;
+// The freshness question must never hold the pack back: a slow host gets this
+// long, and the stored copy answers if it does not reply in time.
+const ASK_WAIT = 2000;
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -18,16 +21,24 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.hostname !== 'loqui.jao.life' || !url.pathname.startsWith('/data/')) return;
-  event.respondWith(respond(event, url.href, event.request));
+
+  if (event.request.method === 'GET' && url.hostname === 'loqui.jao.life'
+      && url.pathname.startsWith('/data/')) {
+    event.respondWith(respond(event, url.href, event.request));
+    return;
+  }
+
+  // Opening the page is the good moment to look for new versions: the check
+  // runs beside the page, so by the time a language is picked the store is
+  // current and the pack arrives with no wait.
+  if (event.request.mode === 'navigate') event.waitUntil(refresh());
 });
 
 async function respond(event, key, request) {
   const cache = await caches.open(CACHE);
   const kept = await cache.match(key);
-  if (kept) return (await replaced(event, cache, key, kept)) || kept;
+  if (kept) return (await replaced(cache, key, kept)) || kept;
 
   const response = await fetch(request);
   if (response.ok) {
@@ -39,21 +50,35 @@ async function respond(event, key, request) {
   return response;
 }
 
+// Every stored pack, one question each, all at once.
+async function refresh() {
+  const cache = await caches.open(CACHE);
+  const keys = await cache.keys();
+  await Promise.all(keys.map(async (request) => {
+    const kept = await cache.match(request);
+    if (kept) await replaced(cache, request.url, kept);
+  }));
+}
+
 // The store must not hide a republished pack from a returning visitor, so the
 // stored copy is checked against the server before it is handed over. A HEAD
 // costs a few hundred bytes; the pack itself comes down again only when the
-// server says it changed.
+// server has a newer one.
 const seen = new Map();
 
-async function replaced(event, cache, key, kept) {
+async function replaced(cache, key, kept) {
   const at = seen.get(key);
   if (at && Date.now() - at < FRESH_FOR) return null;
 
-  let head;
+  let head = null;
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), ASK_WAIT);
   try {
-    head = await fetch(key, { method: 'HEAD', cache: 'no-store' });
+    head = await fetch(key, { method: 'HEAD', cache: 'no-store', signal: stop.signal });
   } catch (error) {
-    return null; // no link: the stored copy still answers
+    return null; // no link, or too slow: the stored copy still answers
+  } finally {
+    clearTimeout(timer);
   }
   if (!head.ok) return null;
 
@@ -76,7 +101,8 @@ async function replaced(event, cache, key, kept) {
   try {
     const fresh = await fetch(key, { cache: 'no-store' });
     if (!fresh.ok) return null;
-    event.waitUntil(cache.put(key, fresh.clone()).then(() => trim()).catch(() => {}));
+    await cache.put(key, fresh.clone());
+    await trim();
     seen.set(key, Date.now());
     return fresh;
   } catch (error) {
