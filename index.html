@@ -170,6 +170,24 @@
       color: var(--text-secondary);
     }
 
+    /* A short screen, like a phone on its side, gets a one-line card, so the
+       page keeps more of its height for the links */
+    @media (max-height: 480px) {
+      .tip-card {
+        gap: 8px;
+        padding: 7px 11px;
+        border-radius: 10px;
+      }
+
+      .tip-card-sub {
+        display: none;
+      }
+
+      .tip-card-title {
+        font-size: 0.8rem;
+      }
+    }
+
     /* Profile Header */
     .name {
       font-size: clamp(1.1rem, 2.8vw, 3.25rem);
