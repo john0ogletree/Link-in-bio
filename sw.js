@@ -32,6 +32,11 @@ self.addEventListener('fetch', (event) => {
 // A visitor on a slow or dead link should still get the page, and the page is
 // all that is kept. The network answers first, so a changed page is never
 // missed. The stored copy answers only when the network fails or is too slow.
+//
+// The page is asked for with 'no-cache': the host stores it for 10 minutes, and
+// without this a returning visitor keeps the page from before a deploy until
+// that stored copy runs out. 'no-cache' asks the host each time if the page
+// changed and takes the stored copy only when the host says it did not.
 async function page(event, request) {
   const key = request.url;
   const cache = await caches.open(CACHE);
@@ -41,7 +46,7 @@ async function page(event, request) {
   const stop = new AbortController();
   const timer = setTimeout(() => stop.abort(), PAGE_WAIT);
   try {
-    const fresh = await fetch(request, { signal: stop.signal });
+    const fresh = await fetch(request, { signal: stop.signal, cache: 'no-cache' });
     if (!fresh.ok) return kept;
     event.waitUntil(cache.put(key, fresh.clone()).catch(() => {}));
     return fresh;
