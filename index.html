@@ -40,6 +40,81 @@
       overflow-x: hidden;
     }
 
+    /* Deadline alert, shaped like a weather alert row: badge, level, then text */
+    .alert {
+      width: 100%;
+      margin-bottom: clamp(14px, 2vh, 28px);
+    }
+
+    .alert-link {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.3vw, 18px);
+      padding: clamp(8px, 1.2vw, 16px) clamp(10px, 1.6vw, 22px);
+      background-color: #c8102e;
+      border-radius: clamp(8px, 1vw, 14px);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .alert-link:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .alert-badge {
+      flex: 0 0 auto;
+      display: flex;
+      width: clamp(22px, 2.6vw, 34px);
+      height: clamp(22px, 2.6vw, 34px);
+    }
+
+    .alert-badge svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .alert-label {
+      flex: 0 0 auto;
+      font-size: clamp(0.72rem, 1.15vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .alert-divider {
+      flex: 0 0 auto;
+      align-self: stretch;
+      width: 1px;
+      min-height: clamp(20px, 2.4vw, 30px);
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .alert-text {
+      min-width: 0;
+      font-size: clamp(0.68rem, 1.1vw, 0.95rem);
+      line-height: 1.35;
+    }
+
+    .alert-text strong {
+      font-weight: 700;
+    }
+
+    /* A narrow screen gets the badge and level on one line, the words under it */
+    @media (max-width: 460px) {
+      .alert-link {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+
+      .alert-divider {
+        display: none;
+      }
+
+      .alert-text {
+        flex: 1 1 100%;
+      }
+    }
+
     /* Profile Header */
     .name {
       font-size: clamp(1.1rem, 2.8vw, 3.25rem);
@@ -290,6 +365,22 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
+  <!-- Deadline alert -->
+  <div class="alert" role="note">
+    <a class="alert-link" href="https://keepandroidopen.org" target="_blank" rel="noopener">
+      <span class="alert-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.4 23.2 21.6H0.8Z" fill="#ffffff" />
+          <path d="M12 8.6v6" stroke="#c8102e" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="12" cy="18.2" r="1.5" fill="#c8102e" />
+        </svg>
+      </span>
+      <span class="alert-label">Deadline</span>
+      <span class="alert-divider" aria-hidden="true"></span>
+      <span class="alert-text">Android will become a <strong>locked-down platform</strong> on <strong>1 January 2027</strong>.</span>
+    </a>
+  </div>
+
   <!-- Header Section -->
   <h1 class="name">John Ogletree</h1>
   <p class="bio">Independent developer, designer, and creator.</p>
@@ -497,6 +588,5 @@
     }
   </script>
   <script src="https://tip.jao.life/tip.embed.js?v=3.3.1" data-tip-compact defer></script>
-  <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
 </body>
 </html>
