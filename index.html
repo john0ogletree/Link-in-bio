@@ -36,29 +36,37 @@
       align-items: center;
       justify-content: center;
       padding: clamp(16px, 4vw, 64px) clamp(12px, 3vw, 48px);
+      /* Room at the end of the page, so the last link clears the dock below.
+         The script at the end of the page measures the dock and sets
+         --end-space; the fallback covers a browser that runs no scripts. */
+      padding-bottom: var(--end-space, 10rem);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Deadline scroll, pinned to the bottom edge like an emergency alert bar */
-    body {
-      /* Room at the end of the page, so the last link clears the tip card and
-         the bar under it. The script at the end of the page measures the card
-         and sets --end-space, so a taller card gets a taller space. The
-         fallback covers a browser that runs no scripts. */
-      padding-bottom: var(--end-space, 10rem);
-    }
-
-    .eas {
+    /* The deadline scroll and the tip card, on one strip at the bottom edge.
+       The card sits above the scroll, and the space beside it lets clicks
+       through to the page. */
+    .dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 40;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--card-gap, 12px);
+      pointer-events: none;
+    }
+
+    .eas {
+      width: 100%;
       overflow: hidden;
       background-color: #000000;
       border-top: 2px solid #c8102e;
       box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
     }
 
     .eas-track {
@@ -105,13 +113,10 @@
       }
     }
 
-    /* Tip card: a small panel that opens the tip dialog, above the scroll bar */
+    /* Tip card: a small panel that opens the tip dialog */
     .tip-card {
-      position: fixed;
-      right: clamp(12px, 3vw, 20px);
-      /* Sits above the bar, whatever height the bar has on this screen */
-      bottom: calc(var(--eas-h, 2.5rem) + var(--card-gap, 12px));
-      z-index: 30;
+      margin-right: clamp(12px, 3vw, 20px);
+      pointer-events: auto;
       display: flex;
       align-items: center;
       gap: clamp(8px, 1vw, 12px);
@@ -484,14 +489,6 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
-  <!-- Deadline scroll, pinned to the bottom edge -->
-  <div class="eas" role="note" aria-label="Android will become a locked-down platform on 1 January 2027">
-    <a class="eas-track" href="https://keepandroidopen.org" target="_blank" rel="noopener">
-      <span class="eas-text">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</span>
-      <span class="eas-text" aria-hidden="true">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</span>
-    </a>
-  </div>
-
   <!-- Header Section -->
   <h1 class="name">John Ogletree</h1>
   <p class="bio">Independent developer, designer, and creator.</p>
@@ -698,49 +695,45 @@
       });
     }
   </script>
-  <!-- Tip card, opens the tip dialog from tip.jao.life -->
-  <button type="button" class="tip-card" data-tip-open aria-label="Send a tip">
-    <span class="tip-card-dot" aria-hidden="true"></span>
-    <span class="tip-card-text">
-      <span class="tip-card-title">Send a tip</span>
-      <span class="tip-card-sub">PayPal &middot; Cash App &middot; Venmo &middot; Chime &middot; Bitcoin</span>
-    </span>
-    <svg class="tip-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 6l6 6-6 6"></path>
-    </svg>
-  </button>
+  <!-- Deadline scroll and tip card, pinned to the bottom edge. They come last
+       in the page so a keyboard reaches the links first. -->
+  <div class="dock">
+    <button type="button" class="tip-card" data-tip-open aria-label="Send a tip">
+      <span class="tip-card-dot" aria-hidden="true"></span>
+      <span class="tip-card-text">
+        <span class="tip-card-title">Send a tip</span>
+        <span class="tip-card-sub">PayPal &middot; Cash App &middot; Venmo &middot; Chime &middot; Bitcoin</span>
+      </span>
+      <svg class="tip-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 6l6 6-6 6"></path>
+      </svg>
+    </button>
+    <div class="eas" role="note" aria-label="Android will become a locked-down platform on 1 January 2027">
+      <a class="eas-track" href="https://keepandroidopen.org" target="_blank" rel="noopener">
+        <span class="eas-text">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</span>
+        <span class="eas-text" aria-hidden="true">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</span>
+      </a>
+    </div>
+  </div>
 
   <script>
-    // The tip card floats over the page, so the page keeps room for it at the
-    // end. How tall the card is depends on the words and the screen, so it is
-    // measured on the page itself, and again whenever it or the screen changes.
+    // The dock floats over the page, so the page keeps room for it at the end.
+    // Its height depends on the words and the screen, so it is measured here,
+    // and again whenever it or the screen changes.
     (function () {
-      var card = document.querySelector('.tip-card');
-      if (!card) return;
-      var GAP = 24; // room between the last link and the card
-
-      var strip = document.querySelector('.eas');
-      var root = document.documentElement;
+      var dock = document.querySelector('.dock');
+      if (!dock) return;
+      var GAP = 24; // room between the last link and the dock
 
       function fit() {
-        // The card sits above the bar, so the bar's height is measured too.
-        if (strip) {
-          root.style.setProperty('--eas-h', Math.ceil(strip.getBoundingClientRect().height) + 'px');
-        }
-        var top = card.getBoundingClientRect().top;
-        var space = Math.ceil(window.innerHeight - top + GAP);
-        if (space > 0) {
-          root.style.setProperty('--end-space', space + 'px');
-        }
+        document.documentElement.style
+          .setProperty('--end-space', Math.ceil(dock.offsetHeight + GAP) + 'px');
       }
 
       fit();
       window.addEventListener('resize', fit);
-      window.addEventListener('orientationchange', fit);
-      window.addEventListener('load', fit);
       if (window.ResizeObserver) {
-        new ResizeObserver(fit).observe(card);
-        if (strip) new ResizeObserver(fit).observe(strip);
+        new ResizeObserver(fit).observe(dock);
       }
     })();
   </script>
