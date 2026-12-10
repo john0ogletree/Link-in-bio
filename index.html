@@ -42,12 +42,11 @@
 
     /* Deadline scroll, pinned to the bottom edge like an emergency alert bar */
     body {
-      /* Room at the end of the page, so the last card clears the tip card and
-         the bar under it. The sum is the tip card's distance from the bottom
-         edge, its height, and then a gap. */
-      padding-bottom: calc(
-        clamp(12px, 3vw, 20px) + 3rem + 4.75rem + 1.5rem + env(safe-area-inset-bottom, 0px)
-      );
+      /* Room at the end of the page, so the last link clears the tip card and
+         the bar under it. The script at the end of the page measures the card
+         and sets --end-space, so a taller card gets a taller space. The
+         fallback covers a browser that runs no scripts. */
+      padding-bottom: var(--end-space, 10rem);
     }
 
     .eas {
@@ -647,6 +646,32 @@
     </svg>
   </button>
 
+  <script>
+    // The tip card floats over the page, so the page keeps room for it at the
+    // end. How tall the card is depends on the words and the screen, so it is
+    // measured on the page itself, and again whenever it or the screen changes.
+    (function () {
+      var card = document.querySelector('.tip-card');
+      if (!card) return;
+      var GAP = 24; // room between the last link and the card
+
+      function fit() {
+        var top = card.getBoundingClientRect().top;
+        var space = Math.ceil(window.innerHeight - top + GAP);
+        if (space > 0) {
+          document.documentElement.style.setProperty('--end-space', space + 'px');
+        }
+      }
+
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', fit);
+      window.addEventListener('load', fit);
+      if (window.ResizeObserver) {
+        new ResizeObserver(fit).observe(card);
+      }
+    })();
+  </script>
   <script src="https://tip.jao.life/tip.embed.js?v=3.3.1" data-tip-auto="false" defer></script>
 </body>
 </html>
