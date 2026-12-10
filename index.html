@@ -42,8 +42,12 @@
 
     /* Deadline scroll, pinned to the bottom edge like an emergency alert bar */
     body {
-      /* Room at the end of the page, so the last card clears the bar */
-      padding-bottom: calc(clamp(16px, 4vw, 64px) + 3rem);
+      /* Room at the end of the page, so the last card clears the tip card and
+         the bar under it. The sum is the tip card's distance from the bottom
+         edge, its height, and then a gap. */
+      padding-bottom: calc(
+        clamp(12px, 3vw, 20px) + 3rem + 4.75rem + 1.5rem + env(safe-area-inset-bottom, 0px)
+      );
     }
 
     .eas {
