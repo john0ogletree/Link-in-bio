@@ -6,7 +6,22 @@
   <title>John Ogletree — Links</title>
   <meta name="description" content="Independent developer, designer and creator — links to projects, socials and the jao.life ecosystem.">
   <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfa" />
   <link rel="canonical" href="https://jao.life/" />
+  <!-- A link shared to Bluesky, X or a chat now shows a card with a picture -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="jao.life" />
+  <meta property="og:title" content="John Ogletree — Links" />
+  <meta property="og:description" content="Independent developer, designer and creator. Projects, socials and the resume, on one page." />
+  <meta property="og:url" content="https://jao.life/" />
+  <meta property="og:image" content="https://jao.life/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="John Ogletree — independent developer, designer and creator" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="John Ogletree — Links" />
+  <meta name="twitter:description" content="Independent developer, designer and creator. Projects, socials and the resume, on one page." />
+  <meta name="twitter:image" content="https://jao.life/og.png" />
   <style>
     /* Theme & Color Tokens */
     :root {
@@ -60,58 +75,63 @@
       pointer-events: none;
     }
 
+    /* Deadline note: a still line that wraps, with a close button. It used to
+       scroll, and the words were cut at both edges while it moved. */
     .eas {
       width: 100%;
-      overflow: hidden;
       background-color: #000000;
       border-top: 2px solid #c8102e;
       box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.55);
       pointer-events: auto;
     }
 
-    .eas-track {
+    .eas-row {
       display: flex;
-      width: max-content;
-      animation: eas-scroll 30s linear infinite;
-      text-decoration: none;
-    }
-
-    .eas:hover .eas-track,
-    .eas:focus-within .eas-track {
-      animation-play-state: paused;
-    }
-
-    .eas-track:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: -4px;
+      align-items: center;
+      gap: 0.7rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.55rem clamp(12px, 3vw, 24px);
     }
 
     .eas-text {
-      flex: 0 0 auto;
-      padding: 0.7rem 0 0.7rem 2.5rem;
+      flex: 1 1 auto;
+      min-width: 0;
       color: #ffffff;
       font-size: clamp(0.72rem, 1.05vw, 0.9rem);
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-color: #c8102e;
     }
 
-    @keyframes eas-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+    .eas-text:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
     }
 
-    /* A visitor who asked for less motion gets a still line they can push across */
-    @media (prefers-reduced-motion: reduce) {
-      .eas {
-        overflow-x: auto;
-      }
-
-      .eas-track {
-        animation: none;
-      }
+    .eas-close {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      padding: 0;
+      border: 1px solid #3a3a3a;
+      border-radius: 999px;
+      background: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
     }
+
+    .eas-close:hover { background-color: #1f1f1f; }
+    .eas-close:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
     /* Tip card: a small panel that opens the tip dialog */
     .tip-card {
@@ -183,8 +203,11 @@
         --card-gap: 8px;
       }
 
+      .eas-row {
+        padding: 0.4rem clamp(12px, 3vw, 24px);
+      }
+
       .eas-text {
-        padding: 0.5rem 0 0.5rem 2rem;
         font-size: 0.7rem;
       }
 
@@ -214,9 +237,19 @@
         --card-gap: 6px;
       }
 
+      .eas-row {
+        padding: 0.3rem clamp(10px, 3vw, 24px);
+        gap: 0.45rem;
+      }
+
       .eas-text {
-        padding: 0.35rem 0 0.35rem 1.5rem;
         font-size: 0.65rem;
+      }
+
+      .eas-close {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.85rem;
       }
 
       .tip-card {
@@ -485,6 +518,130 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
+
+    /* The one link to see first: the resume, above the search and the list */
+    .lead-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(8px, 1.5vw, 20px);
+      margin-bottom: clamp(10px, 1.6vw, 18px);
+      padding: clamp(12px, 1.6vw, 22px) clamp(14px, 2vw, 28px);
+      background-color: #181c1a;
+      border: 1px solid #2c3e35;
+      border-radius: clamp(8px, 1.2vw, 18px);
+      color: var(--text-primary);
+      text-align: left;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lead-card:hover {
+      background-color: #1f2622;
+      border-color: #3f5c4e;
+    }
+
+    .lead-card:focus-visible {
+      outline: 2px solid #a4c639;
+      outline-offset: 2px;
+    }
+
+    .lead-card-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .lead-card-kicker {
+      font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a4c639;
+    }
+
+    .lead-card-title {
+      font-size: clamp(0.85rem, 1.3vw, 1.2rem);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .lead-card-arrow {
+      flex: 0 0 auto;
+      width: 1.1rem;
+      height: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    /* From 600px the badge sits beside the title, so a card is two lines
+       of text instead of three. */
+    @media (min-width: 600px) {
+      .link-card {
+        flex-direction: row;
+        flex-wrap: wrap;
+        column-gap: 0.5em;
+        row-gap: 2px;
+      }
+
+      .link-card .badge {
+        order: 1;
+      }
+
+      .link-card .link-subtext {
+        order: 2;
+        flex: 1 0 100%;
+      }
+    }
+
+    /* A device set to light gets a light page, like the other sites */
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fbfbfa;
+        --surface: #ffffff;
+        --surface-hover: #f1f1ef;
+        --border: #e2e2e6;
+        --text-primary: #17171a;
+        --text-secondary: #5c5c66;
+      }
+
+      .link-card:hover,
+      .tip-card:hover {
+        border-color: #cfcfd6;
+      }
+
+      .link-card.featured,
+      .lead-card {
+        background-color: #eef4f0;
+        border-color: #cfe0d7;
+      }
+
+      .link-card.featured:hover,
+      .lead-card:hover {
+        background-color: #e3ede8;
+        border-color: #b6cec2;
+      }
+
+      .lead-card-kicker {
+        color: #2c6b4f;
+      }
+
+      /* The badge green is too pale on white, so it goes one shade darker */
+      .badge {
+        color: #3f6b1f;
+        border-color: rgba(63, 107, 31, 0.4);
+        background-color: rgba(63, 107, 31, 0.07);
+      }
+
+      .eas {
+        background-color: #111111;
+      }
+
+      .tip-card {
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -492,6 +649,17 @@
   <!-- Header Section -->
   <h1 class="name">John Ogletree</h1>
   <p class="bio">Independent developer, designer, and creator.</p>
+
+  <!-- The one link a visitor came for, before the list -->
+  <a class="lead-card" href="https://resume.jao.life/" target="_blank" rel="noopener">
+    <span class="lead-card-text">
+      <span class="lead-card-kicker">Resume</span>
+      <span class="lead-card-title">Jobs, volunteer work and school, on one page</span>
+    </span>
+    <svg class="lead-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 6l6 6-6 6"></path>
+    </svg>
+  </a>
 
   <!-- Search Bar -->
   <div class="search-container">
@@ -519,6 +687,10 @@
   <!-- Primary Links -->
   <div class="links" id="linksGrid">
     <h2 class="group">Support</h2>
+    <a class="link-card featured" href="https://gofund.me/aa3f416ff" target="_blank" rel="noopener">
+      <span>Support Marcel's Family</span>
+      <span class="link-subtext">GoFundMe for his wife &amp; kids after his cancer loss</span>
+    </a>
     <a class="link-card" href="https://www.chuffed.org/project/help-aboamroo" target="_blank" rel="noopener">
       <span>Help AboAmro's Family in Gaza</span>
       <span class="link-subtext">Chuffed campaign for a father of three in Gaza</span>
@@ -531,10 +703,6 @@
       <span>Patreon</span>
       <span class="link-subtext">Ongoing creator support &amp; perks</span>
       <span class="badge" title="Android 1.0 · Astro"><span class="badge-version">Android 1.0</span>Astro</span>
-    </a>
-    <a class="link-card featured" href="https://gofund.me/aa3f416ff" target="_blank" rel="noopener">
-      <span>Support Marcel's Family</span>
-      <span class="link-subtext">GoFundMe for his wife &amp; kids after his cancer loss</span>
     </a>
     <h2 class="group">Projects</h2>
     <a class="link-card" href="https://github.com/john0ogletree" target="_blank" rel="noopener">
@@ -584,16 +752,11 @@
       <span class="link-subtext">Live streams &amp; watch parties</span>
       <span class="badge" title="Android 4.1 · Jelly Bean"><span class="badge-version">Android 4.1</span>Jelly Bean</span>
     </a>
-    <a class="link-card disabled" data-href="https://youtube.com/@johnogletree-youtube" aria-disabled="true" tabindex="-1">
-      <span>YouTube</span>
-      <span class="link-subtext">Video channel (currently paused)</span>
-      <span class="badge" title="Android 4.4 · KitKat"><span class="badge-version">Android 4.4</span>KitKat</span>
-    </a>
     <h2 class="group">Writing</h2>
     <a class="link-card" href="https://substack.com/@John0ogletree" target="_blank" rel="noopener">
       <span>Substack</span>
       <span class="link-subtext">Long-form writing &amp; newsletters</span>
-      <span class="badge" title="Android 5.0 · Lollipop"><span class="badge-version">Android 5.0</span>Lollipop</span>
+      <span class="badge" title="Android 4.4 · KitKat"><span class="badge-version">Android 4.4</span>KitKat</span>
     </a>
   </div>
 
@@ -713,13 +876,36 @@
         <path d="M9 6l6 6-6 6"></path>
       </svg>
     </button>
-    <div class="eas" role="note" aria-label="Android will become a locked-down platform on 1 January 2027">
-      <a class="eas-track" href="https://keepandroidopen.org" target="_blank" rel="noopener">
-        <span class="eas-text">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</span>
-        <span class="eas-text" aria-hidden="true">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</span>
-      </a>
+    <div class="eas" role="note">
+      <div class="eas-row">
+        <a class="eas-text" href="https://keepandroidopen.org" target="_blank" rel="noopener">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</a>
+        <button type="button" class="eas-close" aria-label="Hide this note">&times;</button>
+      </div>
     </div>
   </div>
+
+  <script>
+    // The note can be closed. The choice is kept, so it stays closed on the
+    // next visit, and the page gets the space back at the end.
+    (function () {
+      var note = document.querySelector('.eas');
+      if (!note) return;
+      var KEY = 'jao-eas-hidden';
+
+      try {
+        if (localStorage.getItem(KEY) === '1') note.remove();
+      } catch (err) {}
+
+      var close = note.querySelector('.eas-close');
+      if (!close) return;
+
+      close.addEventListener('click', function () {
+        note.remove();
+        try { localStorage.setItem(KEY, '1'); } catch (err) {}
+        window.dispatchEvent(new Event('resize'));
+      });
+    })();
+  </script>
 
   <script>
     // The dock floats over the page, so the page keeps room for it at the end.
