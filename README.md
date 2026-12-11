@@ -41,3 +41,9 @@ This is `og.png`, 1200 × 630. It is the image that other sites show when a link
 3. Look at the page on a narrow screen and a wide one, and in light and dark mode.
 
 The screenshots live in the `media` repo, served at `media.jao.life`. They show the live page inside a frame drawn in Firefox at the size of each screen, once in light mode and once in dark mode. They are pictures of the page in a frame I drew, not photos of real devices.
+
+## Adding a picture
+
+1. Put the file in the `jao/` folder of the `media` repo. Name it like the others: `<device>-<light|dark>.png`.
+2. Add it to the grid in `index.html` of the `media` repo.
+3. Add it here with the same name: `https://media.jao.life/jao/<name>.png`.
