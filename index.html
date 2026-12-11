@@ -477,6 +477,7 @@
       }
     }
 
+
     /* Smartwatch & Ultra-Small Viewports (< 240px) */
     @media (max-width: 240px) {
       body {
@@ -640,6 +641,48 @@
 
       .tip-card {
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      }
+    }
+    /* Below 600px the text grows with the screen, so a watch does not get a
+       tablet-sized name and a big screen still gets big text. Each line meets
+       the size it has at 600px, so nothing jumps at that edge. */
+    @media (max-width: 599px) {
+      .name {
+        font-size: calc(13.7px + 0.65vw);
+      }
+
+      .bio {
+        font-size: calc(10.1px + 0.45vw);
+      }
+
+      .group {
+        font-size: calc(8.97px + 0.265vw);
+      }
+
+      .search-input {
+        font-size: calc(11.95px + 0.275vw);
+      }
+
+      .lead-card-kicker {
+        font-size: calc(7.95px + 0.275vw);
+      }
+
+      .lead-card-title,
+      .link-card {
+        font-size: calc(11.2px + 0.4vw);
+      }
+
+      .link-card {
+        padding-top: calc(4px + 1vw);
+        padding-bottom: calc(4px + 1vw);
+      }
+
+      .link-subtext {
+        font-size: calc(9.56px + 0.22vw);
+      }
+
+      .badge {
+        font-size: calc(8.54px + 0.23vw);
       }
     }
   </style>
