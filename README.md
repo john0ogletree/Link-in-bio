@@ -28,7 +28,7 @@ The text grows with the screen at every width: the name is 15 px on a 200 px wat
 
 On a screen under 360 px tall, such as a watch, the tip chip steps aside and the only thing at the bottom is the deadline notice. It takes 48 px of the 200 px height and its text is 9.6 px in three short lines.
 
-The bar gets warmer as the date in it comes: dark while the date is far, brown in the last 30 days, red in the last week, and deep maroon after the day. A small script reads the date from the words of the bar, so there is one place to change it. Without scripts the bar stays dark.
+The bar gets warmer as the date in it comes: dark while the date is far, brown in the last 30 days, red in the last week, and deep maroon on the day and after it. On that day the words also move to the past tense: "Android became a locked-down platform on 1 January 2027". A small script reads the date from the words of the bar, and the past wording sits in a `data-past` attribute on the same link, so both wordings change in one place. Without scripts the bar stays dark and keeps the future wording.
 
 ## Phone sizes
 

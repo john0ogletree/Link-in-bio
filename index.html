@@ -1004,16 +1004,18 @@
     </button>
     <div class="eas" role="note">
       <div class="eas-row">
-        <a class="eas-text" href="https://keepandroidopen.org" target="_blank" rel="noopener">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</a>
+        <a class="eas-text" href="https://keepandroidopen.org" target="_blank" rel="noopener" data-past="Android became a locked-down platform on 1 January 2027 — keepandroidopen.org">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</a>
         <button type="button" class="eas-close" aria-label="Hide this note">&times;</button>
       </div>
     </div>
   </div>
 
   <script>
-    // The bar gets warmer as the date in its words comes. The date is read from
-    // the words, so there is one place to change it. Without this script the bar
-    // keeps its dark shade, and the page still says the date.
+    // The bar gets warmer as the date in its words comes, and its words move to
+    // the past tense once the date is here, so it never promises a day that has
+    // gone. The date is read from the words, so there is one place to change it.
+    // Without this script the bar keeps its dark shade and its first words, and
+    // the page still says the date.
     (function () {
       var note = document.querySelector('.eas');
       if (!note) return;
@@ -1029,6 +1031,9 @@
       }
       note.setAttribute('data-urgency',
         left <= 0 ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far');
+      if (left <= 0 && words && words.getAttribute('data-past')) {
+        words.textContent = words.getAttribute('data-past');
+      }
     })();
   </script>
 
