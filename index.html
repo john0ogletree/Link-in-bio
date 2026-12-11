@@ -504,6 +504,39 @@
         font-size: 0.75rem;
       }
 
+      /* The tip card keeps its title and drops the payment list, which the
+         dialog shows again, so the dock stays a thin strip on a watch. */
+      .dock {
+        --card-gap: 8px;
+      }
+
+      .tip-card {
+        gap: 6px;
+        margin-right: 8px;
+        padding: 5px 9px;
+        max-width: calc(100vw - 16px);
+        border-radius: 10px;
+      }
+
+      .tip-card-sub {
+        display: none;
+      }
+
+      .tip-card-title {
+        font-size: 0.72rem;
+        line-height: 1.15;
+      }
+
+      .tip-card-dot {
+        width: 0.45rem;
+        height: 0.45rem;
+      }
+
+      .tip-card-arrow {
+        width: 0.75rem;
+        height: 0.75rem;
+      }
+
       .bio {
         margin-bottom: 14px;
       }
