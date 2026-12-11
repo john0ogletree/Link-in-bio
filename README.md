@@ -28,6 +28,12 @@ The text grows with the screen at every width: the name is 15 px on a 200 px wat
 
 On a screen under 360 px tall, such as a watch, the tip chip steps aside and the only thing at the bottom is the deadline notice. It takes 48 px of the 200 px height and its text is 9.6 px in three short lines.
 
+## Phone sizes
+
+<img src="https://media.jao.life/jao/phones.png" width="760" alt="The link page on six phone sizes, from the iPhone 4 to the Surface Duo">
+
+iPhone 4 (320 × 480), iPhone SE (375 × 667), iPhone 15 (393 × 852), iPhone 15 Pro Max (430 × 932), Galaxy Z Flip (415 × 1015) and Surface Duo (540 × 720). Every phone is drawn at the same scale, so a 320 px phone looks smaller than a 540 px one.
+
 ## Share card
 
 <img src="og.png" width="520" alt="The share card for the page">
