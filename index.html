@@ -85,6 +85,36 @@
       pointer-events: auto;
     }
 
+    /* The bar gets warmer as 1 January 2027 comes: dark while the date is far,
+       brown in the last 30 days, deep red in the last week and after the day.
+       The words stay white, so each shade keeps a contrast of 4.5:1 or more. */
+    .eas[data-urgency="month"] {
+      background-color: #6b4200;
+      border-top-color: #f0a12a;
+    }
+
+    .eas[data-urgency="week"] {
+      background-color: #8f1508;
+      border-top-color: #ff8a6b;
+    }
+
+    .eas[data-urgency="past"] {
+      background-color: #4d0710;
+      border-top-color: #ff5a6a;
+    }
+
+    .eas[data-urgency="month"] .eas-close,
+    .eas[data-urgency="week"] .eas-close,
+    .eas[data-urgency="past"] .eas-close {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .eas[data-urgency="month"] .eas-close:hover,
+    .eas[data-urgency="week"] .eas-close:hover,
+    .eas[data-urgency="past"] .eas-close:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
     .eas-row {
       display: flex;
       align-items: center;
@@ -979,6 +1009,28 @@
       </div>
     </div>
   </div>
+
+  <script>
+    // The bar gets warmer as the date in its words comes. The date is read from
+    // the words, so there is one place to change it. Without this script the bar
+    // keeps its dark shade, and the page still says the date.
+    (function () {
+      var note = document.querySelector('.eas');
+      if (!note) return;
+      var words = note.querySelector('.eas-text');
+      var months = ['January', 'February', 'March', 'April', 'May', 'June',
+                    'July', 'August', 'September', 'October', 'November', 'December'];
+      var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(words ? words.textContent : '');
+      var month = match ? months.indexOf(match[2]) : -1;
+      var left = 999;
+      if (month >= 0) {
+        var day = new Date(+match[3], month, +match[1]);
+        left = Math.ceil((day - new Date()) / 86400000);
+      }
+      note.setAttribute('data-urgency',
+        left <= 0 ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far');
+    })();
+  </script>
 
   <script>
     // The note can be closed. The choice is kept, so it stays closed on the
