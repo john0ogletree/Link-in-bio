@@ -8,13 +8,19 @@ Two files: `index.html` and `sw.js`, plus `og.png` for the share card. There is 
 
 The page has a search box that filters the cards as you type. The cards sit in five groups: Support, Projects, Social, Video & live, Writing. It follows the light or dark setting of the device, and a service worker keeps the page so it still opens on a slow or dead link.
 
-## On a phone and on a desktop
+## From a watch to a TV
 
-| Phone, light | Phone, dark | Tablet, 844 px | Desktop, 1280 px |
+| Watch, 200 px | Phone, 390 px | Phone, 390 px, dark | Tablet, 844 px |
 | --- | --- | --- | --- |
-| <img src="screenshots/phone-light.png" width="180" alt="Link page on a phone in light mode"> | <img src="screenshots/phone-dark.png" width="180" alt="Link page on a phone in dark mode"> | <img src="screenshots/tablet.png" width="300" alt="Link page on a tablet"> | <img src="screenshots/desktop.png" width="420" alt="Link page on a desktop"> |
+| <img src="screenshots/watch.png" width="110" alt="Link page on a watch"> | <img src="screenshots/phone-light.png" width="170" alt="Link page on a phone in light mode"> | <img src="screenshots/phone-dark.png" width="170" alt="Link page on a phone in dark mode"> | <img src="screenshots/tablet.png" width="280" alt="Link page on a tablet"> |
+
+| Desktop, 1280 px | TV, 1920 px |
+| --- | --- |
+| <img src="screenshots/desktop.png" width="420" alt="Link page on a desktop"> | <img src="screenshots/tv.png" width="420" alt="Link page on a TV"> |
 
 At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px.
+
+The text grows with the screen at every width: the name is 15 px on a 200 px watch and 52 px on a 1920 px TV, and the card text goes from 12 px to 24 px. The page has no sideways scroll from 200 px to 2560 px.
 
 ## Share card
 
