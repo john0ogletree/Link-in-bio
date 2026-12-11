@@ -4,7 +4,7 @@ My link page at [jao.life](https://jao.life).
 
 ## What this is
 
-Two files: `index.html` and `sw.js`, plus `og.png` for the share card. There is no build step, no framework and no `package.json`.
+Two files: `index.html` and `sw.js`, plus `og.png` for the share card and `favicon.svg` for the tab icon. There is no build step, no framework and no `package.json`.
 
 The page has a search box that filters the cards as you type. The cards sit in five groups: Support, Projects, Social, Video & live, Writing. It follows the light or dark setting of the device, and a service worker keeps the page so it still opens on a slow or dead link.
 
