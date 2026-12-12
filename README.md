@@ -4,7 +4,7 @@ My link page at [jao.life](https://jao.life).
 
 ## What this is
 
-Two files: `index.html` and `sw.js`, plus `og.png` for the share card and `favicon.svg` for the tab icon. There is no build step, no framework and no `package.json`.
+Two files: `index.html` and `sw.js`. There is no build step, no framework and no `package.json`. Every image is in the `media` repo, served at `media.jao.life`: the page asks the `jao/` folder there for the share card and the tab icon.
 
 The page has a search box that filters the cards as you type. The cards sit in five groups: Support, Projects, Social, Video & live, Writing. It follows the light or dark setting of the device, and a service worker keeps the page so it still opens on a slow or dead link.
 
@@ -44,8 +44,8 @@ Galaxy S23 (360 × 780), Pixel 8 (412 × 915), Pixel 8 Pro (448 × 998) and OneP
 
 ## Share card
 
-<img src="og.png" width="520" alt="The share card for the page">
+<img src="https://media.jao.life/jao/og.png" width="520" alt="The share card for the page">
 
-This is `og.png`, 1200 × 630. It is the image that other sites show when a link to jao.life is shared.
+This is `jao/og.png` in the `media` repo, 1200 × 630. It is the image that other sites show when a link to jao.life is shared.
 
 The screenshots live in the `media` repo, served at `media.jao.life`. They show the live page inside a frame drawn in Firefox at the size of each screen, once in light mode and once in dark mode. They are pictures of the page in a frame I drew, not photos of real devices.
