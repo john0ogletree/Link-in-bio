@@ -1088,6 +1088,35 @@
       }
     })();
   </script>
-  <script src="https://tip.jao.life/tip.embed.js?v=3.3.1" data-tip-auto="false" defer></script>
+  <script>
+    // The tip dialog is only needed when someone asks for it, so its script is
+    // fetched on the first tap of the card, not on every visit. The card is a
+    // button, so a key press counts as a tap too. A failed fetch tries again
+    // on the next tap.
+    (function () {
+      var card = document.querySelector('[data-tip-open]');
+      if (!card) return;
+      var asked = false;
+
+      function ask() {
+        if (asked) return;
+        asked = true;
+        card.removeEventListener('click', ask);
+        var script = document.createElement('script');
+        script.src = 'https://tip.jao.life/tip.embed.js?v=3.3.1';
+        script.setAttribute('data-tip-auto', 'false');
+        script.onload = function () {
+          if (window.TipEmbed) window.TipEmbed.open();
+        };
+        script.onerror = function () {
+          asked = false;
+          card.addEventListener('click', ask);
+        };
+        document.body.appendChild(script);
+      }
+
+      card.addEventListener('click', ask);
+    })();
+  </script>
 </body>
 </html>
