@@ -1,12 +1,10 @@
 // Keeps this page in the browser, so a returning visitor gets it without a
-// wait on a slow link. Nothing else is touched: every other request goes to
-// the network as usual.
+// wait on a slow link. The stored page answers at once; a fresh copy is
+// fetched for the next visit. Nothing else is touched: every other request
+// goes to the network as usual.
 const CACHE = 'jao-page-v3';
 // Caches of earlier versions, one of which held the language packs.
 const OLD = ['jao-packs-v1', 'jao-packs-v2'];
-// How long the network gets to answer a page visit, in ms. A stored page
-// answers when the network fails or takes longer than this.
-const PAGE_WAIT = 3000;
 
 self.addEventListener('install', (event) => {
   // The visit that brought this worker in was answered before the worker could
@@ -29,32 +27,30 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// A visitor on a slow or dead link should still get the page, and the page is
-// all that is kept. The network answers first, so a changed page is never
-// missed. The stored copy answers only when the network fails or is too slow.
+// A returning visitor gets the stored page at once, without a wait on the
+// network. A fresh copy is fetched in the background and kept for the next
+// visit, so a changed page is never missed for long.
 //
-// The page is asked for with 'no-cache': the host stores it for 10 minutes, and
-// without this a returning visitor keeps the page from before a deploy until
-// that stored copy runs out. 'no-cache' asks the host each time if the page
-// changed and takes the stored copy only when the host says it did not.
+// The page is asked for with 'no-cache': the host stores it for 10 minutes,
+// and without this the background copy could stay old until that stored copy
+// runs out. 'no-cache' asks the host each time if the page changed and takes
+// the stored copy only when the host says it did not.
 async function page(event, request) {
   const key = request.url;
   const cache = await caches.open(CACHE);
   const kept = await cache.match(key);
   if (!kept) return fetch(request); // first visit: the network is the only answer
 
-  const stop = new AbortController();
-  const timer = setTimeout(() => stop.abort(), PAGE_WAIT);
-  try {
-    const fresh = await fetch(request, { signal: stop.signal, cache: 'no-cache' });
-    if (!fresh.ok) return kept;
-    event.waitUntil(cache.put(key, fresh.clone()).catch(() => {}));
-    return fresh;
-  } catch (error) {
-    return kept;
-  } finally {
-    clearTimeout(timer);
-  }
+  event.waitUntil((async () => {
+    try {
+      const fresh = await fetch(request, { cache: 'no-cache' });
+      if (fresh.ok) await cache.put(key, fresh);
+    } catch (error) {
+      // The stored page already answered. A failed update changes nothing.
+    }
+  })());
+
+  return kept;
 }
 
 // Stores the page this worker belongs to, as of now.
