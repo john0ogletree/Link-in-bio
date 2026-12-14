@@ -862,9 +862,9 @@
       });
     }
   </script>
-  <!-- The banner and the tip card, pinned to the bottom edge. They come last
-       in the page so a keyboard reaches the links first. The banner is
-       served from banner.jao.life and fills the empty slot. -->
+  <!-- The tip card, pinned to the bottom edge. The banner script adds the
+       strip under it. They come last in the page so a keyboard reaches the
+       links first. -->
   <div class="dock">
     <button type="button" class="tip-card" data-tip-open aria-label="Send a tip">
       <span class="tip-card-dot" aria-hidden="true"></span>
@@ -876,7 +876,6 @@
         <path d="M9 6l6 6-6 6"></path>
       </svg>
     </button>
-    <div data-banner></div>
   </div>
 
   <script>
@@ -930,15 +929,6 @@
       card.addEventListener('click', ask);
     })();
   </script>
-  <script>
-    // The banner is not needed for the page to be ready, so it is fetched
-    // after the page load. The strip shows a moment later.
-    window.addEventListener('load', function () {
-      var script = document.createElement('script');
-      script.src = 'https://banner.jao.life/banner.js?v=2';
-      script.async = true;
-      document.body.appendChild(script);
-    });
-  </script>
+  <script src="https://banner.jao.life/banner.js?v=3" async></script>
 </body>
 </html>
