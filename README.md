@@ -6,7 +6,7 @@ My link page at [jao.life](https://jao.life).
 
 Two files: `index.html` and `sw.js`. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. Every image is in the `media` repo, served at `media.jao.life`: the page asks the `jao/` folder there for the share card and the tab icon.
 
-The page has a search box that filters the cards as you type. The cards sit in five groups: Support, Projects, Social, Video & live, Writing. It follows the light or dark setting of the device, and a service worker keeps the page so it still opens on a slow or dead link.
+The page has a search box that filters the cards as you type. The cards sit in five groups: Support, Projects, Social, Video & live, Writing. It follows the light or dark setting of the device, and a service worker keeps the page so it still opens on a slow or dead link. The worker also clears the banner's saved hide choice, so the strip shows again on each visit.
 
 ## From a watch to a TV
 

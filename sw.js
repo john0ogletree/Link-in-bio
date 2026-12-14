@@ -1,7 +1,8 @@
 // Keeps this page in the browser, so a returning visitor gets it without a
 // wait on a slow link. The stored page answers at once; a fresh copy is
-// fetched for the next visit. Nothing else is touched: every other request
-// goes to the network as usual.
+// fetched for the next visit. The page is served with a tiny script that
+// clears the banner's saved hide choice, so the strip shows on each visit.
+// Every other request goes to the network as usual.
 const CACHE = 'jao-page-v3';
 // Caches of earlier versions, one of which held the language packs.
 const OLD = ['jao-packs-v1', 'jao-packs-v2'];
@@ -39,7 +40,7 @@ async function page(event, request) {
   const key = request.url;
   const cache = await caches.open(CACHE);
   const kept = await cache.match(key);
-  if (!kept) return fetch(request); // first visit: the network is the only answer
+  if (!kept) return withBannerReset(await fetch(request)); // first visit: the network is the only answer
 
   event.waitUntil((async () => {
     try {
@@ -50,7 +51,26 @@ async function page(event, request) {
     }
   })());
 
-  return kept;
+  return withBannerReset(kept);
+}
+
+// The close button saves a choice that hides the strip on later visits. Put a
+// small reset in the page before its own scripts run, so the strip shows again.
+const RESET = '<script>try{localStorage.removeItem("jao-eas-hidden")}catch(e){}</script>';
+
+async function withBannerReset(response) {
+  const type = response.headers.get('content-type') || '';
+  if (type.indexOf('html') === -1) return response;
+  let html = await response.text();
+  const head = html.indexOf('<head');
+  const end = head === -1 ? -1 : html.indexOf('>', head);
+  if (end !== -1) html = html.slice(0, end + 1) + RESET + html.slice(end + 1);
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('etag');
+  headers.set('content-type', 'text/html; charset=utf-8');
+  return new Response(html, { status: response.status, statusText: response.statusText, headers });
 }
 
 // Stores the page this worker belongs to, as of now.
