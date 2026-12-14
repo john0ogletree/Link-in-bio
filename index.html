@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://media.jao.life" />
   <link rel="preconnect" href="https://tip.jao.life" />
+  <link rel="preconnect" href="https://banner.jao.life" />
   <title>John Ogletree — Links</title>
   <meta name="description" content="Independent developer, designer and creator — links to projects, socials and the jao.life ecosystem.">
   <meta name="theme-color" content="#0a0a0a" />
@@ -61,8 +62,8 @@
       overflow-x: hidden;
     }
 
-    /* The deadline scroll and the tip card, on one strip at the bottom edge.
-       The card sits above the scroll, and the space beside it lets clicks
+    /* The tip card and the banner slot, on one strip at the bottom edge.
+       The card sits above the banner, and the space beside it lets clicks
        through to the page. */
     .dock {
       position: fixed;
@@ -76,94 +77,6 @@
       gap: var(--card-gap, 12px);
       pointer-events: none;
     }
-
-    /* Deadline note: a still line that wraps, with a close button. It used to
-       scroll, and the words were cut at both edges while it moved. */
-    .eas {
-      width: 100%;
-      background-color: #000000;
-      border-top: 2px solid #c8102e;
-      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.55);
-      pointer-events: auto;
-    }
-
-    /* The bar gets warmer as 1 January 2027 comes: dark while the date is far,
-       brown in the last 30 days, deep red in the last week and after the day.
-       The words stay white, so each shade keeps a contrast of 4.5:1 or more. */
-    .eas[data-urgency="month"] {
-      background-color: #6b4200;
-      border-top-color: #f0a12a;
-    }
-
-    .eas[data-urgency="week"] {
-      background-color: #8f1508;
-      border-top-color: #ff8a6b;
-    }
-
-    .eas[data-urgency="past"] {
-      background-color: #4d0710;
-      border-top-color: #ff5a6a;
-    }
-
-    .eas[data-urgency="month"] .eas-close,
-    .eas[data-urgency="week"] .eas-close,
-    .eas[data-urgency="past"] .eas-close {
-      border-color: rgba(255, 255, 255, 0.4);
-    }
-
-    .eas[data-urgency="month"] .eas-close:hover,
-    .eas[data-urgency="week"] .eas-close:hover,
-    .eas[data-urgency="past"] .eas-close:hover {
-      background-color: rgba(255, 255, 255, 0.14);
-    }
-
-    .eas-row {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.55rem clamp(12px, 3vw, 24px);
-    }
-
-    .eas-text {
-      flex: 1 1 auto;
-      min-width: 0;
-      color: #ffffff;
-      font-size: clamp(0.72rem, 1.05vw, 0.9rem);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.35;
-      text-decoration: underline;
-      text-underline-offset: 0.22em;
-      text-decoration-color: #c8102e;
-    }
-
-    .eas-text:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 3px;
-    }
-
-    .eas-close {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.9rem;
-      height: 1.9rem;
-      padding: 0;
-      border: 1px solid #3a3a3a;
-      border-radius: 999px;
-      background: transparent;
-      color: #ffffff;
-      font: inherit;
-      font-size: 1rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .eas-close:hover { background-color: #1f1f1f; }
-    .eas-close:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
     /* Tip card: a small panel that opens the tip dialog */
     .tip-card {
@@ -228,19 +141,11 @@
       color: var(--text-secondary);
     }
 
-    /* A short screen, like a phone on its side, gets a one-line card and a
-       tighter bar, so the page keeps more of its height for the links */
+    /* A short screen, like a phone on its side, gets a one-line card, so the
+       page keeps more of its height for the links */
     @media (max-height: 480px) {
       :root {
         --card-gap: 8px;
-      }
-
-      .eas-row {
-        padding: 0.4rem clamp(12px, 3vw, 24px);
-      }
-
-      .eas-text {
-        font-size: 0.7rem;
       }
 
       .tip-card {
@@ -263,29 +168,13 @@
       }
     }
 
-    /* A screen this short gets the smallest card and bar that stay readable */
+    /* A screen this short gives all its room to the banner. The tip chip is
+       the only tip button, so on this screen there is none. */
     @media (max-height: 360px) {
       :root {
         --card-gap: 6px;
       }
 
-      .eas-row {
-        padding: 0.3rem clamp(10px, 3vw, 24px);
-        gap: 0.45rem;
-      }
-
-      .eas-text {
-        font-size: 0.65rem;
-      }
-
-      .eas-close {
-        width: 1.5rem;
-        height: 1.5rem;
-        font-size: 0.85rem;
-      }
-
-      /* A screen this short gives all its room to the deadline notice. The
-         tip chip is the only tip button, so on this screen there is none. */
       .tip-card {
         display: none;
       }
@@ -518,25 +407,6 @@
         padding: 14px 10px 24px;
       }
 
-      /* The deadline notice is fixed over the page, so on a watch it keeps
-         to a short bar: small text, a small close button, few lines. */
-      .eas-row {
-        gap: 6px;
-        padding: 0.3rem 8px;
-      }
-
-      .eas-text {
-        font-size: 0.6rem;
-        line-height: 1.25;
-        letter-spacing: 0.01em;
-      }
-
-      .eas-close {
-        width: 1.4rem;
-        height: 1.4rem;
-        font-size: 0.75rem;
-      }
-
       /* The tip card keeps its title and drops the payment list, which the
          dialog shows again, so the dock stays a thin strip on a watch. */
       .dock {
@@ -718,10 +588,6 @@
         color: #3f6b1f;
         border-color: rgba(63, 107, 31, 0.4);
         background-color: rgba(63, 107, 31, 0.07);
-      }
-
-      .eas {
-        background-color: #111111;
       }
 
       .tip-card {
@@ -996,8 +862,9 @@
       });
     }
   </script>
-  <!-- Deadline scroll and tip card, pinned to the bottom edge. They come last
-       in the page so a keyboard reaches the links first. -->
+  <!-- The banner and the tip card, pinned to the bottom edge. They come last
+       in the page so a keyboard reaches the links first. The banner is
+       served from banner.jao.life and fills the empty slot. -->
   <div class="dock">
     <button type="button" class="tip-card" data-tip-open aria-label="Send a tip">
       <span class="tip-card-dot" aria-hidden="true"></span>
@@ -1009,63 +876,8 @@
         <path d="M9 6l6 6-6 6"></path>
       </svg>
     </button>
-    <div class="eas" role="note">
-      <div class="eas-row">
-        <a class="eas-text" href="https://keepandroidopen.org" target="_blank" rel="noopener" data-past="Android became a locked-down platform on 1 January 2027 — keepandroidopen.org">Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org</a>
-        <button type="button" class="eas-close" aria-label="Hide this note">&times;</button>
-      </div>
-    </div>
+    <div data-banner></div>
   </div>
-
-  <script>
-    // The bar gets warmer as the date in its words comes, and its words move to
-    // the past tense once the date is here, so it never promises a day that has
-    // gone. The date is read from the words, so there is one place to change it.
-    // Without this script the bar keeps its dark shade and its first words, and
-    // the page still says the date.
-    (function () {
-      var note = document.querySelector('.eas');
-      if (!note) return;
-      var words = note.querySelector('.eas-text');
-      var months = ['January', 'February', 'March', 'April', 'May', 'June',
-                    'July', 'August', 'September', 'October', 'November', 'December'];
-      var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(words ? words.textContent : '');
-      var month = match ? months.indexOf(match[2]) : -1;
-      var left = 999;
-      if (month >= 0) {
-        var day = new Date(+match[3], month, +match[1]);
-        left = Math.ceil((day - new Date()) / 86400000);
-      }
-      note.setAttribute('data-urgency',
-        left <= 0 ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far');
-      if (left <= 0 && words && words.getAttribute('data-past')) {
-        words.textContent = words.getAttribute('data-past');
-      }
-    })();
-  </script>
-
-  <script>
-    // The note can be closed. The choice is kept, so it stays closed on the
-    // next visit, and the page gets the space back at the end.
-    (function () {
-      var note = document.querySelector('.eas');
-      if (!note) return;
-      var KEY = 'jao-eas-hidden';
-
-      try {
-        if (localStorage.getItem(KEY) === '1') note.remove();
-      } catch (err) {}
-
-      var close = note.querySelector('.eas-close');
-      if (!close) return;
-
-      close.addEventListener('click', function () {
-        note.remove();
-        try { localStorage.setItem(KEY, '1'); } catch (err) {}
-        window.dispatchEvent(new Event('resize'));
-      });
-    })();
-  </script>
 
   <script>
     // The dock floats over the page, so the page keeps room for it at the end.
@@ -1118,5 +930,6 @@
       card.addEventListener('click', ask);
     })();
   </script>
+  <script src="https://banner.jao.life/banner.js?v=1" defer></script>
 </body>
 </html>
