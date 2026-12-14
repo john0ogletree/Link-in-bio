@@ -930,6 +930,15 @@
       card.addEventListener('click', ask);
     })();
   </script>
-  <script src="https://banner.jao.life/banner.js?v=2" defer></script>
+  <script>
+    // The banner is not needed for the page to be ready, so it is fetched
+    // after the page load. The strip shows a moment later.
+    window.addEventListener('load', function () {
+      var script = document.createElement('script');
+      script.src = 'https://banner.jao.life/banner.js?v=2';
+      script.async = true;
+      document.body.appendChild(script);
+    });
+  </script>
 </body>
 </html>
