@@ -858,7 +858,7 @@
     // slow link. Without service workers nothing changes.
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
+        navigator.serviceWorker.register('./sw.js?v=4').catch(function () {});
       });
     }
   </script>
