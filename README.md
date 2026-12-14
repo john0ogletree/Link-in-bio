@@ -26,9 +26,9 @@ At 480 px wide and below the cards run in one column. Above that they use two co
 
 The text grows with the screen at every width: the name is 15 px on a 200 px watch and 52 px on a 1920 px TV, and the card text goes from 12 px to 24 px. The page has no sideways scroll from 200 px to 2560 px.
 
-On a screen under 360 px tall, such as a watch, the tip chip steps aside and the banner is the only thing at the bottom. It keeps to small text in a few short lines.
+On a screen under 360 px tall, such as a watch, the tip chip steps aside and the only thing at the bottom is the deadline notice. It takes 48 px of the 200 px height and its text is 9.6 px in three short lines.
 
-The banner is in its own repo, at `banner.jao.life`. It holds the Android deadline notice and a countdown to Christmas. The bar gets warmer as the deadline comes: dark while the date is far, brown in the last 30 days, red in the last week, and deep maroon on the day and after it. On that day the words also move to the past tense. The banner handles that itself; this page just gives it a slot.
+The banner is in its own repo, at `banner.jao.life`. It holds the Android deadline notice. The banner page there also counts down to Christmas. The bar gets warmer as the deadline comes: dark while the date is far, brown in the last 30 days, red in the last week, and deep maroon on the day and after it. On that day the words also move to the past tense. The banner handles that itself; this page just gives it a slot.
 
 ## Phone sizes
 
