@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 18:38 UTC
+
+- Load the renamed shared stylesheet, `kernel.css`, and bump the page cache to v8 so open tabs reload with it.
+
 ### 18:33 UTC
 
 - Keep clear space above the bottom dock at 240 px wide and below, so the banner no longer covers the Privacy policy footer link.
