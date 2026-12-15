@@ -2,12 +2,17 @@
 // wait on a slow link. The stored page answers at once; a fresh copy is
 // fetched for the next visit. The shared stylesheet is asked for from the
 // network first, so a changed file shows on the next visit, and the stored
-// copy answers when there is no network. The page is served with a tiny script that
-// clears the banner's saved hide choice, so the strip shows on each visit.
+// copy answers when there is no network. The page is served with a tiny script
+// that clears the banner's saved hide choice, so the strip shows on each visit.
+// When this worker takes over from an old one, a tab still showing the old
+// stored page is loaded again, so it never stays without its styles.
 // Every other request goes to the network as usual.
 const CACHE = 'jao-page-v5';
-// Caches of earlier versions, one of which held the language packs.
-const OLD = ['jao-page-v4', 'jao-page-v3', 'jao-packs-v1', 'jao-packs-v2'];
+// Old caches that held a page with the old class names. A tab that showed one
+// gets a new load once the old cache is gone.
+const OLD_PAGES = ['jao-page-v4', 'jao-page-v3'];
+// All caches of earlier versions, one of which held the language packs.
+const OLD = [...OLD_PAGES, 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/global.css';
 
 self.addEventListener('install', (event) => {
@@ -21,10 +26,35 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    let oldPage = false;
+    for (const name of OLD) {
+      const removed = await caches.delete(name);
+      if (removed && OLD_PAGES.includes(name)) oldPage = true;
+    }
     await self.clients.claim();
-    for (const name of OLD) await caches.delete(name);
+    if (oldPage) await reloadTabs();
   })());
 });
+
+// A tab that got the old stored page from an old worker still shows it. The
+// new page and stylesheet are stored now, and the old cache is gone, so load
+// the tab again. Without a stored new page, leave the tab alone: a failed
+// fetch has nothing better to show.
+async function reloadTabs() {
+  const scope = self.registration.scope;
+  const cache = await caches.open(CACHE);
+  const kept = await cache.match(scope);
+  if (!kept) return;
+  const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  for (const client of clients) {
+    if (!client.url.startsWith(scope)) continue;
+    // Do not wait for the load here. The load's request waits for this worker
+    // to finish activating, so waiting for it would stop both.
+    client.navigate(client.url).catch(() => {
+      // A tab that closed or moved on needs no reload.
+    });
+  }
+}
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
