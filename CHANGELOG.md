@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 10:40 UTC
+
+- Remove the five group headings from the link list. Search now matches only card text and links.
+
 ### 10:08 UTC
 
 - Load the footer link from the shared data file at data.jao.life.
