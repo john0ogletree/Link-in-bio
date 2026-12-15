@@ -28,7 +28,9 @@ git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
 
 If the repo is already cloned, run `git submodule update --init --recursive`.
 
-A GitHub Actions workflow in `.github/workflows/update-submodules.yml` checks the seven repos every hour. When a repo has a new commit on `main`, the workflow moves its pointer in this repo and commits the change with the message "Update submodule pointers". You can also start the workflow by hand from the Actions tab with "Run workflow".
+Each of the seven repos has a workflow in `.github/workflows/update-root-submodule.yml`. When `main` changes in that repo, the workflow moves its pointer in this repo right away. It commits the change with the message "Update submodule pointers". The workflow uses a deploy key stored as the `ROOT_DEPLOY_KEY` secret in that repo.
+
+The root workflow in `.github/workflows/update-submodules.yml` moves all seven pointers. You can start it by hand from the Actions tab with "Run workflow".
 
 To update the pointers by hand, run these commands in this repo on `main`:
 
