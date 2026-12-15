@@ -7,7 +7,7 @@
 const CACHE = 'jao-page-v4';
 // Caches of earlier versions, one of which held the language packs.
 const OLD = ['jao-page-v3', 'jao-packs-v1', 'jao-packs-v2'];
-const CSS = 'https://css.jao.life/global.css?v=1';
+const CSS = 'https://css.jao.life/global.css';
 
 self.addEventListener('install', (event) => {
   // The visit that brought this worker in was answered before the worker could

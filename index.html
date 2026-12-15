@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="John Ogletree — Links" />
   <meta name="twitter:description" content="Independent developer, designer and creator. Projects, socials and the resume, on one page." />
   <meta name="twitter:image" content="https://media.jao.life/jao/og.png" />
-  <link rel="stylesheet" href="https://css.jao.life/global.css?v=1" />
+  <link rel="stylesheet" href="https://css.jao.life/global.css" />
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/jao/favicon.svg">
 </head>
 <body class="page-links">
@@ -247,7 +247,7 @@
     // slow link. Without service workers nothing changes.
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=5').catch(function () {});
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
       });
     }
   </script>
@@ -303,7 +303,7 @@
         asked = true;
         card.removeEventListener('click', ask);
         var script = document.createElement('script');
-        script.src = 'https://tip.jao.life/tip.embed.js?v=3.3.1';
+        script.src = 'https://tip.jao.life/tip.embed.js';
         script.setAttribute('data-tip-auto', 'false');
         script.onload = function () {
           if (window.TipEmbed) window.TipEmbed.open();
@@ -318,6 +318,6 @@
       card.addEventListener('click', ask);
     })();
   </script>
-  <script src="https://banner.jao.life/banner.js?v=6" async></script>
+  <script src="https://banner.jao.life/banner.js" async></script>
 </body>
 </html>
