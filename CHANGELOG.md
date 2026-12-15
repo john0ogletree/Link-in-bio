@@ -4,6 +4,13 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 19:19 UTC
+
+- Add the Tip repo as a git submodule, so the root links to all eight child repos.
+- Add peer submodules to the site repos: `check` points to `privacy`; `privacy` points to `check` and `resume`; `resume` points to `privacy` and `media`; and `media` points to `resume`.
+- Add the root pointer workflow to `Tip` and rotate the deploy key used by all child repos.
+- Update the README for the new submodules and repo count.
+
 ### 19:06 UTC
 
 - Move a submodule pointer as soon as its repo changes, using a workflow in that repo and a deploy key.

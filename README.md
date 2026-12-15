@@ -4,13 +4,13 @@ My link page at [jao.life](https://jao.life).
 
 ## What this is
 
-Two page files: `index.html` and `sw.js`. Its styles come from the shared stylesheet at `css.jao.life`, a utility-first file: base tokens and single-purpose classes that the pages put on their elements. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. The page draws its tab icon inline. The share card is in the `media` repo, served at `media.jao.life`, at `jao/og.png`. The page sets no cookies, has no analytics and uses a content security policy. The footer link comes from the shared data file at `data.jao.life`, filled by a small script there.
+Two page files: `index.html` and `sw.js`. Its styles come from the shared stylesheet at `css.jao.life`, a utility-first file: base tokens and single-purpose classes that the pages put on their elements. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. The page draws its tab icon inline. The share card is in the `media` repo, served at `media.jao.life`, at `jao/og.png`. The page sets no cookies, has no analytics and uses a content security policy. The footer link comes from the shared data file at `data.jao.life`, filled by a small script there. The tip dialog comes from the `Tip` repo, served at `tip.jao.life`.
 
 The page has a search box that filters the cards as you type. It follows the light or dark setting of the device, and a service worker keeps the page and its shared files so it still opens on a slow or dead link. The worker also clears the banner's saved hide choice, so the strip shows again on each visit. When a new worker replaces an old one, it loads any open tab again once the old cache is gone, so a page with the old class names cannot stay on screen without its styles.
 
 ## Repositories
 
-This repo links to the other seven repos as git submodules. Each one keeps its own history and sits in its own folder. The `.gitmodules` file lists each repo and its folder.
+This repo links to the other eight repos as git submodules. Each one keeps its own history and sits in its own folder. The `.gitmodules` file lists each repo and its folder.
 
 - `banner/` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
 - `check/` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
@@ -19,6 +19,9 @@ This repo links to the other seven repos as git submodules. Each one keeps its o
 - `media/` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
 - `privacy/` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
 - `resume/` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
+- `Tip/` — [john0ogletree/Tip](https://github.com/john0ogletree/Tip), the tip dialog at tip.jao.life.
+
+The site repos also link to each other with submodules: `check` has `privacy`; `privacy` has `check` and `resume`; `resume` has `privacy` and `media`; and `media` has `resume`. This repo stays the parent for all eight repos.
 
 To get the folders with their files, clone with submodules:
 
@@ -28,15 +31,15 @@ git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
 
 If the repo is already cloned, run `git submodule update --init --recursive`.
 
-Each of the seven repos has a workflow in `.github/workflows/update-root-submodule.yml`. When `main` changes in that repo, the workflow moves its pointer in this repo right away. It commits the change with the message "Update submodule pointers". The workflow uses a deploy key stored as the `ROOT_DEPLOY_KEY` secret in that repo.
+Each of the eight repos has a workflow in `.github/workflows/update-root-submodule.yml`. When `main` changes in that repo, the workflow moves its pointer in this repo right away. It commits the change with the message "Update submodule pointers". The workflow uses a deploy key stored as the `ROOT_DEPLOY_KEY` secret in that repo.
 
-The root workflow in `.github/workflows/update-submodules.yml` moves all seven pointers. You can start it by hand from the Actions tab with "Run workflow".
+The root workflow in `.github/workflows/update-submodules.yml` moves all eight pointers. You can start it by hand from the Actions tab with "Run workflow".
 
 To update the pointers by hand, run these commands in this repo on `main`:
 
 ```
 git submodule update --remote
-git add banner check css data media privacy resume
+git add banner check css data media privacy resume Tip
 git commit -m "Update submodule pointers"
 git push
 ```

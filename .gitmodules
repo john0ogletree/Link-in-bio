@@ -26,3 +26,7 @@
 	path = resume
 	url = https://github.com/john0ogletree/resume.git
 	branch = main
+[submodule "Tip"]
+	path = Tip
+	url = https://github.com/john0ogletree/Tip.git
+	branch = main
