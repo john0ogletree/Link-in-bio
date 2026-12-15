@@ -1,64 +1,147 @@
 # Changelog
 
-Notable changes to jao.life. Dates are newest first.
+Notable changes to jao.life. Dates and times are UTC, newest first. Changes on the same day are split into time blocks.
 
 ## 2026-12-15
 
-- Load styles from the shared stylesheet at css.jao.life and remove version parameters from links and scripts.
-- Use utility classes on the page.
-- Ask the network for the shared stylesheet on each visit, with the stored copy for offline use.
+### 08:31–08:53 UTC
+
 - Reload open tabs when a new service worker replaces an old cached page, so old class names never show without styles.
-- Add and remove a terminal live-check script; keep the site free of terminal-only files.
+- Check the banner styles on the live page, then remove the live check script and keep the site free of terminal-only files.
+
+### 05:26–05:29 UTC
+
+- Use utility classes on the page.
+- Add a live style check script for the live pages.
+
+### 04:34–04:46 UTC
+
+- Load styles from the shared stylesheet at css.jao.life and remove version parameters from links and scripts.
+- Ask the network for the shared stylesheet on each visit, with the stored copy for offline use.
 
 ## 2026-12-14
 
+### 20:09–20:24 UTC
+
+- Load the rolling banner and show the strip again on each visit.
+
+### 19:16–19:58 UTC
+
 - Serve the banner from banner.jao.life and load the EAS notice strip with one script tag.
-- Fetch the banner after the page load and show the strip again on each visit.
+- Fetch the banner after the page load.
 - Show the saved page at once on a repeat visit.
+- Describe the banner repo in the README and remove the countdown page note.
 
 ## 2026-12-13
 
-- Add the Origin Checker card and keep the release badges in order.
+### 17:09–17:43 UTC
+
+- Adjust preconnects to the jao.life pages and drop unused ones.
 - Load the tip script on the first tap of the tip card.
-- Adjust preconnects and remove the picture rebuild workflow.
+
+### 16:38–16:58 UTC
+
+- Add the picture rebuild workflow and its README note, then remove the workflow again.
+
+### 15:13–15:33 UTC
+
+- Add the Origin Checker card and keep the release badges in order.
+- Say the screenshots are drawn in a browser, not in Firefox.
 
 ## 2026-12-12
+
+### 00:46–00:51 UTC
 
 - Serve every image from the media repo.
 - Keep only the page, its files and the README.
 
 ## 2026-12-11
 
+### 21:20–21:44 UTC
+
+- Move the deadline words to the past once the date is here.
+- Add the favicon.
+
+### 03:31 UTC
+
+- Warm the deadline bar as its date comes.
+
+### 01:27–02:50 UTC
+
 - Scale text with the screen below 600px for small screens and watches.
 - Keep the deadline notice and dock compact on short screens.
-- Warm the deadline bar as its date comes, and use past tense once the date has passed.
 - Add watch, TV, phone and Android screenshots to the README, using pictures from media.jao.life.
-- Add the favicon.
 
 ## 2026-12-10
 
-- Put the resume first, add a share card, and support light mode.
+### 23:41 UTC
+
+- Add a README with screenshots of the page.
+
+### 21:32–21:55 UTC
+
 - Add the resume link card and order the Android badges.
-- Add the Android deadline notice and the bottom dock with the tip card.
+- Alphabetise the cards.
+- Put the resume first, add a share card, and support light mode.
+
+### 17:41–18:36 UTC
+
 - Ask the host if the page changed before showing the stored copy.
-- Remove the Translations card and its engine loader.
-- Add screenshots and README notes.
+- Set the browser bar colour to the page background.
+- Add the Android deadline notice and scrolling strip.
+- Turn the tip button into a small card and put it in a bottom dock with the deadline strip.
+- Keep the page end clear of the dock and adjust short screens.
+
+### 15:01–15:25 UTC
+
+- Drop the Translations card and remove the dead translate menu and engine loader.
 
 ## 2026-12-09
 
+### 01:52–03:47 UTC
+
+- Cache translation packs, check them for new versions, and drop duplicate pack copies.
+
+### 17:06–21:35 UTC
+
+- Check translation packs when they are used.
 - Keep the page and translation engine in the service worker for slow or dead links.
-- Cache translation packs and check them for new versions.
-- Improve translated search and language names.
+- Keep the engine in browser storage, open the loqui connection early, and translate every word on the page.
+- Improve language names and say when an untranslated language needs a connection.
 - Add the Chuffed fundraiser.
 
 ## 2026-12-08
 
-- Add the loqui translation menu and in-page translation with cached packs.
-- Let search work with translated pages and typed words.
-- Fix card layout on phones and update the tip widget.
-- Add the phone-replacement GoFundMe.
+### 22:00–23:42 UTC
+
+- Answer typed search words from translation packs.
+- Cache downloaded packs and keep the better answer when two arrive.
+- State the browser-only rule for every repository.
+
+### 21:44 UTC
+
+- Add the phone-replacement GoFundMe to Support.
+
+### 04:09–11:30 UTC
+
+- Fix the translate row loading guard and update engine pins.
+- Let search match translated headings and typed words, and fetch the reverse pack on focus.
+- Answer typed search words from the pack's word list.
+
+### 01:25–03:44 UTC
+
+- Load the tip widget and pin its version.
+- Give link cards a single column on phones and shrink the tip badge.
+- Add the loqui translation menu and in-page translation, and load the engine without blocking the page.
 
 ## 2026-12-07
 
-- Add the first link page, CNAME, banner script and tip widget.
+### 20:32–22:08 UTC
+
+- Rework the tip widget and load it from tip.jao.life.
 - Add the contributing conventions.
+
+### 18:25–18:43 UTC
+
+- Add the first link page, CNAME and banner script.
+- Remove unnecessary meta tags.
