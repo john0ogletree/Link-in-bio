@@ -52,7 +52,7 @@ The screenshots live in the `media` repo, served at `media.jao.life`. They show 
 
 ## Live check
 
-`check-live.mjs` checks the live jao.life, check.jao.life and resume.jao.life pages for the shared stylesheet link and expected styles at watch, phone and desktop sizes. It also checks that jao.life and check.jao.life open offline. Run it with Node 20 or later:
+`check-live.mjs` checks the live jao.life, check.jao.life and resume.jao.life pages for the shared stylesheet link and expected styles at watch, phone and desktop sizes. It also checks that the EAS banner on jao.life has its styles, and that jao.life and check.jao.life open offline. Run it with Node 20 or later:
 
 ```sh
 npm i playwright && npx playwright install chromium
