@@ -1,17 +1,20 @@
 // Keeps this page in the browser, so a returning visitor gets it without a
 // wait on a slow link. The stored page answers at once; a fresh copy is
-// fetched for the next visit. The page is served with a tiny script that
+// fetched for the next visit. The shared stylesheet is kept too, so the page
+// keeps its look with no network. The page is served with a tiny script that
 // clears the banner's saved hide choice, so the strip shows on each visit.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v3';
+const CACHE = 'jao-page-v4';
 // Caches of earlier versions, one of which held the language packs.
-const OLD = ['jao-packs-v1', 'jao-packs-v2'];
+const OLD = ['jao-page-v3', 'jao-packs-v1', 'jao-packs-v2'];
+const CSS = 'https://css.jao.life/global.css?v=1';
 
 self.addEventListener('install', (event) => {
   // The visit that brought this worker in was answered before the worker could
   // see it, so the page is stored here. Without this the page is only kept on
   // the visit after the next one.
   event.waitUntil(keepPage().catch(() => {}));
+  event.waitUntil(keepStyle().catch(() => {}));
   event.waitUntil(self.skipWaiting());
 });
 
@@ -23,8 +26,12 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method === 'GET' && event.request.mode === 'navigate') {
-    event.respondWith(page(event, event.request));
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  if (request.mode === 'navigate') {
+    event.respondWith(page(event, request));
+  } else if (request.url === CSS) {
+    event.respondWith(style(event, request));
   }
 });
 
@@ -52,6 +59,33 @@ async function page(event, request) {
   })());
 
   return withBannerReset(kept);
+}
+
+// The shared stylesheet: the stored copy answers at once, and a fresh copy is
+// fetched for the next visit. With nothing stored, the network is the answer.
+async function style(event, request) {
+  const cache = await caches.open(CACHE);
+  const kept = await cache.match(CSS);
+  if (!kept) return fetch(request);
+
+  event.waitUntil((async () => {
+    try {
+      const fresh = await fetch(request, { cache: 'no-cache' });
+      if (fresh.ok || fresh.type === 'opaque') await cache.put(CSS, fresh);
+    } catch (error) {
+      // The stored copy already answered. A failed update changes nothing.
+    }
+  })());
+
+  return kept;
+}
+
+// Stores the shared stylesheet as of now. It is asked for in the same mode as
+// the page's stylesheet link, so the answer can also be opaque.
+async function keepStyle() {
+  const cache = await caches.open(CACHE);
+  const response = await fetch(CSS, { mode: 'no-cors', cache: 'no-cache' });
+  if (response.ok || response.type === 'opaque') await cache.put(CSS, response);
 }
 
 // The close button saves a choice that hides the strip on later visits. Put a
