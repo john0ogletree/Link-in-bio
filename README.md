@@ -4,7 +4,7 @@ My link page at [jao.life](https://jao.life).
 
 ## What this is
 
-Two files: `index.html` and `sw.js`. Its styles come from the shared stylesheet at `css.jao.life`. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. Every image is in the `media` repo, served at `media.jao.life`: the page asks the `jao/` folder there for the share card and the tab icon.
+Two page files: `index.html` and `sw.js`. Its styles come from the shared stylesheet at `css.jao.life`, a utility-first file: base tokens and single-purpose classes that the pages put on their elements. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. Every image is in the `media` repo, served at `media.jao.life`: the page asks the `jao/` folder there for the share card and the tab icon.
 
 The page has a search box that filters the cards as you type. The cards sit in five groups: Support, Projects, Social, Video & live, Writing. It follows the light or dark setting of the device, and a service worker keeps the page so it still opens on a slow or dead link. The worker also clears the banner's saved hide choice, so the strip shows again on each visit.
 
@@ -49,3 +49,12 @@ Galaxy S23 (360 × 780), Pixel 8 (412 × 915), Pixel 8 Pro (448 × 998) and OneP
 This is `jao/og.png` in the `media` repo, 1200 × 630. It is the image that other sites show when a link to jao.life is shared.
 
 The screenshots live in the `media` repo, served at `media.jao.life`. They show the live page inside a frame drawn in a browser at the size of each screen, once in light mode and once in dark mode. They are pictures of the page in a frame I drew, not photos of real devices.
+
+## Live check
+
+`check-live.mjs` checks the live jao.life, check.jao.life and resume.jao.life pages for the shared stylesheet link and expected styles at watch, phone and desktop sizes. It also checks that jao.life and check.jao.life open offline. Run it with Node 20 or later:
+
+```sh
+npm i playwright && npx playwright install chromium
+node check-live.mjs
+```

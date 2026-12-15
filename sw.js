@@ -5,9 +5,9 @@
 // copy answers when there is no network. The page is served with a tiny script that
 // clears the banner's saved hide choice, so the strip shows on each visit.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v4';
+const CACHE = 'jao-page-v5';
 // Caches of earlier versions, one of which held the language packs.
-const OLD = ['jao-page-v3', 'jao-packs-v1', 'jao-packs-v2'];
+const OLD = ['jao-page-v4', 'jao-page-v3', 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/global.css';
 
 self.addEventListener('install', (event) => {
