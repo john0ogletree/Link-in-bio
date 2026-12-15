@@ -10,18 +10,6 @@ The page has a search box that filters the cards as you type. It follows the lig
 
 ## From a watch to a TV
 
-| | Watch, 200 × 200 | Phone, 390 × 844 | Tablet, 820 × 1180 |
-| --- | --- | --- | --- |
-| Light | <img src="https://media.jao.life/jao/watch-light.png" width="100" alt="Link page on a watch in light mode"> | <img src="https://media.jao.life/jao/phone-light.png" width="140" alt="Link page on a phone in light mode"> | <img src="https://media.jao.life/jao/tablet-light.png" width="230" alt="Link page on a tablet in light mode"> |
-| Dark | <img src="https://media.jao.life/jao/watch-dark.png" width="100" alt="Link page on a watch in dark mode"> | <img src="https://media.jao.life/jao/phone-dark.png" width="140" alt="Link page on a phone in dark mode"> | <img src="https://media.jao.life/jao/tablet-dark.png" width="230" alt="Link page on a tablet in dark mode"> |
-
-| | Laptop, 1280 × 800 | TV, 1920 × 1080 |
-| --- | --- | --- |
-| Light | <img src="https://media.jao.life/jao/laptop-light.png" width="400" alt="Link page on a laptop in light mode"> | <img src="https://media.jao.life/jao/tv-light.png" width="400" alt="Link page on a TV in light mode"> |
-| Dark | <img src="https://media.jao.life/jao/laptop-dark.png" width="400" alt="Link page on a laptop in dark mode"> | <img src="https://media.jao.life/jao/tv-dark.png" width="400" alt="Link page on a TV in dark mode"> |
-
-Each screen has a light and a dark shot, in a frame the size of that screen.
-
 At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px.
 
 The text grows with the screen at every width: the name is 15 px on a 200 px watch and 52 px on a 1920 px TV, and the card text goes from 12 px to 24 px. The page has no sideways scroll from 200 px to 2560 px.
@@ -48,5 +36,5 @@ Galaxy S23 (360 × 780), Pixel 8 (412 × 915), Pixel 8 Pro (448 × 998) and OneP
 
 This is `jao/og.png` in the `media` repo, 1200 × 630. It is the image that other sites show when a link to jao.life is shared.
 
-The screenshots live in the `media` repo, served at `media.jao.life`. They show the live page inside a frame drawn in a browser at the size of each screen, once in light mode and once in dark mode. They are pictures of the page in a frame I drew, not photos of real devices.
+The phone pictures live in the `media` repo, served at `media.jao.life`. They show the live page on several phone sizes.
 
