@@ -1,6 +1,7 @@
 // Checks the live jao.life pages for the shared stylesheet link and the styles
-// each one needs at watch, phone and desktop sizes. Then checks that jao.life
-// and check.jao.life open with no network.
+// each one needs at watch, phone and desktop sizes. It also checks that the
+// EAS banner on jao.life has its styles. Then checks that jao.life and
+// check.jao.life open with no network.
 //
 // Node 20 or later.
 //   npm i playwright && npx playwright install chromium
@@ -26,6 +27,12 @@ const BG = {
   'jao.life': { dark: 'rgb(10, 10, 10)', light: 'rgb(251, 251, 250)' },
   'check.jao.life': { dark: 'rgb(10, 10, 10)', light: 'rgb(251, 251, 250)' },
   'resume.jao.life': { dark: 'rgb(16, 16, 18)', light: 'rgb(251, 251, 250)' },
+};
+const BANNER_COLORS = {
+  far: { bg: 'rgb(0, 0, 0)', border: 'rgb(200, 16, 46)' },
+  month: { bg: 'rgb(107, 66, 0)', border: 'rgb(240, 161, 42)' },
+  week: { bg: 'rgb(143, 21, 8)', border: 'rgb(255, 138, 107)' },
+  past: { bg: 'rgb(77, 7, 16)', border: 'rgb(255, 90, 106)' },
 };
 
 let failures = 0;
@@ -79,6 +86,13 @@ async function readStyles(page, name) {
       out.card = style('.link-card', ['display', 'flexDirection', 'borderRadius']);
       out.tip = style('.tip-card', ['display']);
       out.cards = document.querySelectorAll('.link-card').length;
+      const bannerEl = document.querySelector('.jao-banner');
+      out.bannerUrgency = bannerEl ? bannerEl.getAttribute('data-urgency') : null;
+      out.banner = style('.jao-banner', ['display', 'width', 'backgroundColor', 'borderTopWidth', 'borderTopStyle', 'borderTopColor']);
+      out.bannerRow = style('.jao-banner-row', ['display', 'alignItems', 'gap', 'maxWidth', 'paddingTop', 'paddingLeft']);
+      out.bannerText = style('.jao-banner-text', ['display', 'color', 'fontSize', 'fontWeight', 'lineHeight', 'whiteSpace', 'textDecorationLine', 'textDecorationColor']);
+      out.bannerTrack = style('.jao-banner-track', ['display', 'width', 'animationName', 'animationDuration']);
+      out.bannerClose = style('.jao-banner-close', ['display', 'width', 'height', 'borderRadius', 'borderTopStyle', 'borderTopWidth', 'color', 'cursor']);
     } else if (pageName === 'check.jao.life') {
       out.main = style('main', ['maxWidth', 'width', 'paddingLeft', 'paddingTop']);
       out.h1 = style('h1', ['fontSize']);
@@ -107,6 +121,24 @@ function styleTests(name, size, scheme, s) {
   if (name === 'jao.life') {
     tests.push(eq(s.bodyDisplay, 'flex', 'body layout'), { ok: s.cards > 0, msg: 'link cards present' });
     tests.push(eq(s.card.display, 'flex', 'link card layout'));
+    tests.push({ ok: Boolean(s.banner && s.bannerRow && s.bannerText && s.bannerTrack && s.bannerClose), msg: 'banner present' });
+    const colors = BANNER_COLORS[s.bannerUrgency];
+    tests.push({ ok: Boolean(colors), msg: 'banner urgency known' });
+    if (s.banner && colors) {
+      tests.push(eq(s.banner.backgroundColor, colors.bg, 'banner background'));
+      tests.push(eq(s.banner.borderTopColor, colors.border, 'banner top border color'));
+      tests.push({ ok: parseFloat(s.banner.borderTopWidth) > 0 && s.banner.borderTopStyle === 'solid', msg: 'banner top border shown' });
+      tests.push({ ok: parseFloat(s.banner.width) > 0, msg: 'banner has width' });
+      tests.push(eq(s.bannerRow.display, 'flex', 'banner row layout'));
+      tests.push({ ok: parseFloat(s.bannerRow.paddingTop) > 0 && parseFloat(s.bannerRow.paddingLeft) > 0, msg: 'banner row padding' });
+      tests.push(eq(s.bannerText.color, 'rgb(255, 255, 255)', 'banner text color'));
+      tests.push(eq(s.bannerText.textDecorationLine, 'underline', 'banner text underline'));
+      tests.push(eq(s.bannerText.textDecorationColor, 'rgb(200, 16, 46)', 'banner underline color'));
+      tests.push(eq(s.bannerTrack.display, 'flex', 'banner track layout'));
+      tests.push(eq(s.bannerTrack.animationName, 'jao-roll', 'banner roll animation'));
+      tests.push(eq(s.bannerClose.borderRadius, '999px', 'banner close shape'));
+      tests.push({ ok: parseFloat(s.bannerClose.width) > 0 && parseFloat(s.bannerClose.height) > 0, msg: 'banner close size' });
+    }
     if (size === 'watch') {
       tests.push(eq(s.links.display, 'grid', 'links grid'));
       tests.push(eq(s.links.columns, 1, 'watch link columns'));
@@ -185,6 +217,11 @@ function styleTests(name, size, scheme, s) {
   return tests;
 }
 
+function withoutBanner(styles) {
+  const { banner, bannerUrgency, bannerRow, bannerText, bannerTrack, bannerClose, ...pageStyles } = styles;
+  return pageStyles;
+}
+
 async function checkOffline(browser, pageInfo) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
   const page = await context.newPage();
@@ -205,8 +242,8 @@ async function checkOffline(browser, pageInfo) {
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 20000 });
     await page.waitForTimeout(300);
     const offline = await readStyles(page, pageInfo.name);
-    const onlineStyle = JSON.stringify(online);
-    const offlineStyle = JSON.stringify(offline);
+    const onlineStyle = JSON.stringify(withoutBanner(online));
+    const offlineStyle = JSON.stringify(withoutBanner(offline));
     const loaded = pageInfo.name === 'jao.life' ? offline.cards > 0 : offline.hasDrop;
     const tests = [
       eq(offline.hrefs[0], STYLESHEET, 'offline stylesheet link'),
@@ -240,6 +277,9 @@ try {
             const link = document.querySelector('link[rel="stylesheet"]');
             return Boolean(link && link.sheet);
           }, null, { timeout: 30000 });
+          if (pageInfo.name === 'jao.life') {
+            await page.waitForSelector('.jao-banner', { timeout: 30000 });
+          }
           await page.evaluate(() => document.fonts.ready);
           const styles = await readStyles(page, pageInfo.name);
           group(label, styleTests(pageInfo.name, size.name, scheme, styles));
