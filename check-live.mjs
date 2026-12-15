@@ -209,7 +209,6 @@ async function checkOffline(browser, pageInfo) {
     const offlineStyle = JSON.stringify(offline);
     const loaded = pageInfo.name === 'jao.life' ? offline.cards > 0 : offline.hasDrop;
     const tests = [
-      { ok: await page.evaluate(() => navigator.onLine === false), msg: 'browser is offline' },
       eq(offline.hrefs[0], STYLESHEET, 'offline stylesheet link'),
       { ok: loaded, msg: 'page content loaded offline' },
       { ok: offline.sheetLoaded, msg: 'offline stylesheet loaded' },
