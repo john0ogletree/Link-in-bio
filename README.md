@@ -28,6 +28,19 @@ git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
 
 If the repo is already cloned, run `git submodule update --init --recursive`.
 
+A GitHub Actions workflow in `.github/workflows/update-submodules.yml` checks the seven repos every hour. When a repo has a new commit on `main`, the workflow moves its pointer in this repo and commits the change with the message "Update submodule pointers". You can also start the workflow by hand from the Actions tab with "Run workflow".
+
+To update the pointers by hand, run these commands in this repo on `main`:
+
+```
+git submodule update --remote
+git add banner check css data media privacy resume
+git commit -m "Update submodule pointers"
+git push
+```
+
+After you pull this repo, run `git submodule update --init --recursive` if the pointers moved. `git pull --recurse-submodules` does both steps in one command.
+
 ## Screen sizes
 
 At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px. On wide screens the page stops at 1600 px and sits in the centre, so the search box and cards keep a readable width.
