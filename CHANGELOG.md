@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 10:08 UTC
+
+- Load the footer link from the shared data file at data.jao.life.
+- Allow data.jao.life in the content security policy and keep the shared data files for offline use in the service worker.
+
 ### 09:44–10:05 UTC
 
 - Link to the privacy policy at privacy.jao.life in the footer.
