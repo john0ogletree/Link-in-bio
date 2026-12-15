@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 09:10–09:20 UTC
+
+- Add a content security policy, a no-referrer policy, a colour-scheme meta and an inline tab icon.
+- Use noreferrer on every outbound link, remove unused preconnects and update the README.
+
 ### 08:31–08:53 UTC
 
 - Reload open tabs when a new service worker replaces an old cached page, so old class names never show without styles.
