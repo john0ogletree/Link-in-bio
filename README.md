@@ -50,11 +50,3 @@ This is `jao/og.png` in the `media` repo, 1200 × 630. It is the image that othe
 
 The screenshots live in the `media` repo, served at `media.jao.life`. They show the live page inside a frame drawn in a browser at the size of each screen, once in light mode and once in dark mode. They are pictures of the page in a frame I drew, not photos of real devices.
 
-## Live check
-
-`check-live.mjs` checks the live jao.life, check.jao.life and resume.jao.life pages for the shared stylesheet link and expected styles at watch, phone and desktop sizes. It also checks that the EAS banner on jao.life has its styles, and that jao.life and check.jao.life open offline. Run it with Node 20 or later:
-
-```sh
-npm i playwright && npx playwright install chromium
-node check-live.mjs
-```
