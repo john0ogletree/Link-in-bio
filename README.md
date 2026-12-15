@@ -8,6 +8,26 @@ Two page files: `index.html` and `sw.js`. Its styles come from the shared styles
 
 The page has a search box that filters the cards as you type. It follows the light or dark setting of the device, and a service worker keeps the page and its shared files so it still opens on a slow or dead link. The worker also clears the banner's saved hide choice, so the strip shows again on each visit. When a new worker replaces an old one, it loads any open tab again once the old cache is gone, so a page with the old class names cannot stay on screen without its styles.
 
+## Repositories
+
+This repo links to the other seven repos as git submodules. Each one keeps its own history and sits in its own folder. The `.gitmodules` file lists each repo and its folder.
+
+- `banner/` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
+- `check/` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
+- `css/` — [john0ogletree/css](https://github.com/john0ogletree/css), the shared stylesheet at css.jao.life.
+- `data/` — [john0ogletree/data](https://github.com/john0ogletree/data), the shared text at data.jao.life.
+- `media/` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
+- `privacy/` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
+- `resume/` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
+
+To get the folders with their files, clone with submodules:
+
+```
+git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
+```
+
+If the repo is already cloned, run `git submodule update --init --recursive`.
+
 ## Screen sizes
 
 At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px. On wide screens the page stops at 1600 px and sits in the centre, so the search box and cards keep a readable width.

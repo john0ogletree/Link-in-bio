@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 18:44 UTC
+
+- Add the banner, check, css, data, media, privacy and resume repos as git submodules.
+- Describe the submodules and how to clone them in the README.
+
 ### 18:38 UTC
 
 - Load the renamed shared stylesheet, `kernel.css`, and bump the page cache to v8 so open tabs reload with it.

@@ -1,0 +1,21 @@
+[submodule "banner"]
+	path = banner
+	url = https://github.com/john0ogletree/banner.git
+[submodule "check"]
+	path = check
+	url = https://github.com/john0ogletree/check.git
+[submodule "css"]
+	path = css
+	url = https://github.com/john0ogletree/css.git
+[submodule "data"]
+	path = data
+	url = https://github.com/john0ogletree/data.git
+[submodule "media"]
+	path = media
+	url = https://github.com/john0ogletree/media.git
+[submodule "privacy"]
+	path = privacy
+	url = https://github.com/john0ogletree/privacy.git
+[submodule "resume"]
+	path = resume
+	url = https://github.com/john0ogletree/resume.git
