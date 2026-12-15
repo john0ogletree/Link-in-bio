@@ -1,7 +1,8 @@
 // Keeps this page in the browser, so a returning visitor gets it without a
 // wait on a slow link. The stored page answers at once; a fresh copy is
-// fetched for the next visit. The shared stylesheet is kept too, so the page
-// keeps its look with no network. The page is served with a tiny script that
+// fetched for the next visit. The shared stylesheet is asked for from the
+// network first, so a changed file shows on the next visit, and the stored
+// copy answers when there is no network. The page is served with a tiny script that
 // clears the banner's saved hide choice, so the strip shows on each visit.
 // Every other request goes to the network as usual.
 const CACHE = 'jao-page-v4';
@@ -31,7 +32,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(page(event, request));
   } else if (request.url === CSS) {
-    event.respondWith(style(event, request));
+    event.respondWith(style(request));
   }
 });
 
@@ -61,23 +62,20 @@ async function page(event, request) {
   return withBannerReset(kept);
 }
 
-// The shared stylesheet: the stored copy answers at once, and a fresh copy is
-// fetched for the next visit. With nothing stored, the network is the answer.
-async function style(event, request) {
+// The shared stylesheet: the network answers first, so a changed file shows
+// on the next visit. The stored copy answers when there is no network.
+async function style(request) {
   const cache = await caches.open(CACHE);
-  const kept = await cache.match(CSS);
-  if (!kept) return fetch(request);
-
-  event.waitUntil((async () => {
-    try {
-      const fresh = await fetch(request, { cache: 'no-cache' });
-      if (fresh.ok || fresh.type === 'opaque') await cache.put(CSS, fresh);
-    } catch (error) {
-      // The stored copy already answered. A failed update changes nothing.
-    }
-  })());
-
-  return kept;
+  try {
+    // 'no-cache' asks the host each time if the stylesheet changed.
+    const fresh = await fetch(request, { cache: 'no-cache' });
+    if (fresh.ok || fresh.type === 'opaque') await cache.put(CSS, fresh.clone());
+    return fresh;
+  } catch (error) {
+    const kept = await cache.match(CSS);
+    if (kept) return kept;
+    throw error;
+  }
 }
 
 // Stores the shared stylesheet as of now. It is asked for in the same mode as
