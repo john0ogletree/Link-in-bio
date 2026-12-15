@@ -10,7 +10,7 @@ The page has a search box that filters the cards as you type. It follows the lig
 
 ## Screen sizes
 
-At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px.
+At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px. On wide screens the page stops at 1600 px and sits in the centre, so the search box and cards keep a readable width.
 
 The text grows with the screen at every width: the name is 15 px on a 200 px watch and 52 px on a 1920 px TV, and the card text goes from 12 px to 24 px. The page has no sideways scroll from 200 px to 2560 px.
 

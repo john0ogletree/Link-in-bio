@@ -7,10 +7,9 @@
 // When this worker takes over from an old one, a tab still showing the old
 // stored page is loaded again, so it never stays without its styles.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v6';
-// Old caches that held a page with the old class names. A tab that showed one
-// gets a new load once the old cache is gone.
-const OLD_PAGES = ['jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
+const CACHE = 'jao-page-v7';
+// Old page caches. A tab that showed one gets a new load once the old cache is gone.
+const OLD_PAGES = ['jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
 // All caches of earlier versions, one of which held the language packs.
 const OLD = [...OLD_PAGES, 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/global.css';

@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 16:58 UTC
+
+- Cap the page at 1600 px and centre it on wide screens, and note that in the README.
+- Bump the page cache to v7 so open tabs reload with the new layout.
+
 ### 12:21 UTC
 
 - Remove the picture tool, the frames folder and the 22 framed pictures from the media repo.
