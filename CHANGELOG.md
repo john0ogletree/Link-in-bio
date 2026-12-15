@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 19:06 UTC
+
+- Move a submodule pointer as soon as its repo changes, using a workflow in that repo and a deploy key.
+- Keep the root workflow for manual runs instead of the hourly check.
+- Describe the automatic update in the README.
+
 ### 18:50 UTC
 
 - Add an hourly GitHub Actions workflow that points each submodule at the latest commit on its `main` branch.
