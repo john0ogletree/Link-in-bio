@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 09:44–10:05 UTC
+
+- Link to the privacy policy at privacy.jao.life in the footer.
+
 ### 09:10–09:20 UTC
 
 - Add a content security policy, a no-referrer policy, a colour-scheme meta and an inline tab icon.
