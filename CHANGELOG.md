@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-15
 
+### 12:21 UTC
+
+- Remove the picture tool, the frames folder and the 22 framed pictures from the media repo.
+- Update the media index and README to keep only the remaining phone and print pictures, and note that the pictures are static with no rebuild tool.
+- Remove the device picture links and rename the README heading to "Screen sizes".
+
 ### 10:40 UTC
 
 - Remove the five group headings from the link list. Search now matches only card text and links.
