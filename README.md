@@ -8,7 +8,7 @@ Two page files: `index.html` and `sw.js`. Its styles come from the shared styles
 
 The page has a search box that filters the cards as you type. It follows the light or dark setting of the device, and a service worker keeps the page and its shared files so it still opens on a slow or dead link. The worker also clears the banner's saved hide choice, so the strip shows again on each visit. When a new worker replaces an old one, it loads any open tab again once the old cache is gone, so a page with the old class names cannot stay on screen without its styles.
 
-## From a watch to a TV
+## Screen sizes
 
 At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px.
 
