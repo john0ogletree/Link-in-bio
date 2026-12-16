@@ -10,9 +10,10 @@ The page has a search box that filters the cards as you type. It follows the lig
 
 ## Repositories
 
-This repo links to the other eight repos as git submodules. Each one keeps its own history and sits in its own folder. The `.gitmodules` file lists each repo and its folder.
+This repo links to the other nine repos as git submodules. Each one keeps its own history and sits in its own folder. The `.gitmodules` file lists each repo and its folder.
 
 - `banner/` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
+- `calc/` — [john0ogletree/calc](https://github.com/john0ogletree/calc), the private calculator at calc.jao.life.
 - `check/` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
 - `css/` — [john0ogletree/css](https://github.com/john0ogletree/css), the shared stylesheet at css.jao.life.
 - `data/` — [john0ogletree/data](https://github.com/john0ogletree/data), the shared text at data.jao.life.
@@ -21,7 +22,7 @@ This repo links to the other eight repos as git submodules. Each one keeps its o
 - `resume/` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
 - `Tip/` — [john0ogletree/Tip](https://github.com/john0ogletree/Tip), the tip dialog at tip.jao.life.
 
-The site repos also link to each other with submodules: `check` has `privacy`; `privacy` has `check` and `resume`; `resume` has `privacy` and `media`; and `media` has `resume`. This repo stays the parent for all eight repos.
+The site repos also link to each other with submodules: `check` has `privacy`; `privacy` has `check` and `resume`; `resume` has `privacy` and `media`; and `media` has `resume`. This repo stays the parent for all nine repos.
 
 Each of `check`, `privacy`, `resume` and `media` has a workflow in `.github/workflows/update-peer-submodules.yml`. When `main` changes in one of these repos, its workflow moves its pointer in the repos that point to it:
 
@@ -40,15 +41,15 @@ git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
 
 If the repo is already cloned, run `git submodule update --init --recursive`.
 
-Each of the eight repos has a workflow in `.github/workflows/update-root-submodule.yml`. When `main` changes in that repo, the workflow moves its pointer in this repo right away. It commits the change with the message "Update submodule pointers". The workflow uses a deploy key stored as the `ROOT_DEPLOY_KEY` secret in that repo.
+Each of the nine repos has a workflow in `.github/workflows/update-root-submodule.yml`. When `main` changes in that repo, the workflow moves its pointer in this repo right away. It commits the change with the message "Update submodule pointers". The workflow uses a deploy key stored as the `ROOT_DEPLOY_KEY` secret in that repo.
 
-The root workflow in `.github/workflows/update-submodules.yml` moves all eight pointers. You can start it by hand from the Actions tab with "Run workflow".
+The root workflow in `.github/workflows/update-submodules.yml` moves all nine pointers. You can start it by hand from the Actions tab with "Run workflow".
 
 To update the pointers by hand, run these commands in this repo on `main`:
 
 ```
 git submodule update --remote
-git add banner check css data media privacy resume Tip
+git add banner calc check css data media privacy resume Tip
 git commit -m "Update submodule pointers"
 git push
 ```
