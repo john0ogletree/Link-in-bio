@@ -2,7 +2,14 @@
 
 Notable changes to jao.life. Dates and times are UTC, newest first. Changes on the same day are split into time blocks.
 
-## 2026-12-15
+## 2026-12-16
+
+### 00:32 UTC
+
+- Add `.github/workflows/update-peer-submodules.yml` to `check`, `privacy`, `resume` and `media`, so their submodule pointers move when the linked repo changes.
+- Skip pointer-only commits in the new workflows, so the links do not update each other in a loop.
+- Add write deploy keys for the four site repos and store them as repo secrets: `CHECK_DEPLOY_KEY` in `privacy`; `PRIVACY_DEPLOY_KEY` in `check` and `resume`; `RESUME_DEPLOY_KEY` in `privacy` and `media`; and `MEDIA_DEPLOY_KEY` in `resume`.
+- Describe the automatic peer updates and the loop guard in the README.
 
 ### 19:19 UTC
 

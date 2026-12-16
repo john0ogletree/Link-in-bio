@@ -23,6 +23,15 @@ This repo links to the other eight repos as git submodules. Each one keeps its o
 
 The site repos also link to each other with submodules: `check` has `privacy`; `privacy` has `check` and `resume`; `resume` has `privacy` and `media`; and `media` has `resume`. This repo stays the parent for all eight repos.
 
+Each of `check`, `privacy`, `resume` and `media` has a workflow in `.github/workflows/update-peer-submodules.yml`. When `main` changes in one of these repos, its workflow moves its pointer in the repos that point to it:
+
+- When `check` changes, its pointer in `privacy` moves.
+- When `privacy` changes, its pointers in `check` and `resume` move.
+- When `resume` changes, its pointers in `privacy` and `media` move.
+- When `media` changes, its pointer in `resume` moves.
+
+The workflow skips commits with the message "Update submodule pointers", so an automatic pointer update does not start another update around a loop. It uses these deploy keys: `PRIVACY_DEPLOY_KEY` in `check`; `CHECK_DEPLOY_KEY` and `RESUME_DEPLOY_KEY` in `privacy`; `PRIVACY_DEPLOY_KEY` and `MEDIA_DEPLOY_KEY` in `resume`; and `RESUME_DEPLOY_KEY` in `media`.
+
 To get the folders with their files, clone with submodules:
 
 ```
