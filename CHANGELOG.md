@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-16
 
+### 01:11 UTC
+
+- Add the Calculator card for `calc.jao.life` with the next release badge.
+- Make sure the search box finds the new card by its name, description and link.
+
 ### 01:06 UTC
 
 - Add the `calc` repo as the ninth git submodule at `calc/`, for the private calculator at `calc.jao.life`.
