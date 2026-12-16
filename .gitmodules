@@ -2,6 +2,10 @@
 	path = banner
 	url = https://github.com/john0ogletree/banner.git
 	branch = main
+[submodule "calc"]
+	path = calc
+	url = https://github.com/john0ogletree/calc.git
+	branch = main
 [submodule "check"]
 	path = check
 	url = https://github.com/john0ogletree/check.git

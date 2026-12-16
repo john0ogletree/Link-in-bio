@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-16
 
+### 01:06 UTC
+
+- Add the `calc` repo as the ninth git submodule at `calc/`, for the private calculator at `calc.jao.life`.
+- Add the root pointer workflow to `calc` and rotate the deploy key used by all nine child repos.
+- Update the README for the ninth repo and the new `git add` list.
+
 ### 00:32 UTC
 
 - Add `.github/workflows/update-peer-submodules.yml` to `check`, `privacy`, `resume` and `media`, so their submodule pointers move when the linked repo changes.

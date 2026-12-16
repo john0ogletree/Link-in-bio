@@ -27,6 +27,6 @@ jobs:
           fi
           git config user.name 'john0ogletree'
           git config user.email 'jo783750@gmail.com'
-          git add -- banner check css data media privacy resume Tip
+          git add -- banner calc check css data media privacy resume Tip
           git commit -m 'Update submodule pointers'
           git push origin HEAD:main
