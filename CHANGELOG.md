@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-17
 
+### 19:38 UTC
+
+- Load the tab icon from `media.jao.life/jao/favicon.svg` instead of an inline data URL.
+- Allow `media.jao.life` in the content security policy for images.
+- Bump the page cache to v11.
+
 ### 19:15 UTC
 
 - Remove the data repo and its shared script. Restore the local Privacy policy footer link.
