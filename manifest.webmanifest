@@ -20,5 +20,21 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "https://media.jao.life/jao/screenshot-phone.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "The link page on a phone: the resume card, search and the link cards"
+    },
+    {
+      "src": "https://media.jao.life/jao/screenshot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The link page on a desktop screen: the link cards in columns"
+    }
   ]
 }
