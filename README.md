@@ -10,7 +10,7 @@ The page has a search box that filters the cards as you type. It follows the lig
 
 ## Repositories
 
-The other nine repos are separate. They are not submodules of this repo.
+The other eight repos are separate. They are not submodules of this repo.
 
 - `banner` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
 - `calc` — [john0ogletree/calc](https://github.com/john0ogletree/calc), the private calculator at calc.jao.life.
@@ -19,7 +19,6 @@ The other nine repos are separate. They are not submodules of this repo.
 - `media` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
 - `privacy` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
 - `resume` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
-- `scam` — [john0ogletree/scam](https://github.com/john0ogletree/scam), the Scam Checker at scam.jao.life.
 - `Tip` — [john0ogletree/Tip](https://github.com/john0ogletree/Tip), the tip dialog at tip.jao.life.
 
 ## Screen sizes
