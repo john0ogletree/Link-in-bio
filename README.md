@@ -4,19 +4,18 @@ My link page at [jao.life](https://jao.life).
 
 ## What this is
 
-Two page files: `index.html` and `sw.js`. Its styles come from the shared stylesheet at `css.jao.life`, a utility-first file: base tokens and single-purpose classes that the pages put on their elements. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. The page draws its tab icon inline. The share card is in the `media` repo, served at `media.jao.life`, at `jao/og.png`. The page sets no cookies, has no analytics and uses a content security policy. The global footer comes from the shared data file at `data.jao.life`, drawn by a small script there. The tip dialog comes from the `Tip` repo, served at `tip.jao.life`.
+Two page files: `index.html` and `sw.js`. Its styles come from the shared stylesheet at `css.jao.life`, a utility-first file: base tokens and single-purpose classes that the pages put on their elements. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. The page draws its tab icon inline. The share card is in the `media` repo, served at `media.jao.life`, at `jao/og.png`. The page sets no cookies, has no analytics and uses a content security policy. The footer links to the privacy policy at `privacy.jao.life`. The tip dialog comes from the `Tip` repo, served at `tip.jao.life`.
 
 The page has a search box that filters the cards as you type. It follows the light or dark setting of the device, and a service worker keeps the page and its shared files so it still opens on a slow or dead link. The worker also clears the banner's saved hide choice, so the strip shows again on each visit. When a new worker replaces an old one, it loads any open tab again once the old cache is gone, so a page with the old class names cannot stay on screen without its styles.
 
 ## Repositories
 
-The other nine repos are separate. They are not submodules of this repo.
+The other eight repos are separate. They are not submodules of this repo.
 
 - `banner` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
 - `calc` — [john0ogletree/calc](https://github.com/john0ogletree/calc), the private calculator at calc.jao.life.
 - `check` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
 - `css` — [john0ogletree/css](https://github.com/john0ogletree/css), the shared stylesheet at css.jao.life.
-- `data` — [john0ogletree/data](https://github.com/john0ogletree/data), the shared text and global footer at data.jao.life.
 - `media` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
 - `privacy` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
 - `resume` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
