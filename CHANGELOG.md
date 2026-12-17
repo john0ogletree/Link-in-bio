@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-17
 
+### 18:13 UTC
+
+- Remove the `.gitignore` files from the root repo and `Tip`.
+
 ### 18:10 UTC
 
 - Remove all git submodules from this repo and the site repos.
