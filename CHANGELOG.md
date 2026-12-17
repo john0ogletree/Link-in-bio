@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-17
 
+### 19:55 UTC
+
+- Add the Scam Checker card for `scam.jao.life` with the Android 7.0 Nougat badge.
+- List the `scam` repo in the README.
+- Bump the page cache to v12.
+
 ### 19:38 UTC
 
 - Load the tab icon from `media.jao.life/jao/favicon.svg` instead of an inline data URL.
