@@ -2,6 +2,14 @@
 
 Notable changes to jao.life. Dates and times are UTC, newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-17
+
+### 18:10 UTC
+
+- Remove all git submodules from this repo and the site repos.
+- Remove the workflows that moved submodule pointers.
+- Update the README for the nine separate repos and ignore their local folders.
+
 ## 2026-12-16
 
 ### 01:11 UTC
