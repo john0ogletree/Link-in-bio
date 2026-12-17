@@ -1,20 +1,18 @@
 // Keeps this page in the browser, so a returning visitor gets it without a
 // wait on a slow link. The stored page answers at once; a fresh copy is
-// fetched for the next visit. The shared stylesheet and shared data files are
-// asked for from the network first, so a changed file shows on the next visit,
-// and the stored copy answers when there is no network. The page is served with a tiny script
+// fetched for the next visit. The shared stylesheet is asked for from the
+// network first, so a changed file shows on the next visit, and the stored
+// copy answers when there is no network. The page is served with a tiny script
 // that clears the banner's saved hide choice, so the strip shows on each visit.
 // When this worker takes over from an old one, a tab still showing the old
 // stored page is loaded again, so it never stays without its styles.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v9';
+const CACHE = 'jao-page-v10';
 // Old page caches. A tab that showed one gets a new load once the old cache is gone.
-const OLD_PAGES = ['jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
+const OLD_PAGES = ['jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
 // All caches of earlier versions, one of which held the language packs.
 const OLD = [...OLD_PAGES, 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/kernel.css';
-const DATA_SCRIPT = 'https://data.jao.life/site.js';
-const DATA_JSON = 'https://data.jao.life/site.json';
 
 self.addEventListener('install', (event) => {
   // The visit that brought this worker in was answered before the worker could
@@ -22,7 +20,6 @@ self.addEventListener('install', (event) => {
   // the visit after the next one.
   event.waitUntil(keepPage().catch(() => {}));
   event.waitUntil(keepStyle().catch(() => {}));
-  event.waitUntil(keepData().catch(() => {}));
   event.waitUntil(self.skipWaiting());
 });
 
@@ -64,9 +61,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(page(event, request));
   } else if (request.url === CSS) {
-    event.respondWith(shared(request, CSS));
-  } else if (request.url === DATA_SCRIPT || request.url === DATA_JSON) {
-    event.respondWith(shared(request, request.url));
+    event.respondWith(style(request));
   }
 });
 
@@ -96,17 +91,17 @@ async function page(event, request) {
   return withBannerReset(kept);
 }
 
-// Shared stylesheet and data files: the network answers first, so a changed
-// file shows on the next visit. The stored copy answers when there is no network.
-async function shared(request, key) {
+// The shared stylesheet: the network answers first, so a changed file shows
+// on the next visit. The stored copy answers when there is no network.
+async function style(request) {
   const cache = await caches.open(CACHE);
   try {
-    // 'no-cache' asks the host each time if the shared file changed.
+    // 'no-cache' asks the host each time if the stylesheet changed.
     const fresh = await fetch(request, { cache: 'no-cache' });
-    if (fresh.ok || fresh.type === 'opaque') await cache.put(key, fresh.clone());
+    if (fresh.ok || fresh.type === 'opaque') await cache.put(CSS, fresh.clone());
     return fresh;
   } catch (error) {
-    const kept = await cache.match(key, { ignoreVary: true });
+    const kept = await cache.match(CSS, { ignoreVary: true });
     if (kept) return kept;
     throw error;
   }
@@ -120,18 +115,6 @@ async function keepStyle() {
   if (response.ok || response.type === 'opaque') await cache.put(CSS, response);
 }
 
-// Stores the shared data script and data file as of now.
-async function keepData() {
-  const cache = await caches.open(CACHE);
-  try {
-    const script = await fetch(DATA_SCRIPT, { mode: 'no-cors', cache: 'no-cache' });
-    if (script.ok || script.type === 'opaque') await cache.put(DATA_SCRIPT, script);
-  } catch (error) {}
-  try {
-    const data = await fetch(DATA_JSON, { cache: 'no-cache' });
-    if (data.ok) await cache.put(DATA_JSON, data);
-  } catch (error) {}
-}
 
 // The close button saves a choice that hides the strip on later visits. Put a
 // small reset in the page before its own scripts run, so the strip shows again.
