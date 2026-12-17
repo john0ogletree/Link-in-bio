@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-17
 
+### 18:32 UTC
+
+- Use the global footer from data.jao.life and remove the local footer link.
+- Bump the page cache to v9 so open tabs reload with the new footer.
+
 ### 18:13 UTC
 
 - Remove the `.gitignore` files from the root repo and `Tip`.
