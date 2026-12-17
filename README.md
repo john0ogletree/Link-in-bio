@@ -10,13 +10,14 @@ The page has a search box that filters the cards as you type. It follows the lig
 
 ## Repositories
 
-The other eight repos are separate. They are not submodules of this repo.
+The other nine repos are separate. They are not submodules of this repo.
 
 - `banner` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
 - `calc` — [john0ogletree/calc](https://github.com/john0ogletree/calc), the private calculator at calc.jao.life.
 - `check` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
 - `css` — [john0ogletree/css](https://github.com/john0ogletree/css), the shared stylesheet at css.jao.life.
 - `media` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
+- `midnight` — [john0ogletree/midnight](https://github.com/john0ogletree/midnight), the daily countdown at midnight.jao.life.
 - `privacy` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
 - `resume` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
 - `Tip` — [john0ogletree/Tip](https://github.com/john0ogletree/Tip), the tip dialog at tip.jao.life.
