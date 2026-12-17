@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-17
 
+### 23:34 UTC
+
+- Add a web manifest and app icons, so the page can be added to a phone home screen and open full screen.
+- Allow the manifest in the content security policy.
+- Bump the page cache to v15.
+
 ### 22:53 UTC
 
 - Add the Midnight card for `midnight.jao.life` with the Android 7.0 Nougat badge.
