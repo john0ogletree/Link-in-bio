@@ -4,6 +4,13 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 18:18 UTC
+
+- Restructure the page as a single-column link-in-bio: a profile header with a round avatar, a featured Resume button, a pill-shaped search box and stacked link buttons.
+- Move the Android release badges beside the link titles and make the favicon tiles larger.
+- Update the manifest colours and desktop screenshot label for the new layout.
+- Bump the page cache to v24.
+
 ### 18:05 UTC
 
 - Add a favicon tile to the Resume lead card, with the same light and dark tile style as the link cards.

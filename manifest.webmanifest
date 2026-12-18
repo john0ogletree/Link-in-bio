@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#0b0d0c",
+  "theme_color": "#0b0d0c",
   "icons": [
     {
       "src": "https://media.jao.life/jao/icon-192.png",
@@ -34,7 +34,7 @@
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "The link page on a desktop screen: the link cards in columns"
+      "label": "The link page on a desktop screen: the link cards in a centered column"
     }
   ]
 }
