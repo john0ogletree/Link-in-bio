@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 18:05 UTC
+
+- Add a favicon tile to the Resume lead card, with the same light and dark tile style as the link cards.
+- Bump the page cache to v23.
+
 ### 17:58 UTC
 
 - Show local favicon tiles on the remaining link cards: GoFundMe, Chuffed, GitHub, Bluesky, Facebook, Instagram, Threads, TikTok, X and Twitch.
