@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 22:01 UTC
+
+- Move the Frame page styles into `css.jao.life/kernel.css` under `.page-frame`, and load them from there instead of a local stylesheet.
+- Note the Frame styles in the css README and changelog, and bump the Frame page cache to `frame-v2`.
+
 ### 21:50 UTC
 
 - Refresh the frame.jao.life install screenshots from the live page on a phone and a desktop.
