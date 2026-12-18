@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 00:29 UTC
+
+- Set a 12px floor on the small text, so the badges, link notes and banner stay legible on phones.
+- Make the privacy link 48px tall, so it meets the tap target rule.
+
 ### 00:18 UTC
 
 - Remove the faded look from the Android version text in the link badges, so it meets the contrast rule in light mode.
