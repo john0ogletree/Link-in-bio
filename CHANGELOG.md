@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 21:50 UTC
+
+- Refresh the frame.jao.life install screenshots from the live page on a phone and a desktop.
+- Note what the Frame screenshots show in the media README and bump the media page cache to v14.
+
 ### 21:43 UTC
 
 - Add a Frame link card for frame.jao.life, with the Frame favicon and the Android 8.0 Oreo badge.
