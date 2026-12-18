@@ -2,6 +2,14 @@
 
 Notable changes to jao.life. Dates and times are UTC, newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-18
+
+### 00:05 UTC
+
+- The page now fills the screen at every width, and its text, spacing and padding scale with the screen.
+- Open the page offline from a link with extra text or the index.html path.
+- Bump the page cache to v16.
+
 ## 2026-12-17
 
 ### 23:42 UTC

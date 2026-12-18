@@ -7,9 +7,9 @@
 // When this worker takes over from an old one, a tab still showing the old
 // stored page is loaded again, so it never stays without its styles.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v15';
+const CACHE = 'jao-page-v16';
 // Old page caches. A tab that showed one gets a new load once the old cache is gone.
-const OLD_PAGES = ['jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
+const OLD_PAGES = ['jao-page-v15', 'jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
 // All caches of earlier versions, one of which held the language packs.
 const OLD = [...OLD_PAGES, 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/kernel.css';
@@ -74,15 +74,18 @@ self.addEventListener('fetch', (event) => {
 // runs out. 'no-cache' asks the host each time if the page changed and takes
 // the stored copy only when the host says it did not.
 async function page(event, request) {
-  const key = request.url;
+  // The page is stored under the scope, so a link with extra text or the
+  // index.html path still gets the stored page when there is no network.
+  const scope = self.registration.scope;
   const cache = await caches.open(CACHE);
-  const kept = await cache.match(key);
+  const kept = await cache.match(scope);
   if (!kept) return withBannerReset(await fetch(request)); // first visit: the network is the only answer
 
   event.waitUntil((async () => {
     try {
       const fresh = await fetch(request, { cache: 'no-cache' });
-      if (fresh.ok) await cache.put(key, fresh);
+      const type = fresh.headers.get('content-type') || '';
+      if (fresh.ok && type.indexOf('html') !== -1) await cache.put(scope, fresh.clone());
     } catch (error) {
       // The stored page already answered. A failed update changes nothing.
     }
