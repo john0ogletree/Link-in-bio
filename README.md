@@ -6,7 +6,7 @@ My link page at [jao.life](https://jao.life).
 
 Three files: `index.html`, `sw.js` and `manifest.webmanifest`. Its styles come from the shared stylesheet at `css.jao.life`, a utility-first file: base tokens and single-purpose classes that the pages put on their elements. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. The tab icon is in the `media` repo, served at `media.jao.life`, at `jao/favicon.svg`. The share card is in the `media` repo, served at `media.jao.life`, at `jao/og.png`. A web manifest adds the page to a phone home screen and opens it full screen, with app icons and screenshots from `media.jao.life/jao/`. The page sets no cookies, has no analytics and uses a content security policy. The footer links to the privacy policy at `privacy.jao.life`. The tip dialog comes from the `Tip` repo, served at `tip.jao.life`.
 
-The page has a search box that filters the cards as you type. It follows the light or dark setting of the device, and a service worker keeps the page and its shared files so it still opens on a slow or dead link. The worker also clears the banner's saved hide choice, so the strip shows again on each visit. When a new worker replaces an old one, it loads any open tab again once the old cache is gone, so a page with the old class names cannot stay on screen without its styles.
+The page has a search box that filters the cards as you type. It follows the light or dark setting of the device, and a service worker keeps the page and its shared files so it still opens on a slow or dead link, even from a link with extra text or the index.html path. The worker also clears the banner's saved hide choice, so the strip shows again on each visit. When a new worker replaces an old one, it loads any open tab again once the old cache is gone, so a page with the old class names cannot stay on screen without its styles.
 
 ## Repositories
 
@@ -24,9 +24,9 @@ The other nine repos are separate. They are not submodules of this repo.
 
 ## Screen sizes
 
-At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px. On wide screens the page stops at 1600 px and sits in the centre, so the search box and cards keep a readable width.
+At 480 px wide and below the cards run in one column. Above that they use two columns, three from 1024 px, and four from 1920 px. The page fills the screen at every width, and its text, spacing and padding scale in a straight line with the screen width.
 
-The text grows with the screen at every width: the name is 15 px on a 200 px watch and 52 px on a 1920 px TV, and the card text goes from 12 px to 24 px. The page has no sideways scroll from 200 px to 2560 px.
+The page has no sideways scroll from 200 px to 2560 px.
 
 On a screen under 360 px tall, such as a watch, the tip chip steps aside and the only thing at the bottom is the rolling deadline notice. It keeps to one short line, which rolls across the strip.
 
