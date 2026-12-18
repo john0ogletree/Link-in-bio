@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 17:58 UTC
+
+- Show local favicon tiles on the remaining link cards: GoFundMe, Chuffed, GitHub, Bluesky, Facebook, Instagram, Threads, TikTok, X and Twitch.
+- Bump the page cache to v22.
+
 ### 17:19 UTC
 
 - Show the site favicon on the Resume, Origin Checker, Calculator and Midnight cards.
