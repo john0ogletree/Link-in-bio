@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 07:08 UTC
+
+- Remove the Patreon card for now.
+- Bump the page cache to v19.
+
 ### 01:55 UTC
 
 - Add a small ICO favicon fallback for old browsers, bookmarks and crawlers.
