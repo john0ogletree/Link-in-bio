@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 18:25 UTC
+
+- Refresh the jao.life phone pictures, media page pictures and manifest screenshots for the new link-in-bio layout.
+- Note the new layout in the media README and bump the media page cache to v12.
+
 ### 18:18 UTC
 
 - Restructure the page as a single-column link-in-bio: a profile header with a round avatar, a featured Resume button, a pill-shaped search box and stacked link buttons.
