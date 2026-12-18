@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 08:16 UTC
+
+- Use the new John Ogletree branded favicon, ICO fallback and app icons.
+- Mark the 192 px app icon as maskable too.
+
 ### 07:11 UTC
 
 - Remove the Substack card for now.
