@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 17:19 UTC
+
+- Show the site favicon on the Resume, Origin Checker, Calculator and Midnight cards.
+- Bump the page cache to v21.
+
 ### 16:49 UTC
 
 - Switch the SVG tab icon to a dark tile with white art in dark mode.
