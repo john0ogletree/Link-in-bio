@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-18
 
+### 00:18 UTC
+
+- Remove the faded look from the Android version text in the link badges, so it meets the contrast rule in light mode.
+- Bump the page cache to v17.
+
 ### 00:05 UTC
 
 - The page now fills the screen at every width, and its text, spacing and padding scale with the screen.
