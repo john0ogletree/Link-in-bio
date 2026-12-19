@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 23:55 UTC
+
+- Stop saving the Frame update text in the local draft, so the update field is empty when the visitor comes back. All other draft settings stay the same, and an older saved update text is removed when the page loads. Bump the Frame page cache to `frame-v14`.
+
 ### 23:10 UTC
 
 - Refresh the frame.jao.life install screenshots from the live page. Both now show the Send a tip card and the deadline banner at the bottom.
