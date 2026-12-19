@@ -4,6 +4,16 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 04:46 UTC
+
+- Refresh the frame.jao.life install screenshots from the live page. The editor now shows the Allow more than 500 characters box.
+- Bump the media page cache to v18.
+
+### 04:45 UTC
+
+- Add an Allow more than 500 characters box to Frame. It raises the update limit to 2,000 characters and lets the text shrink to 20 px to stay in the 4:5 safe zone.
+- Bump the Frame page cache to `frame-v6`.
+
 ### 04:38 UTC
 
 - Refresh the frame.jao.life install screenshots from the live page. The Theme row now shows the six swatches, including Remembrance.
