@@ -2,6 +2,18 @@
 
 Notable changes to jao.life. Dates and times are UTC, newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-19
+
+### 04:16 UTC
+
+- Refresh the frame.jao.life install screenshots from the live page. They now show the platform icon row and the Instagram icon before the footer handle.
+- Note what the Frame screenshots show in the media README and bump the media page cache to v15.
+
+### 04:14 UTC
+
+- Add platform icons to the Frame footer: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub and Twitch, or none. The icon draws on the canvas before the footer text, or alone.
+- Put the Frame platform icon button styles in `css.jao.life/kernel.css` under `.page-frame`, note them in the css README and changelog, and bump the Frame page cache to `frame-v3`.
+
 ## 2026-12-18
 
 ### 22:01 UTC
