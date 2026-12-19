@@ -4,6 +4,16 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 04:38 UTC
+
+- Refresh the frame.jao.life install screenshots from the live page. The Theme row now shows the six swatches, including Remembrance.
+- Bump the media page cache to v17.
+
+### 04:37 UTC
+
+- Add the Remembrance theme to Frame: deep slate with soft ivory text and a candle-gold accent, with its swatch in the Theme row.
+- Put the swatch colours in `css.jao.life/kernel.css` under `.page-frame`, note the theme in the css changelog, and bump the Frame page cache to `frame-v5`.
+
 ### 04:27 UTC
 
 - Refresh the frame.jao.life install screenshots from the live page. They now show two platform icons, Instagram and TikTok, before the footer handle.
