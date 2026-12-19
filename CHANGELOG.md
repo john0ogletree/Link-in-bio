@@ -4,6 +4,15 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 06:16 UTC
+
+- Refresh the frame.jao.life install screenshots from the live page. The editor now shows the character count, with no long text box.
+- Bump the media page cache to v19.
+
+### 06:14 UTC
+
+- Remove the Frame character limit and the long text box. Frame now shrinks the text until every line fits the 4:5 safe zone, so no line is cut. Bump the Frame page cache to `frame-v8`.
+
 ### 06:04 UTC
 
 - Keep Frame updates with many line breaks inside the 4:5 safe zone: the text shrinks to 12 px, then lines that still do not fit end with an ellipsis and a note says how many lines fit.
