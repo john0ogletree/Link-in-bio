@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 23:00 UTC
+
+- Add the tip card and the deadline banner to Frame. The banner sits under the tip card, the tip dialog loads only when the card is tapped, and the page keeps clear space at the end for the dock. Bump the Frame page cache to `frame-v13`.
+- Clear the Frame banner's saved hide choice on each visit in the Frame service worker, so the strip shows again.
+- Add the tip card colour aliases, the end space for the dock and the white banner text rules for Frame in `css.jao.life/kernel.css`, and note them in the css changelog.
+
 ### 18:02 UTC
 
 - Add a Share 9:16 PNG button to Frame. On phones that can share files, it opens the phone's Share menu with the story image, so it is easy to save to Photos. On browsers that cannot share files, the Share button stays hidden and the Download buttons remain the fallback. Bump the Frame page cache to `frame-v12`.
