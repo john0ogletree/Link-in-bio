@@ -4,6 +4,16 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 04:27 UTC
+
+- Refresh the frame.jao.life install screenshots from the live page. They now show two platform icons, Instagram and TikTok, before the footer handle.
+- Note the two icons in the media README and bump the media page cache to v16.
+
+### 04:25 UTC
+
+- Let Frame show more than one platform icon before the footer text: tap the platform buttons to add or remove icons, and use None to clear them.
+- Bump the Frame page cache to `frame-v4`.
+
 ### 04:16 UTC
 
 - Refresh the frame.jao.life install screenshots from the live page. They now show the platform icon row and the Instagram icon before the footer handle.
