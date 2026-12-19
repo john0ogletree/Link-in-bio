@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 06:46 UTC
+
+- Show a short note under the Frame update field when the fitted text is so small that it is hard to read in the image. The note hides again when the text fits larger. Bump the Frame page cache to `frame-v9`.
+
 ### 06:16 UTC
 
 - Refresh the frame.jao.life install screenshots from the live page. The editor now shows the character count, with no long text box.
