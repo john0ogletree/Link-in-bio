@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-19
 
+### 18:02 UTC
+
+- Add a Share 9:16 PNG button to Frame. On phones that can share files, it opens the phone's Share menu with the story image, so it is easy to save to Photos. On browsers that cannot share files, the Share button stays hidden and the Download buttons remain the fallback. Bump the Frame page cache to `frame-v12`.
+- Add `.page-frame .download[hidden]` to `css.jao.life/kernel.css` so the Share button stays hidden there, and note it in the css changelog.
+
 ### 17:10 UTC
 
 - Add per-icon usernames to Frame: tick Different username for an icon to show a username field for each selected icon, up to 40 characters. An empty field uses the footer text. Icons with their own username draw as an icon and username pair after the icons that share the footer, and the footer wraps to more lines when it does not fit one line. Keep the usernames and the box in the draft, and bump the Frame page cache to `frame-v11`.
