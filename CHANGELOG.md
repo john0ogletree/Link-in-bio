@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 10:24 ET
+
+- Redraw the Facebook link card icon in the `media` repo as the J ring around a disc with the f mark. Update the picture label on the pictures page, and bump the media page cache to `media-page-v25`.
+
 ### 10:21 ET
 
 - Redraw the GitHub link card icon in the `media` repo as the J ring around a diamond with three connected dots, in place of the cat mark. Update the picture label on the pictures page, and bump the media page cache to `media-page-v24`.
