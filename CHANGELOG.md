@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-19
 
+### 20:15 ET
+
+- Publish the vanilla video player utility at video.jao.life: one script tag and a `data-player` attribute build custom controls for any video, with captions, speed, picture in picture, fullscreen and keyboard shortcuts. Add the demo page, its icons and share card in the media repo, the `.page-video` page styles in the css repo, and list the repo in the README.
+
 ### 19:30 ET
 
 - Show the time of every changelog in Eastern Time (Augusta, Georgia) instead of UTC. Past entries keep their order and text, and dates follow the new local time.
