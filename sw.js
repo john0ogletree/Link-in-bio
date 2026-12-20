@@ -1,19 +1,18 @@
 // Keeps this page in the browser, so a returning visitor gets it without a
 // wait on a slow link. The stored page answers at once; a fresh copy is
-// fetched for the next visit. The shared stylesheet and the page stylesheet
-// are asked for from the network first, so a changed file shows on the next
-// visit, and the stored copies answer when there is no network. The page is served with a tiny script
+// fetched for the next visit. The shared stylesheet is asked for from the
+// network first, so a changed file shows on the next visit, and the stored
+// copy answers when there is no network. The page is served with a tiny script
 // that clears the banner's saved hide choice, so the strip shows on each visit.
 // When this worker takes over from an old one, a tab still showing the old
 // stored page is loaded again, so it never stays without its styles.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v26';
+const CACHE = 'jao-page-v27';
 // Old page caches. A tab that showed one gets a new load once the old cache is gone.
-const OLD_PAGES = ['jao-page-v25', 'jao-page-v24', 'jao-page-v23', 'jao-page-v22', 'jao-page-v21', 'jao-page-v20', 'jao-page-v19', 'jao-page-v18', 'jao-page-v17', 'jao-page-v16', 'jao-page-v15', 'jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
+const OLD_PAGES = ['jao-page-v26', 'jao-page-v25', 'jao-page-v24', 'jao-page-v23', 'jao-page-v22', 'jao-page-v21', 'jao-page-v20', 'jao-page-v19', 'jao-page-v18', 'jao-page-v17', 'jao-page-v16', 'jao-page-v15', 'jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
 // All caches of earlier versions, one of which held the language packs.
 const OLD = [...OLD_PAGES, 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/kernel.css';
-const PAGE = new URL('./page.css', self.location.href).href;
 
 self.addEventListener('install', (event) => {
   // The visit that brought this worker in was answered before the worker could
@@ -21,7 +20,6 @@ self.addEventListener('install', (event) => {
   // the visit after the next one.
   event.waitUntil(keepPage().catch(() => {}));
   event.waitUntil(keepStyle().catch(() => {}));
-  event.waitUntil(keepStyle(PAGE).catch(() => {}));
   event.waitUntil(self.skipWaiting());
 });
 
@@ -62,7 +60,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   if (request.mode === 'navigate') {
     event.respondWith(page(event, request));
-  } else if (request.url === CSS || request.url === PAGE) {
+  } else if (request.url === CSS) {
     event.respondWith(style(request));
   }
 });
@@ -96,8 +94,8 @@ async function page(event, request) {
   return withBannerReset(kept);
 }
 
-// The stylesheets: the network answers first, so a changed file shows on the
-// next visit. The stored copy answers when there is no network.
+// The shared stylesheet: the network answers first, so a changed file shows on
+// the next visit. The stored copy answers when there is no network.
 async function style(request) {
   const cache = await caches.open(CACHE);
   try {

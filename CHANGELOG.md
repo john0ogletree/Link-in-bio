@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-19
 
+### 21:49 ET
+
+- Go back to one global utility-first stylesheet. Remove the local `page.css` file and load all page styles as utility classes from `css.jao.life/kernel.css`. Remove the page's own stylesheet from the content security policy and the service worker cache. Bump the page cache to `jao-page-v27`.
+
 ### 20:47 ET
 
 - Move the link-in-bio page styles into a local `page.css` file loaded after the shared `kernel.css`, so the shared stylesheet stays small for every site. Allow the page's own styles in the content security policy. Bump the page cache to `jao-page-v26`.
