@@ -1,354 +1,360 @@
 # Changelog
 
-Notable changes to jao.life. Dates and times are UTC, newest first. Changes on the same day are split into time blocks.
-
-## 2026-12-20
-
-### 00:10 UTC
-
-- Add a close and reload warning to Frame when the update field has text, so an update is not lost by accident now that the update text is not saved in the draft. Bump the Frame page cache to `frame-v15`.
+Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
 ## 2026-12-19
 
-### 23:55 UTC
+### 19:30 ET
+
+- Show the time of every changelog in Eastern Time (Augusta, Georgia) instead of UTC. Past entries keep their order and text, and dates follow the new local time.
+
+### 19:10 ET
+
+- Add a close and reload warning to Frame when the update field has text, so an update is not lost by accident now that the update text is not saved in the draft. Bump the Frame page cache to `frame-v15`.
+
+### 18:55 ET
 
 - Stop saving the Frame update text in the local draft, so the update field is empty when the visitor comes back. All other draft settings stay the same, and an older saved update text is removed when the page loads. Bump the Frame page cache to `frame-v14`.
 
-### 23:10 UTC
+### 18:10 ET
 
 - Refresh the frame.jao.life install screenshots from the live page. Both now show the Send a tip card and the deadline banner at the bottom.
 - Note the tip card and banner in the media README and bump the media page cache to v22.
 
-### 23:00 UTC
+### 18:00 ET
 
 - Add the tip card and the deadline banner to Frame. The banner sits under the tip card, the tip dialog loads only when the card is tapped, and the page keeps clear space at the end for the dock. Bump the Frame page cache to `frame-v13`.
 - Clear the Frame banner's saved hide choice on each visit in the Frame service worker, so the strip shows again.
 - Add the tip card colour aliases, the end space for the dock and the white banner text rules for Frame in `css.jao.life/kernel.css`, and note them in the css changelog.
 
-### 18:02 UTC
+### 13:02 ET
 
 - Add a Share 9:16 PNG button to Frame. On phones that can share files, it opens the phone's Share menu with the story image, so it is easy to save to Photos. On browsers that cannot share files, the Share button stays hidden and the Download buttons remain the fallback. Bump the Frame page cache to `frame-v12`.
 - Add `.page-frame .download[hidden]` to `css.jao.life/kernel.css` so the Share button stays hidden there, and note it in the css changelog.
 
-### 17:10 UTC
+### 12:10 ET
 
 - Add per-icon usernames to Frame: tick Different username for an icon to show a username field for each selected icon, up to 40 characters. An empty field uses the footer text. Icons with their own username draw as an icon and username pair after the icons that share the footer, and the footer wraps to more lines when it does not fit one line. Keep the usernames and the box in the draft, and bump the Frame page cache to `frame-v11`.
 - Add `.page-frame .field[hidden]` and `.page-frame .handle-fields` styles in `css.jao.life/kernel.css`, and note them in the css changelog.
 - Refresh the frame.jao.life wide install screenshot from the live page. It now shows the Different username for an icon box.
 - Note the box in the media README and bump the media page cache to v21.
 
-### 16:47 UTC
+### 11:47 ET
 
 - Add YouTube, Snapchat, LinkedIn and Website icons to the Frame footer, for 12 platform icons in all. Keep a footer with many icons and a long text inside the 88 px side padding. Bump the Frame page cache to `frame-v10`.
 - Refresh the frame.jao.life wide install screenshot from the live page. It now shows the 12 platform icon buttons in two rows.
 - Note the wider platform row in the media README and bump the media page cache to v20.
 
-### 06:46 UTC
+### 01:46 ET
 
 - Show a short note under the Frame update field when the fitted text is so small that it is hard to read in the image. The note hides again when the text fits larger. Bump the Frame page cache to `frame-v9`.
 
-### 06:16 UTC
+### 01:16 ET
 
 - Refresh the frame.jao.life install screenshots from the live page. The editor now shows the character count, with no long text box.
 - Bump the media page cache to v19.
 
-### 06:14 UTC
+### 01:14 ET
 
 - Remove the Frame character limit and the long text box. Frame now shrinks the text until every line fits the 4:5 safe zone, so no line is cut. Bump the Frame page cache to `frame-v8`.
 
-### 06:04 UTC
+### 01:04 ET
 
 - Keep Frame updates with many line breaks inside the 4:5 safe zone: the text shrinks to 12 px, then lines that still do not fit end with an ellipsis and a note says how many lines fit.
 - Turn on the Frame long text box by itself when a paste takes the update past 500 characters. Bump the Frame page cache to `frame-v7`.
 
-### 04:46 UTC
+## 2026-12-18
+
+### 23:46 ET
 
 - Refresh the frame.jao.life install screenshots from the live page. The editor now shows the Allow more than 500 characters box.
 - Bump the media page cache to v18.
 
-### 04:45 UTC
+### 23:45 ET
 
 - Add an Allow more than 500 characters box to Frame. It raises the update limit to 2,000 characters and lets the text shrink to 20 px to stay in the 4:5 safe zone.
 - Bump the Frame page cache to `frame-v6`.
 
-### 04:38 UTC
+### 23:38 ET
 
 - Refresh the frame.jao.life install screenshots from the live page. The Theme row now shows the six swatches, including Remembrance.
 - Bump the media page cache to v17.
 
-### 04:37 UTC
+### 23:37 ET
 
 - Add the Remembrance theme to Frame: deep slate with soft ivory text and a candle-gold accent, with its swatch in the Theme row.
 - Put the swatch colours in `css.jao.life/kernel.css` under `.page-frame`, note the theme in the css changelog, and bump the Frame page cache to `frame-v5`.
 
-### 04:27 UTC
+### 23:27 ET
 
 - Refresh the frame.jao.life install screenshots from the live page. They now show two platform icons, Instagram and TikTok, before the footer handle.
 - Note the two icons in the media README and bump the media page cache to v16.
 
-### 04:25 UTC
+### 23:25 ET
 
 - Let Frame show more than one platform icon before the footer text: tap the platform buttons to add or remove icons, and use None to clear them.
 - Bump the Frame page cache to `frame-v4`.
 
-### 04:16 UTC
+### 23:16 ET
 
 - Refresh the frame.jao.life install screenshots from the live page. They now show the platform icon row and the Instagram icon before the footer handle.
 - Note what the Frame screenshots show in the media README and bump the media page cache to v15.
 
-### 04:14 UTC
+### 23:14 ET
 
 - Add platform icons to the Frame footer: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub and Twitch, or none. The icon draws on the canvas before the footer text, or alone.
 - Put the Frame platform icon button styles in `css.jao.life/kernel.css` under `.page-frame`, note them in the css README and changelog, and bump the Frame page cache to `frame-v3`.
 
-## 2026-12-18
-
-### 22:01 UTC
+### 17:01 ET
 
 - Move the Frame page styles into `css.jao.life/kernel.css` under `.page-frame`, and load them from there instead of a local stylesheet.
 - Note the Frame styles in the css README and changelog, and bump the Frame page cache to `frame-v2`.
 
-### 21:50 UTC
+### 16:50 ET
 
 - Refresh the frame.jao.life install screenshots from the live page on a phone and a desktop.
 - Note what the Frame screenshots show in the media README and bump the media page cache to v14.
 
-### 21:43 UTC
+### 16:43 ET
 
 - Add a Frame link card for frame.jao.life, with the Frame favicon and the Android 8.0 Oreo badge.
 - List the frame repo in the README and bump the page cache to v25.
 - Add Frame's share card, favicon and app icons to the pictures page and README, and bump the media page cache to v13.
 
-### 18:25 UTC
+### 13:25 ET
 
 - Refresh the jao.life phone pictures, media page pictures and manifest screenshots for the new link-in-bio layout.
 - Note the new layout in the media README and bump the media page cache to v12.
 
-### 18:18 UTC
+### 13:18 ET
 
 - Restructure the page as a single-column link-in-bio: a profile header with a round avatar, a featured Resume button, a pill-shaped search box and stacked link buttons.
 - Move the Android release badges beside the link titles and make the favicon tiles larger.
 - Update the manifest colours and desktop screenshot label for the new layout.
 - Bump the page cache to v24.
 
-### 18:05 UTC
+### 13:05 ET
 
 - Add a favicon tile to the Resume lead card, with the same light and dark tile style as the link cards.
 - Bump the page cache to v23.
 
-### 17:58 UTC
+### 12:58 ET
 
 - Show local favicon tiles on the remaining link cards: GoFundMe, Chuffed, GitHub, Bluesky, Facebook, Instagram, Threads, TikTok, X and Twitch.
 - Bump the page cache to v22.
 
-### 17:19 UTC
+### 12:19 ET
 
 - Show the site favicon on the Resume, Origin Checker, Calculator and Midnight cards.
 - Bump the page cache to v21.
 
-### 16:49 UTC
+### 11:49 ET
 
 - Switch the SVG tab icon to a dark tile with white art in dark mode.
 
-### 08:16 UTC
+### 03:16 ET
 
 - Use the new John Ogletree branded favicon, ICO fallback and app icons.
 - Mark the 192 px app icon as maskable too.
 
-### 07:11 UTC
+### 02:11 ET
 
 - Remove the Substack card for now.
 - Bump the page cache to v20.
 
-### 07:08 UTC
+### 02:08 ET
 
 - Remove the Patreon card for now.
 - Bump the page cache to v19.
 
-### 01:55 UTC
+## 2026-12-17
+
+### 20:55 ET
 
 - Add a small ICO favicon fallback for old browsers, bookmarks and crawlers.
 - Bump the page cache to v18.
 
-### 01:04 UTC
+### 20:04 ET
 
 - Match the home screen and Apple touch icons to the new black J mark favicon.
 
-### 00:29 UTC
+### 19:29 ET
 
 - Set a 12px floor on the small text, so the badges, link notes and banner stay legible on phones.
 - Make the privacy link 48px tall, so it meets the tap target rule.
 
-### 00:18 UTC
+### 19:18 ET
 
 - Remove the faded look from the Android version text in the link badges, so it meets the contrast rule in light mode.
 - Bump the page cache to v17.
 
-### 00:05 UTC
+### 19:05 ET
 
 - The page now fills the screen at every width, and its text, spacing and padding scale with the screen.
 - Open the page offline from a link with extra text or the index.html path.
 - Bump the page cache to v16.
 
-## 2026-12-17
-
-### 23:42 UTC
+### 18:42 ET
 
 - Add phone and desktop screenshots to the web manifest, so the install prompt shows a preview of the page.
 
-### 23:34 UTC
+### 18:34 ET
 
 - Add a web manifest and app icons, so the page can be added to a phone home screen and open full screen.
 - Allow the manifest in the content security policy.
 - Bump the page cache to v15.
 
-### 22:53 UTC
+### 17:53 ET
 
 - Add the Midnight card for `midnight.jao.life` with the Android 7.0 Nougat badge.
 - List the `midnight` repo in the README.
 - Bump the page cache to v14.
 
-### 22:28 UTC
+### 17:28 ET
 
 - Remove the Scam Checker card and the `scam` repo entry for now.
 - Bump the page cache to v13.
 
-### 19:55 UTC
+### 14:55 ET
 
 - Add the Scam Checker card for `scam.jao.life` with the Android 7.0 Nougat badge.
 - List the `scam` repo in the README.
 - Bump the page cache to v12.
 
-### 19:38 UTC
+### 14:38 ET
 
 - Load the tab icon from `media.jao.life/jao/favicon.svg` instead of an inline data URL.
 - Allow `media.jao.life` in the content security policy for images.
 - Bump the page cache to v11.
 
-### 19:15 UTC
+### 14:15 ET
 
 - Remove the data repo and its shared script. Restore the local Privacy policy footer link.
 - Remove data.jao.life from the content security policy and stop caching the shared data files.
 - Bump the page cache to v10 so open tabs reload without the shared footer.
 
-### 18:32 UTC
+### 13:32 ET
 
 - Use the global footer from data.jao.life and remove the local footer link.
 - Bump the page cache to v9 so open tabs reload with the new footer.
 
-### 18:13 UTC
+### 13:13 ET
 
 - Remove the `.gitignore` files from the root repo and `Tip`.
 
-### 18:10 UTC
+### 13:10 ET
 
 - Remove all git submodules from this repo and the site repos.
 - Remove the workflows that moved submodule pointers.
 - Update the README for the nine separate repos and ignore their local folders.
 
-## 2026-12-16
+## 2026-12-15
 
-### 01:11 UTC
+### 20:11 ET
 
 - Add the Calculator card for `calc.jao.life` with the next release badge.
 - Make sure the search box finds the new card by its name, description and link.
 
-### 01:06 UTC
+### 20:06 ET
 
 - Add the `calc` repo as the ninth git submodule at `calc/`, for the private calculator at `calc.jao.life`.
 - Add the root pointer workflow to `calc` and rotate the deploy key used by all nine child repos.
 - Update the README for the ninth repo and the new `git add` list.
 
-### 00:32 UTC
+### 19:32 ET
 
 - Add `.github/workflows/update-peer-submodules.yml` to `check`, `privacy`, `resume` and `media`, so their submodule pointers move when the linked repo changes.
 - Skip pointer-only commits in the new workflows, so the links do not update each other in a loop.
 - Add write deploy keys for the four site repos and store them as repo secrets: `CHECK_DEPLOY_KEY` in `privacy`; `PRIVACY_DEPLOY_KEY` in `check` and `resume`; `RESUME_DEPLOY_KEY` in `privacy` and `media`; and `MEDIA_DEPLOY_KEY` in `resume`.
 - Describe the automatic peer updates and the loop guard in the README.
 
-### 19:19 UTC
+## 2026-12-16
+
+### 14:19 ET
 
 - Add the Tip repo as a git submodule, so the root links to all eight child repos.
 - Add peer submodules to the site repos: `check` points to `privacy`; `privacy` points to `check` and `resume`; `resume` points to `privacy` and `media`; and `media` points to `resume`.
 - Add the root pointer workflow to `Tip` and rotate the deploy key used by all child repos.
 - Update the README for the new submodules and repo count.
 
-### 19:06 UTC
+### 14:06 ET
 
 - Move a submodule pointer as soon as its repo changes, using a workflow in that repo and a deploy key.
 - Keep the root workflow for manual runs instead of the hourly check.
 - Describe the automatic update in the README.
 
-### 18:50 UTC
+### 13:50 ET
 
 - Add an hourly GitHub Actions workflow that points each submodule at the latest commit on its `main` branch.
 - Track `main` for each submodule and add update steps to the README.
 
-### 18:44 UTC
+### 13:44 ET
 
 - Add the banner, check, css, data, media, privacy and resume repos as git submodules.
 - Describe the submodules and how to clone them in the README.
 
-### 18:38 UTC
+### 13:38 ET
 
 - Load the renamed shared stylesheet, `kernel.css`, and bump the page cache to v8 so open tabs reload with it.
 
-### 18:33 UTC
+### 13:33 ET
 
 - Keep clear space above the bottom dock at 240 px wide and below, so the banner no longer covers the Privacy policy footer link.
 - Note the clear footer space in the README.
 
-### 16:58 UTC
+### 11:58 ET
 
 - Cap the page at 1600 px and centre it on wide screens, and note that in the README.
 - Bump the page cache to v7 so open tabs reload with the new layout.
 
-### 12:21 UTC
+### 07:21 ET
 
 - Remove the picture tool, the frames folder and the 22 framed pictures from the media repo.
 - Update the media index and README to keep only the remaining phone and print pictures, and note that the pictures are static with no rebuild tool.
 - Remove the device picture links and rename the README heading to "Screen sizes".
 
-### 10:40 UTC
+### 05:40 ET
 
 - Remove the five group headings from the link list. Search now matches only card text and links.
 
-### 10:08 UTC
+### 05:08 ET
 
 - Load the footer link from the shared data file at data.jao.life.
 - Allow data.jao.life in the content security policy and keep the shared data files for offline use in the service worker.
 
-### 09:44–10:05 UTC
+### 04:44–05:05 ET
 
 - Link to the privacy policy at privacy.jao.life in the footer.
 
-### 09:10–09:20 UTC
+### 04:10–04:20 ET
 
 - Add a content security policy, a no-referrer policy, a colour-scheme meta and an inline tab icon.
 - Use noreferrer on every outbound link, remove unused preconnects and update the README.
 
-### 08:31–08:53 UTC
+### 03:31–03:53 ET
 
 - Reload open tabs when a new service worker replaces an old cached page, so old class names never show without styles.
 - Check the banner styles on the live page, then remove the live check script and keep the site free of terminal-only files.
 
-### 05:26–05:29 UTC
+### 00:26–00:29 ET
 
 - Use utility classes on the page.
 - Add a live style check script for the live pages.
 
-### 04:34–04:46 UTC
+## 2026-12-15
+
+### 23:34–23:46 ET
 
 - Load styles from the shared stylesheet at css.jao.life and remove version parameters from links and scripts.
 - Ask the network for the shared stylesheet on each visit, with the stored copy for offline use.
 
 ## 2026-12-14
 
-### 20:09–20:24 UTC
+### 15:09–15:24 ET
 
 - Load the rolling banner and show the strip again on each visit.
 
-### 19:16–19:58 UTC
+### 14:16–14:58 ET
 
 - Serve the banner from banner.jao.life and load the EAS notice strip with one script tag.
 - Fetch the banner after the page load.
@@ -357,57 +363,55 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-13
 
-### 17:09–17:43 UTC
+### 12:09–12:43 ET
 
 - Adjust preconnects to the jao.life pages and drop unused ones.
 - Load the tip script on the first tap of the tip card.
 
-### 16:38–16:58 UTC
+### 11:38–11:58 ET
 
 - Add the picture rebuild workflow and its README note, then remove the workflow again.
 
-### 15:13–15:33 UTC
+### 10:13–10:33 ET
 
 - Add the Origin Checker card and keep the release badges in order.
 - Say the screenshots are drawn in a browser, not in Firefox.
 
-## 2026-12-12
+## 2026-12-11
 
-### 00:46–00:51 UTC
+### 19:46–19:51 ET
 
 - Serve every image from the media repo.
 - Keep only the page, its files and the README.
 
-## 2026-12-11
-
-### 21:20–21:44 UTC
+### 16:20–16:44 ET
 
 - Move the deadline words to the past once the date is here.
 - Add the favicon.
 
-### 03:31 UTC
+## 2026-12-10
+
+### 22:31 ET
 
 - Warm the deadline bar as its date comes.
 
-### 01:27–02:50 UTC
+### 20:27–21:50 ET
 
 - Scale text with the screen below 600px for small screens and watches.
 - Keep the deadline notice and dock compact on short screens.
 - Add watch, TV, phone and Android screenshots to the README, using pictures from media.jao.life.
 
-## 2026-12-10
-
-### 23:41 UTC
+### 18:41 ET
 
 - Add a README with screenshots of the page.
 
-### 21:32–21:55 UTC
+### 16:32–16:55 ET
 
 - Add the resume link card and order the Android badges.
 - Alphabetise the cards.
 - Put the resume first, add a share card, and support light mode.
 
-### 17:41–18:36 UTC
+### 12:41–13:36 ET
 
 - Ask the host if the page changed before showing the stored copy.
 - Set the browser bar colour to the page background.
@@ -415,17 +419,19 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 - Turn the tip button into a small card and put it in a bottom dock with the deadline strip.
 - Keep the page end clear of the dock and adjust short screens.
 
-### 15:01–15:25 UTC
+### 10:01–10:25 ET
 
 - Drop the Translations card and remove the dead translate menu and engine loader.
 
-## 2026-12-09
+## 2026-12-08
 
-### 01:52–03:47 UTC
+### 20:52–22:47 ET
 
 - Cache translation packs, check them for new versions, and drop duplicate pack copies.
 
-### 17:06–21:35 UTC
+## 2026-12-09
+
+### 12:06–16:35 ET
 
 - Check translation packs when they are used.
 - Keep the page and translation engine in the service worker for slow or dead links.
@@ -435,36 +441,36 @@ Notable changes to jao.life. Dates and times are UTC, newest first. Changes on t
 
 ## 2026-12-08
 
-### 22:00–23:42 UTC
+### 17:00–18:42 ET
 
 - Answer typed search words from translation packs.
 - Cache downloaded packs and keep the better answer when two arrive.
 - State the browser-only rule for every repository.
 
-### 21:44 UTC
+### 16:44 ET
 
 - Add the phone-replacement GoFundMe to Support.
 
-### 04:09–11:30 UTC
+## 2026-12-07
+
+### 23:09–06:30 ET (ends next day)
 
 - Fix the translate row loading guard and update engine pins.
 - Let search match translated headings and typed words, and fetch the reverse pack on focus.
 - Answer typed search words from the pack's word list.
 
-### 01:25–03:44 UTC
+### 20:25–22:44 ET
 
 - Load the tip widget and pin its version.
 - Give link cards a single column on phones and shrink the tip badge.
 - Add the loqui translation menu and in-page translation, and load the engine without blocking the page.
 
-## 2026-12-07
-
-### 20:32–22:08 UTC
+### 15:32–17:08 ET
 
 - Rework the tip widget and load it from tip.jao.life.
 - Add the contributing conventions.
 
-### 18:25–18:43 UTC
+### 13:25–13:43 ET
 
 - Add the first link page, CNAME and banner script.
 - Remove unnecessary meta tags.
