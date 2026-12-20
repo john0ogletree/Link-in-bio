@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-19
 
+### 23:05 ET
+
+- Share more duplicate utility classes in `css.jao.life/kernel.css`, so the link page uses fewer class names and the shared stylesheet is smaller. The page looks the same. Bump the page cache to `jao-page-v29`.
+
 ### 22:08 ET
 
 - Share duplicate utility classes in `css.jao.life/kernel.css`, so the link page uses fewer class names and the shared stylesheet is smaller. The page looks the same. Bump the page cache to `jao-page-v28`.
