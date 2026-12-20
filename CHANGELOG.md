@@ -4,6 +4,24 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 10:46 ET
+
+- Add a `/` key shortcut to the jao.life search box, with a small `/` chip inside the box on devices that have a keyboard and a mouse or trackpad. The chip hides while the box has text, and the shortcut does nothing while the visitor types in a field or holds a modifier key. Note the shortcut in the README and bump the page cache to `jao-page-v33`.
+
+### 10:43 ET
+
+- Refresh the jao.life pictures in the `media` repo from the live page: the six-phone and four-Android strips and the phone and desktop install screenshots. They now show the current link cards, without the Locked Phone card, with the new link card icons and the `/` chip in the desktop search box. The page pictures use a sans font that looks like the one on phones.
+- Add the Video share card and favicon to the pictures page and the media offline cache.
+- Note the refreshed pictures in the media README.
+
+### 10:40 ET
+
+- Redraw the remaining social link card icons in the `media` repo as the J ring around their mark: Bluesky, Instagram, Threads, TikTok, X and Twitch. GitHub and Facebook already use the J ring. Update the picture labels on the pictures page and the icon notes in the media README.
+- Make every `favicon.ico` in the `media` repo one 32 × 32 image made from the same art as its `favicon.svg`.
+- Make the gold wreath in the Frame icon a little bolder so it reads at small sizes, and redraw Frame's icon, app icons and share card from it.
+- Add a table of every icon and card file to the media README.
+- Bump the media page cache to `media-page-v26`.
+
 ### 10:24 ET
 
 - Redraw the Facebook link card icon in the `media` repo as the J ring around a disc with the f mark. Update the picture label on the pictures page, and bump the media page cache to `media-page-v25`.

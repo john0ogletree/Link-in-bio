@@ -62,13 +62,14 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="text" id="linkSearch" class="search-input webkit-appearance-none appearance-none w-full min-h-max-44px-calc-38px-0-75vw p-0-calc-42px-0-5vw-0-calc-38px-0-85-25fb border-1 rounded-pill bg-surface-2 text-text-primary font-inherit text-max-12px-calc-12px-0-2vw leading-1-2 outline-none transition-background-color-0-15s-ease-border-8df9 placeholder-color-text-secondary placeholder-opacity-1 focus-bg-surface-hover focus-border-color-accent focus-shadow-0-0-0-3px-var-accent-ring motion-reduce:transition-none-2" placeholder="Search links..." aria-label="Search links" autocomplete="off">
+      <input type="text" id="linkSearch" class="search-input webkit-appearance-none appearance-none w-full min-h-max-44px-calc-38px-0-75vw p-0-calc-42px-0-5vw-0-calc-38px-0-85-25fb border-1 rounded-pill bg-surface-2 text-text-primary font-inherit text-max-12px-calc-12px-0-2vw leading-1-2 outline-none transition-background-color-0-15s-ease-border-8df9 placeholder-color-text-secondary placeholder-opacity-1 focus-bg-surface-hover focus-border-color-accent focus-shadow-0-0-0-3px-var-accent-ring motion-reduce:transition-none-2" placeholder="Search links..." aria-label="Search links" aria-keyshortcuts="/" autocomplete="off">
       <button type="button" id="clearSearch" class="clear-btn position-absolute right-calc-7px-0-25vw hidden items-center justify-center w-32px h-32px p-close border-0 rounded-50pct bg-clear text-text-secondary cursor-pointer transition-color-0-15s-ease-background-color-13d8 visible-display-flex hover-bg-accent-ring hover-color-text-primary focus-visible-outline-3 focus-visible-outline-offset-1 motion-reduce:transition-none-2" aria-label="Clear search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-15px h-15px">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
+      <kbd id="searchHint" class="search-hint position-absolute right-calc-7px-0-25vw hidden flex items-center justify-center w-32px h-32px border-1 rounded-calc-8px-0-22vw bg-surface text-text-secondary text-max-12px-calc-12px-0-2vw leading-1 pointer-events-none" aria-hidden="true">/</kbd>
     </div>
 
     <!-- Links -->
@@ -242,8 +243,11 @@
     (function () {
       const searchInput = document.getElementById('linkSearch');
       const clearBtn = document.getElementById('clearSearch');
+      const hint = document.getElementById('searchHint');
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const cards = document.querySelectorAll('.link-card');
       const noResults = document.getElementById('noResults');
+      hint.classList.toggle('hidden', !finePointer);
 
       // A typed word can carry an ending ("replaces", "projects"). A word that
       // starts the other one still counts, as long as it is the same word with
@@ -264,6 +268,7 @@
         let visibleCount = 0;
 
         clearBtn.classList.toggle('visible', query.length > 0);
+        hint.classList.toggle('hidden', !(finePointer && query.length === 0));
 
         cards.forEach((card) => {
           const text = card.textContent.toLowerCase();
@@ -282,6 +287,16 @@
       clearBtn.addEventListener('click', () => {
         searchInput.value = '';
         filterLinks();
+        searchInput.focus();
+      });
+
+      // The "/" key jumps to the search box, like on many other sites. It does
+      // nothing while the visitor types in a field or holds a modifier key.
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+        const target = event.target;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
+        event.preventDefault();
         searchInput.focus();
       });
 
