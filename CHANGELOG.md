@@ -4,6 +4,18 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 18:55 ET
+
+- Review and simplify the Frame creator space script: share one look clean-up helper across the draft, My look and the shelf, apply starter cards and shelf posts through the same look helper, reuse the shelf save helper and remove an extra canvas redraw before a shelf thumbnail.
+- Raise the phone context text in the Frame preview to the 12 px text floor, delete a duplicate CSS rule for it, and note the backdrop in the My look note.
+- Refresh the frame.jao.life install screenshots from the live page for the larger context text. Bump the Frame page cache to `frame-v22` and the media page cache to `media-page-v28`.
+
+### 18:48 ET
+
+- Refresh the frame.jao.life install screenshots from the live page. They now show the creator space: the branded header, the studio bar, the starter cards, the preview switch and the Story 9:16 preview with a DAY 1 small label and matching highlight words, in the Night theme with the Instagram and TikTok icons. The phone picture shows the starter cards and the preview with the phone context and the 4:5 safe zone; the desktop picture shows the editor beside the preview. Both show the Send a tip card and the deadline banner at the bottom.
+- Update the phone screenshot label in the Frame manifest and note the new screenshots in the media README.
+- Bump the media page cache to `media-page-v27`.
+
 ### 10:46 ET
 
 - Add a `/` key shortcut to the jao.life search box, with a small `/` chip inside the box on devices that have a keyboard and a mouse or trackpad. The chip hides while the box has text, and the shortcut does nothing while the visitor types in a field or holds a modifier key. Note the shortcut in the README and bump the page cache to `jao-page-v33`.
