@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-19
 
+### 20:47 ET
+
+- Move the link-in-bio page styles into a local `page.css` file loaded after the shared `kernel.css`, so the shared stylesheet stays small for every site. Allow the page's own styles in the content security policy. Bump the page cache to `jao-page-v26`.
+
 ### 20:15 ET
 
 - Publish the vanilla video player utility at video.jao.life: one script tag and a `data-player` attribute build custom controls for any video, with captions, speed, picture in picture, fullscreen and keyboard shortcuts. Add the demo page, its icons and share card in the media repo, the `.page-video` page styles in the css repo, and list the repo in the README.
