@@ -2,6 +2,12 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-20
+
+### 09:50 ET
+
+- Add a Video player card for `video.jao.life` with the site favicon and the Android 9 Pie badge. Bump the page cache to `jao-page-v31`.
+
 ## 2026-12-19
 
 ### 23:48 ET
