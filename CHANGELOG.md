@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 10:20 ET
+
+- New icons and share card for Frame in the `media` repo: the J ring now holds a laurel wreath around a sunny hill landscape, in place of the phone frame, and the share card shows the mark in a white tile next to the title. Update the Frame favicon description on the pictures page and in the media README, and note the new icons in the `frame` README and changelog. Bump the media page cache to `media-page-v23`.
+
 ### 09:54 ET
 
 - Remove the Help Replace a Locked Phone GoFundMe card. Bump the page cache to `jao-page-v32`.
