@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 09:54 ET
+
+- Remove the Help Replace a Locked Phone GoFundMe card. Bump the page cache to `jao-page-v32`.
+
 ### 09:50 ET
 
 - Add a Video player card for `video.jao.life` with the site favicon and the Android 9 Pie badge. Bump the page cache to `jao-page-v31`.
