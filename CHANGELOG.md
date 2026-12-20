@@ -2,6 +2,12 @@
 
 Notable changes to jao.life. Dates and times are UTC, newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-20
+
+### 00:10 UTC
+
+- Add a close and reload warning to Frame when the update field has text, so an update is not lost by accident now that the update text is not saved in the draft. Bump the Frame page cache to `frame-v15`.
+
 ## 2026-12-19
 
 ### 23:55 UTC
