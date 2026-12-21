@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 19:37 ET
+
+- Restructure the tip dialog on tip.jao.life into a sheet: a fixed header with the accent mark, title, step subtitle, Light/Dark and Close; a scrolling body; and a sticky footer that keeps the live summary ("Send $15 with PayPal") and the main button in view. The form step puts the amount presets and the custom field in one block with a large amount readout, and shows the payment methods as tiles with monogram marks beside the selected handle. Continue opens a handoff step (handle or BIP21 URI, Copy, Back and Open) in place of the old panel, and the theme and Close buttons stay in the header.
+- Use the lime and deep green accent colours in the dialog, keep text at 12 px or larger and every control at 44 px or larger, and fit the dialog to 240 px wide phones and short screens without sideways scroll.
+- Bump the tip widget to version `4.0.0`; add `tests/modal.test.js` for the amount, method, handoff and theme behaviour, and update the Tip README.
+
 ### 18:55 ET
 
 - Review and simplify the Frame creator space script: share one look clean-up helper across the draft, My look and the shelf, apply starter cards and shelf posts through the same look helper, reuse the shelf save helper and remove an extra canvas redraw before a shelf thumbnail.
