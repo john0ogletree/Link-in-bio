@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 19:51 ET
+
+- Make the Tip repo fully vanilla: delete `package.json` and the jsdom tests, so there is no npm, no build step and no server. The widget is still one plain script, `tip.embed.js`, loaded with one script tag.
+- Update the Tip README: drop the Tests section and note that the files are plain static files.
+
 ### 19:43 ET
 
 - Make the backdrop behind the tip dialog much lighter, so the page it sits on stays visible: a 10% tint in both themes and no blur. The dialog keeps its solid surface, border and shadow.
