@@ -2,6 +2,13 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-21
+
+### 14:45 ET
+
+- Add a Christmas countdown to the banner strip. From 1 December to 25 December the strip shows a line above the Android notice, such as `Christmas is in 4 days, 5 hours, 14 minutes`. It updates every 30 seconds, shows `Merry Christmas` on 25 December, and hides outside December. Add `.jao-banner-count` to `css.jao.life/kernel.css`.
+- Update the Updated date on jao.life, the Updates page and the README to December 21, 2026, and bump the jao.life page cache to `jao-page-v35`.
+
 ## 2026-12-20
 
 ### 22:10 ET

@@ -5,7 +5,15 @@
     <link>https://jao.life/updates/</link>
     <description>What changed on jao.life and its sites, newest first.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 22:10:00 -0500</lastBuildDate>
+    <item>
+      <title>December 21, 2026, 14:45 ET</title>
+      <link>https://jao.life/updates/#2026-12-21-1445</link>
+      <guid isPermaLink="true">https://jao.life/updates/#2026-12-21-1445</guid>
+      <pubDate>Mon, 21 Dec 2026 14:45:00 -0500</pubDate>
+      <description>• Add a Christmas countdown to the banner strip. From 1 December to 25 December the strip shows a line above the Android notice, such as Christmas is in 4 days, 5 hours, 14 minutes. It updates every 30 seconds, shows Merry Christmas on 25 December, and hides outside December. Add .jao-banner-count to css.jao.life/kernel.css.
+• Update the Updated date on jao.life, the Updates page and the README to December 21, 2026, and bump the jao.life page cache to jao-page-v35.</description>
+    </item>
+    <lastBuildDate>Mon, 21 Dec 2026 14:45:00 -0500</lastBuildDate>
     <item>
       <title>December 20, 2026, 22:10 ET</title>
       <link>https://jao.life/updates/#2026-12-20-2210</link>
@@ -611,16 +619,6 @@
       <description>• Add the calc repo as the ninth git submodule at calc/, for the private calculator at calc.jao.life.
 • Add the root pointer workflow to calc and rotate the deploy key used by all nine child repos.
 • Update the README for the ninth repo and the new git add list.</description>
-    </item>
-    <item>
-      <title>December 10, 2026, 22:31 ET</title>
-      <link>https://jao.life/updates/#2026-12-10-2231</link>
-      <guid isPermaLink="true">https://jao.life/updates/#2026-12-10-2231</guid>
-      <pubDate>Thu, 10 Dec 2026 22:31:00 -0500</pubDate>
-      <description>• Warm the deadline bar as its date comes.
-• Scale text with the screen below 600px for small screens and watches.
-• Keep the deadline notice and dock compact on short screens.
-• Add watch, TV, phone and Android screenshots to the README, using pictures from media.jao.life.</description>
     </item>
   </channel>
 </rss>
