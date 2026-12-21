@@ -4,6 +4,22 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 22:10 ET
+
+- Add a contact bar to jao.life under the Resume card: an Email me link to the public email address and a Copy email button that copies it and flashes Email copied.
+- Add an Updates card to jao.life and a public Updates page at jao.life/updates/ built from this changelog file: every day and time block, newest first, with a link to the RSS feed. Add updates/feed.xml (RSS 2.0) and an RSS link in the head of jao.life and the Updates page.
+- Add filter chips above the link cards on jao.life: All, Projects, Social and Support. The chips work together with the search box, and each card now has a data-group.
+- Add a shared footer to jao.life and every site: an About this site note, an Updated December 20, 2026 line, links to jao.life, Updates and the privacy policy, and an Auto, Light and Dark theme switch. The switch is part of the shared site script at css.jao.life/site.js and saves the choice in this browser only, under jao-theme in local storage.
+- Add Share this page buttons (native share sheet with a copy link fallback) to frame.jao.life, midnight.jao.life, video.jao.life, media.jao.life and tip.jao.life.
+- Add 404.html to jao.life and every site, using the shared not-found page from css.jao.life.
+- Add robots.txt and sitemap.xml to jao.life, with the sitemap listing jao.life, Updates and every site.
+- Add a Person entry in JSON-LD to jao.life and resume.jao.life, with the name, job title, public email and social links.
+- Make tip.jao.life a real page: title, description, share card and a how-to page with three steps and a Send a tip button that opens the tip dialog. Add media/tip/og.png as its 1200 x 630 share card and list it on media.jao.life.
+- Add Save as PDF, Copy email and an Open to work line to resume.jao.life. Add a paragraph about the saved theme choice to privacy.jao.life. Add the About note, updated date and footer to check.jao.life, calc.jao.life, frame.jao.life, midnight.jao.life, video.jao.life, media.jao.life and tip.jao.life, and the link home that check, resume and Tip were missing.
+- Bump the page caches: jao-page-v34, resume-page-v15, privacy-page-v26, origin-checker-v33, calc-page-v15, frame-v23, midnight-page-v11, video-v18, media-page-v29. Tip has no service worker.
+- Add shared page pieces to css.jao.life: manual light and dark theme overrides in kernel.css, .site-foot, .theme-switch, .site-btn, .filter-chip, .contact-bar, .error-page and .updates-page, plus site.js for the theme switch, copy, share and print buttons, and the shared 404.html.
+- Every page loads one small shared script from css.jao.life and allows it in its content security policy. The pages still have no cookies, no accounts, no tracking and no build step.
+
 ### 19:51 ET
 
 - Make the Tip repo fully vanilla: delete `package.json` and the jsdom tests, so there is no npm, no build step and no server. The widget is still one plain script, `tip.embed.js`, loaded with one script tag.

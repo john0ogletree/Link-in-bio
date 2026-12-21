@@ -1,25 +1,27 @@
 // Keeps this page in the browser, so a returning visitor gets it without a
 // wait on a slow link. The stored page answers at once; a fresh copy is
-// fetched for the next visit. The shared stylesheet is asked for from the
-// network first, so a changed file shows on the next visit, and the stored
-// copy answers when there is no network. The page is served with a tiny script
+// fetched for the next visit. The shared stylesheet and the shared page
+// helper are asked for from the network first, so a changed file shows on the
+// next visit, and the stored copy answers when there is no network. The page is served with a tiny script
 // that clears the banner's saved hide choice, so the strip shows on each visit.
 // When this worker takes over from an old one, a tab still showing the old
 // stored page is loaded again, so it never stays without its styles.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v33';
+const CACHE = 'jao-page-v34';
 // Old page caches. A tab that showed one gets a new load once the old cache is gone.
-const OLD_PAGES = ['jao-page-v32', 'jao-page-v31', 'jao-page-v30', 'jao-page-v29', 'jao-page-v28', 'jao-page-v27', 'jao-page-v26', 'jao-page-v25', 'jao-page-v24', 'jao-page-v23', 'jao-page-v22', 'jao-page-v21', 'jao-page-v20', 'jao-page-v19', 'jao-page-v18', 'jao-page-v17', 'jao-page-v16', 'jao-page-v15', 'jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
+const OLD_PAGES = ['jao-page-v33', 'jao-page-v32', 'jao-page-v31', 'jao-page-v30', 'jao-page-v29', 'jao-page-v28', 'jao-page-v27', 'jao-page-v26', 'jao-page-v25', 'jao-page-v24', 'jao-page-v23', 'jao-page-v22', 'jao-page-v21', 'jao-page-v20', 'jao-page-v19', 'jao-page-v18', 'jao-page-v17', 'jao-page-v16', 'jao-page-v15', 'jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
 // All caches of earlier versions, one of which held the language packs.
 const OLD = [...OLD_PAGES, 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/kernel.css';
+const SITE = 'https://css.jao.life/site.js';
 
 self.addEventListener('install', (event) => {
   // The visit that brought this worker in was answered before the worker could
   // see it, so the page is stored here. Without this the page is only kept on
   // the visit after the next one.
   event.waitUntil(keepPage().catch(() => {}));
-  event.waitUntil(keepStyle().catch(() => {}));
+  event.waitUntil(keepStyle(CSS).catch(() => {}));
+  event.waitUntil(keepStyle(SITE).catch(() => {}));
   event.waitUntil(self.skipWaiting());
 });
 
@@ -59,8 +61,12 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   if (request.mode === 'navigate') {
-    event.respondWith(page(event, request));
-  } else if (request.url === CSS) {
+    // Only the home page is kept. Other pages, such as /updates/, always go
+    // to the network as usual.
+    const url = new URL(request.url);
+    const mainPage = url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/index.html');
+    if (mainPage) event.respondWith(page(event, request));
+  } else if (request.url === CSS || request.url === SITE) {
     event.respondWith(style(request));
   }
 });
@@ -94,8 +100,9 @@ async function page(event, request) {
   return withBannerReset(kept);
 }
 
-// The shared stylesheet: the network answers first, so a changed file shows on
-// the next visit. The stored copy answers when there is no network.
+// The shared stylesheet and page helper: the network answers first, so a
+// changed file shows on the next visit. The stored copy answers when there is
+// no network.
 async function style(request) {
   const cache = await caches.open(CACHE);
   try {
@@ -110,9 +117,9 @@ async function style(request) {
   }
 }
 
-// Stores a stylesheet as of now. It is asked for in the same mode as the
+// Stores a shared file as of now. It is asked for in the same mode as the
 // page's stylesheet link, so the answer can also be opaque.
-async function keepStyle(url = CSS) {
+async function keepStyle(url) {
   const cache = await caches.open(CACHE);
   const response = await fetch(url, { mode: 'no-cors', cache: 'no-cache' });
   if (response.ok || response.type === 'opaque') await cache.put(url, response);

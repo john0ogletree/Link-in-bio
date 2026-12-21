@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3f6f0" media="(prefers-color-scheme: light)">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life 'unsafe-inline'; img-src data: https://media.jao.life; script-src 'self' 'unsafe-inline' https://banner.jao.life https://tip.jao.life; connect-src 'self' https://css.jao.life; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life 'unsafe-inline'; img-src data: https://media.jao.life; script-src 'self' 'unsafe-inline' https://banner.jao.life https://tip.jao.life https://css.jao.life; connect-src 'self' https://css.jao.life; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="canonical" href="https://jao.life/">
   <!-- A link shared to Bluesky, X or a chat now shows a card with a picture -->
   <meta property="og:type" content="website">
@@ -26,10 +26,15 @@
   <meta name="twitter:description" content="Independent developer, designer and creator. Projects, socials and the resume, on one page.">
   <meta name="twitter:image" content="https://media.jao.life/jao/og.png">
   <link rel="stylesheet" href="https://css.jao.life/kernel.css">
+  <script src="https://css.jao.life/site.js"></script>
+  <link rel="alternate" type="application/rss+xml" title="jao.life updates" href="https://jao.life/updates/feed.xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="https://media.jao.life/jao/apple-touch-icon.png">
   <link rel="icon" href="https://media.jao.life/jao/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/jao/favicon.svg" sizes="any">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"John Ogletree","url":"https://jao.life/","jobTitle":"Independent developer, designer and creator","email":"mailto:101508141507120520180505@proton.me","sameAs":["https://github.com/john0ogletree","https://bsky.app/profile/jao.life","https://facebook.com/John0ogletree","https://instagram.com/John0ogletree","https://threads.net/@John0ogletree","https://tiktok.com/@John0ogletree","https://x.com/John0ogletree","https://twitch.tv/John00ogletree"]}
+  </script>
 </head>
 <body class="page-links bio-page min-h-100vh min-h-1 flex flex-col items-center overflow-x-hidden p-min-56px-calc-18px-2vw-max-12px-ca-62e3 bg-radial-gradient-72pct-34pct-at-50p-0432 text-text-primary font-sans font-smooth-1">
   <main class="bio-shell w-full max-w-600px m-3 pb-1">
@@ -56,6 +61,12 @@
       </svg>
     </a>
 
+    <!-- Contact -->
+    <div class="contact-bar" role="group" aria-label="Contact">
+      <a class="site-btn" href="mailto:101508141507120520180505@proton.me"><span class="action-label">Email me</span></a>
+      <button type="button" class="site-btn" data-copy="101508141507120520180505@proton.me" data-copied-label="Email copied"><span class="action-label">Copy email</span></button>
+    </div>
+
     <!-- Search Bar -->
     <div class="search-container position-relative flex items-center w-full mb-calc-10px-0-4vw">
       <svg class="search-icon position-absolute left-calc-13px-0-4vw w-calc-16px-0-2vw h-calc-16px-0-2vw text-text-secondary pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -72,9 +83,17 @@
       <kbd id="searchHint" class="search-hint position-absolute right-calc-7px-0-25vw hidden flex items-center justify-center w-32px h-32px border-1 rounded-calc-8px-0-22vw bg-surface text-text-secondary text-max-12px-calc-12px-0-2vw leading-1 pointer-events-none" aria-hidden="true">/</kbd>
     </div>
 
+    <!-- Filter chips -->
+    <div class="filter-row" role="group" aria-label="Filter links">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-chip" data-filter="projects" aria-pressed="false">Projects</button>
+      <button type="button" class="filter-chip" data-filter="social" aria-pressed="false">Social</button>
+      <button type="button" class="filter-chip" data-filter="support" aria-pressed="false">Support</button>
+    </div>
+
     <!-- Links -->
     <div class="links flex flex-col w-full gap-links" id="linksGrid">
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://gofund.me/aa3f416ff" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://gofund.me/aa3f416ff" target="_blank" rel="noopener noreferrer" data-group="support">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/gofundme.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -83,7 +102,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">GoFundMe for his wife &amp; kids after his cancer loss</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://www.chuffed.org/project/help-aboamroo" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://www.chuffed.org/project/help-aboamroo" target="_blank" rel="noopener noreferrer" data-group="support">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/chuffed.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -92,7 +111,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Chuffed campaign for a father of three in Gaza</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://github.com/john0ogletree" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://github.com/john0ogletree" target="_blank" rel="noopener noreferrer" data-group="projects">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/github.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -102,7 +121,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Open-source code &amp; repositories</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://resume.jao.life/" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://resume.jao.life/" target="_blank" rel="noopener noreferrer" data-group="projects">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/resume/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -112,7 +131,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Jobs, volunteer work &amp; school on one page</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://check.jao.life/" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://check.jao.life/" target="_blank" rel="noopener noreferrer" data-group="projects">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/check/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -122,7 +141,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Drop a file, see the synthetic signals it carries</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://bsky.app/profile/jao.life" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://bsky.app/profile/jao.life" target="_blank" rel="noopener noreferrer" data-group="social">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/bluesky.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -132,7 +151,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Short posts, updates &amp; notes</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://facebook.com/John0ogletree" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://facebook.com/John0ogletree" target="_blank" rel="noopener noreferrer" data-group="social">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/facebook.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -142,7 +161,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Community posts &amp; updates</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://instagram.com/John0ogletree" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://instagram.com/John0ogletree" target="_blank" rel="noopener noreferrer" data-group="social">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/instagram.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -152,7 +171,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Visuals, graphics &amp; snapshots</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://threads.net/@John0ogletree" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://threads.net/@John0ogletree" target="_blank" rel="noopener noreferrer" data-group="social">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/threads.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -162,7 +181,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Conversational posts &amp; updates</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://tiktok.com/@John0ogletree" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://tiktok.com/@John0ogletree" target="_blank" rel="noopener noreferrer" data-group="social">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/tiktok.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -172,7 +191,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Short videos &amp; live streams</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://x.com/John0ogletree" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://x.com/John0ogletree" target="_blank" rel="noopener noreferrer" data-group="social">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/x.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -182,7 +201,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Quick thoughts &amp; threads</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://twitch.tv/John00ogletree" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://twitch.tv/John00ogletree" target="_blank" rel="noopener noreferrer" data-group="social">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/links/twitch.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -192,7 +211,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Live streams &amp; watch parties</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://calc.jao.life/" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://calc.jao.life/" target="_blank" rel="noopener noreferrer" data-group="projects">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/calc/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -202,7 +221,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Private offline calculator for watches, phones &amp; TVs</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://midnight.jao.life/" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://midnight.jao.life/" target="_blank" rel="noopener noreferrer" data-group="projects">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/midnight/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -212,7 +231,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Daily countdown to midnight: hours, minutes &amp; seconds left</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://frame.jao.life/" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://frame.jao.life/" target="_blank" rel="noopener noreferrer" data-group="projects">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/frame/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -222,7 +241,7 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Text updates in the 4:5 safe zone of a 9:16 story</span>
         </span>
       </a>
-      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://video.jao.life/" target="_blank" rel="noopener noreferrer">
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://video.jao.life/" target="_blank" rel="noopener noreferrer" data-group="projects">
         <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/video/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
         <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
           <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
@@ -232,11 +251,25 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Custom controls, themes &amp; captions for any video</span>
         </span>
       </a>
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://jao.life/updates/" data-group="projects">
+        <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/jao/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
+        <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
+          <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
+            <span class="bio-link-title text-max-14px-calc-12-8px-0-22vw weight-650-9 tracking-0-01em leading-2 text-text-primary">Updates</span>
+            <span class="badge" title="Android 10 · Quince Tart"><span class="font-bold">Android 10</span>Quince Tart</span>
+          </span>
+          <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">What changed on jao.life, newest first</span>
+        </span>
+      </a>
     </div>
 
     <p class="no-results hidden p-calc-16px-0-8vw border-1px-dashed-var-border rounded-calc-13px-0-35vw text-text-secondary text-max-12px-calc-12px-0-15vw text-center" id="noResults">No matching links found.</p>
 
-    <p class="privacy-foot"><a href="https://privacy.jao.life/">Privacy policy</a></p>
+    <footer class="site-foot">
+      <p>About this site: my links, projects and socials on one page. No cookies, no accounts, no tracking. Your theme choice is saved in this browser only.</p>
+      <p>Updated December 20, 2026.</p>
+      <nav class="foot-links" aria-label="Site links"><a href="https://jao.life/updates/">Updates</a> <a href="https://privacy.jao.life/">Privacy policy</a></nav>
+    </footer>
   </main>
 
   <script>
@@ -247,6 +280,8 @@
       const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const cards = document.querySelectorAll('.link-card');
       const noResults = document.getElementById('noResults');
+      const chips = document.querySelectorAll('.filter-chip');
+      let activeFilter = 'all';
       hint.classList.toggle('hidden', !finePointer);
 
       // A typed word can carry an ending ("replaces", "projects"). A word that
@@ -273,7 +308,9 @@
         cards.forEach((card) => {
           const text = card.textContent.toLowerCase();
           const href = (card.getAttribute('href') || card.getAttribute('data-href') || '').toLowerCase();
-          const isMatch = matchesText(text, query) || href.includes(query);
+          const group = card.getAttribute('data-group') || '';
+          const inGroup = activeFilter === 'all' || group === activeFilter;
+          const isMatch = inGroup && (matchesText(text, query) || href.includes(query));
 
           card.style.display = isMatch ? 'flex' : 'none';
           if (isMatch) visibleCount++;
@@ -283,6 +320,14 @@
       }
 
       searchInput.addEventListener('input', filterLinks);
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          chips.forEach((other) => other.setAttribute('aria-pressed', other === chip ? 'true' : 'false'));
+          filterLinks();
+        });
+      });
 
       clearBtn.addEventListener('click', () => {
         searchInput.value = '';
