@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-20
 
+### 19:43 ET
+
+- Make the backdrop behind the tip dialog much lighter, so the page it sits on stays visible: a 10% tint in both themes and no blur. The dialog keeps its solid surface, border and shadow.
+- Bump the tip widget to version `4.0.1`.
+
 ### 19:37 ET
 
 - Restructure the tip dialog on tip.jao.life into a sheet: a fixed header with the accent mark, title, step subtitle, Light/Dark and Close; a scrolling body; and a sticky footer that keeps the live summary ("Send $15 with PayPal") and the main button in view. The form step puts the amount presets and the custom field in one block with a large amount readout, and shows the payment methods as tiles with monogram marks beside the selected handle. Continue opens a handoff step (handle or BIP21 URI, Copy, Back and Open) in place of the old panel, and the theme and Close buttons stay in the header.
