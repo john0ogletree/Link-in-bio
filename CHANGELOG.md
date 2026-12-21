@@ -4,6 +4,13 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-21
 
+### 15:20 ET
+
+- Add a new `review` repo and the review site at `review.jao.life` for movie, TV, book, game and music reviews. It has a review list with search and category filter chips, a single review page at `review.html?slug=`, an empty state until the first review is added, the shared footer, banner, tip card, theme switch, 404 page, web manifest and offline worker. The reviews live in `reviews.js` in that repo.
+- Add Reviews page styles to `css.jao.life/kernel.css` and a review favicon, app icons and share card at `media.jao.life/review/`. List them on media.jao.life and bump its cache to `media-page-v30`.
+- Add a Reviews card to jao.life, list the new repo in the README, add `review.jao.life` to `sitemap.xml`, and cover it in the privacy policy. Bump the privacy cache to `privacy-page-v27` and the jao.life page cache to `jao-page-v36`.
+- Update the Updated date on the media page and the privacy policy to December 21, 2026.
+
 ### 14:45 ET
 
 - Add a Christmas countdown to the banner strip. From 1 December to 25 December the strip shows a line above the Android notice, such as `Christmas is in 4 days, 5 hours, 14 minutes`. It updates every 30 seconds, shows `Merry Christmas` on 25 December, and hides outside December. Add `.jao-banner-count` to `css.jao.life/kernel.css`.

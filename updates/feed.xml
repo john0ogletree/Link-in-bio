@@ -5,6 +5,17 @@
     <link>https://jao.life/updates/</link>
     <description>What changed on jao.life and its sites, newest first.</description>
     <language>en</language>
+    <lastBuildDate>Mon, 21 Dec 2026 15:20:00 -0500</lastBuildDate>
+    <item>
+      <title>December 21, 2026, 15:20 ET</title>
+      <link>https://jao.life/updates/#2026-12-21-1520</link>
+      <guid isPermaLink="true">https://jao.life/updates/#2026-12-21-1520</guid>
+      <pubDate>Mon, 21 Dec 2026 15:20:00 -0500</pubDate>
+      <description>• Add a new review repo and the review site at review.jao.life for movie, TV, book, game and music reviews. It has a review list with search and category filter chips, a single review page at review.html?slug=, an empty state until the first review is added, the shared footer, banner, tip card, theme switch, 404 page, web manifest and offline worker. The reviews live in reviews.js in that repo.
+• Add Reviews page styles to css.jao.life/kernel.css and a review favicon, app icons and share card at media.jao.life/review/. List them on media.jao.life and bump its cache to media-page-v30.
+• Add a Reviews card to jao.life, list the new repo in the README, add review.jao.life to sitemap.xml, and cover it in the privacy policy. Bump the privacy cache to privacy-page-v27 and the jao.life page cache to jao-page-v36.
+• Update the Updated date on the media page and the privacy policy to December 21, 2026.</description>
+    </item>
     <item>
       <title>December 21, 2026, 14:45 ET</title>
       <link>https://jao.life/updates/#2026-12-21-1445</link>
@@ -13,7 +24,6 @@
       <description>• Add a Christmas countdown to the banner strip. From 1 December to 25 December the strip shows a line above the Android notice, such as Christmas is in 4 days, 5 hours, 14 minutes. It updates every 30 seconds, shows Merry Christmas on 25 December, and hides outside December. Add .jao-banner-count to css.jao.life/kernel.css.
 • Update the Updated date on jao.life, the Updates page and the README to December 21, 2026, and bump the jao.life page cache to jao-page-v35.</description>
     </item>
-    <lastBuildDate>Mon, 21 Dec 2026 14:45:00 -0500</lastBuildDate>
     <item>
       <title>December 20, 2026, 22:10 ET</title>
       <link>https://jao.life/updates/#2026-12-20-2210</link>
@@ -610,15 +620,6 @@
       <pubDate>Tue, 15 Dec 2026 20:11:00 -0500</pubDate>
       <description>• Add the Calculator card for calc.jao.life with the next release badge.
 • Make sure the search box finds the new card by its name, description and link.</description>
-    </item>
-    <item>
-      <title>December 15, 2026, 20:06 ET</title>
-      <link>https://jao.life/updates/#2026-12-15-2006</link>
-      <guid isPermaLink="true">https://jao.life/updates/#2026-12-15-2006</guid>
-      <pubDate>Tue, 15 Dec 2026 20:06:00 -0500</pubDate>
-      <description>• Add the calc repo as the ninth git submodule at calc/, for the private calculator at calc.jao.life.
-• Add the root pointer workflow to calc and rotate the deploy key used by all nine child repos.
-• Update the README for the ninth repo and the new git add list.</description>
     </item>
   </channel>
 </rss>

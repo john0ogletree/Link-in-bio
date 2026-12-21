@@ -7,9 +7,9 @@
 // When this worker takes over from an old one, a tab still showing the old
 // stored page is loaded again, so it never stays without its styles.
 // Every other request goes to the network as usual.
-const CACHE = 'jao-page-v35';
+const CACHE = 'jao-page-v36';
 // Old page caches. A tab that showed one gets a new load once the old cache is gone.
-const OLD_PAGES = ['jao-page-v33', 'jao-page-v32', 'jao-page-v31', 'jao-page-v30', 'jao-page-v29', 'jao-page-v28', 'jao-page-v27', 'jao-page-v26', 'jao-page-v25', 'jao-page-v24', 'jao-page-v23', 'jao-page-v22', 'jao-page-v21', 'jao-page-v20', 'jao-page-v19', 'jao-page-v18', 'jao-page-v17', 'jao-page-v16', 'jao-page-v15', 'jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
+const OLD_PAGES = ['jao-page-v35', 'jao-page-v34', 'jao-page-v33', 'jao-page-v32', 'jao-page-v31', 'jao-page-v30', 'jao-page-v29', 'jao-page-v28', 'jao-page-v27', 'jao-page-v26', 'jao-page-v25', 'jao-page-v24', 'jao-page-v23', 'jao-page-v22', 'jao-page-v21', 'jao-page-v20', 'jao-page-v19', 'jao-page-v18', 'jao-page-v17', 'jao-page-v16', 'jao-page-v15', 'jao-page-v14', 'jao-page-v13', 'jao-page-v12', 'jao-page-v11', 'jao-page-v10', 'jao-page-v9', 'jao-page-v8', 'jao-page-v7', 'jao-page-v6', 'jao-page-v5', 'jao-page-v4', 'jao-page-v3'];
 // All caches of earlier versions, one of which held the language packs.
 const OLD = [...OLD_PAGES, 'jao-packs-v1', 'jao-packs-v2'];
 const CSS = 'https://css.jao.life/kernel.css';
