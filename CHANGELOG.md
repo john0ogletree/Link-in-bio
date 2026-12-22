@@ -2,6 +2,13 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-22
+
+### 00:22 ET
+
+- Remove the date from the Avengers: Doomsday review on review.jao.life, make the review `date` field optional, and bump the review cache to `review-page-v5`.
+- Update the Updated date on review.jao.life, jao.life and the Updates page to December 22, 2026, update the READMEs, and bump the jao.life page cache to `jao-page-v37`.
+
 ## 2026-12-21
 
 ### 23:58 ET

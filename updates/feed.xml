@@ -5,7 +5,15 @@
     <link>https://jao.life/updates/</link>
     <description>What changed on jao.life and its sites, newest first.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 23:58:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:22:00 -0500</lastBuildDate>
+    <item>
+      <title>December 22, 2026, 00:22 ET</title>
+      <link>https://jao.life/updates/#2026-12-22-0022</link>
+      <guid isPermaLink="true">https://jao.life/updates/#2026-12-22-0022</guid>
+      <pubDate>Tue, 22 Dec 2026 00:22:00 -0500</pubDate>
+      <description>• Remove the date from the Avengers: Doomsday review on review.jao.life, make the review date field optional, and bump the review cache to review-page-v5.
+• Update the Updated date on review.jao.life, jao.life and the Updates page to December 22, 2026, update the READMEs, and bump the jao.life page cache to jao-page-v37.</description>
+    </item>
     <item>
       <title>December 21, 2026, 23:58 ET</title>
       <link>https://jao.life/updates/#2026-12-21-2358</link>
@@ -614,14 +622,6 @@
       <pubDate>Wed, 16 Dec 2026 13:33:00 -0500</pubDate>
       <description>• Keep clear space above the bottom dock at 240 px wide and below, so the banner no longer covers the Privacy policy footer link.
 • Note the clear footer space in the README.</description>
-    </item>
-    <item>
-      <title>December 16, 2026, 11:58 ET</title>
-      <link>https://jao.life/updates/#2026-12-16-1158</link>
-      <guid isPermaLink="true">https://jao.life/updates/#2026-12-16-1158</guid>
-      <pubDate>Wed, 16 Dec 2026 11:58:00 -0500</pubDate>
-      <description>• Cap the page at 1600 px and centre it on wide screens, and note that in the README.
-• Bump the page cache to v7 so open tabs reload with the new layout.</description>
     </item>
   </channel>
 </rss>
