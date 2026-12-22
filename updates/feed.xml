@@ -5,7 +5,15 @@
     <link>https://jao.life/updates/</link>
     <description>What changed on jao.life and its sites, newest first.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 23:45:00 -0500</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 23:58:00 -0500</lastBuildDate>
+    <item>
+      <title>December 21, 2026, 23:58 ET</title>
+      <link>https://jao.life/updates/#2026-12-21-2358</link>
+      <guid isPermaLink="true">https://jao.life/updates/#2026-12-21-2358</guid>
+      <pubDate>Mon, 21 Dec 2026 23:58:00 -0500</pubDate>
+      <description>• Remove the &quot;How I review&quot; box from review.jao.life and delete the unused .page-review .review-note rules from css.jao.life/kernel.css.
+• Bump the review cache to review-page-v4 and update the review README and changelogs.</description>
+    </item>
     <item>
       <title>December 21, 2026, 23:45 ET</title>
       <link>https://jao.life/updates/#2026-12-21-2345</link>
@@ -614,15 +622,6 @@
       <pubDate>Wed, 16 Dec 2026 11:58:00 -0500</pubDate>
       <description>• Cap the page at 1600 px and centre it on wide screens, and note that in the README.
 • Bump the page cache to v7 so open tabs reload with the new layout.</description>
-    </item>
-    <item>
-      <title>December 16, 2026, 07:21 ET</title>
-      <link>https://jao.life/updates/#2026-12-16-0721</link>
-      <guid isPermaLink="true">https://jao.life/updates/#2026-12-16-0721</guid>
-      <pubDate>Wed, 16 Dec 2026 07:21:00 -0500</pubDate>
-      <description>• Remove the picture tool, the frames folder and the 22 framed pictures from the media repo.
-• Update the media index and README to keep only the remaining phone and print pictures, and note that the pictures are static with no rebuild tool.
-• Remove the device picture links and rename the README heading to &quot;Screen sizes&quot;.</description>
     </item>
   </channel>
 </rss>

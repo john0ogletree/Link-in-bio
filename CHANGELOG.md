@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-21
 
+### 23:58 ET
+
+- Remove the "How I review" box from review.jao.life and delete the unused `.page-review .review-note` rules from `css.jao.life/kernel.css`.
+- Bump the review cache to `review-page-v4` and update the review README and changelogs.
+
 ### 23:45 ET
 
 - Add cover image support to review.jao.life: a review can set `cover` to a URL on `media.jao.life`. The card and the top of the review show it in a 16:9 frame.
