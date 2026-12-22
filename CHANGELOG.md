@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-21
 
+### 23:45 ET
+
+- Add cover image support to review.jao.life: a review can set `cover` to a URL on `media.jao.life`. The card and the top of the review show it in a 16:9 frame.
+- Add cover art for Avengers: Doomsday at `media.jao.life/review/covers/avengers-doomsday.jpg`, list it on media.jao.life and keep it in the media offline cache. Bump the media cache to `media-page-v31`.
+- Add `.review-card-cover` and `.review-article-cover` styles to `css.jao.life/kernel.css`. Bump the review cache to `review-page-v3` and update the review repo README and changelogs.
+
 ### 23:25 ET
 
 - Add the first review to review.jao.life: the movie `Avengers: Doomsday`, rated 1.3 / 5, with the summary "How to Dismantle a Legacy in Real Time", section headings, bullet lists and a spoiler note at the top.
