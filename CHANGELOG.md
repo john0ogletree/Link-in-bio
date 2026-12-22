@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-21
 
+### 23:25 ET
+
+- Add the first review to review.jao.life: the movie `Avengers: Doomsday`, rated 1.3 / 5, with the summary "How to Dismantle a Legacy in Real Time", section headings, bullet lists and a spoiler note at the top.
+- Let review ratings have one decimal place, show the review summary under the title, and show section headings and bullet lists in the review body. Add `.review-article-summary`, heading and bullet list styles to `css.jao.life/kernel.css`.
+- Bump the review cache to `review-page-v2` and update the review repo README, css README and changelogs.
+
 ### 15:20 ET
 
 - Add a new `review` repo and the review site at `review.jao.life` for movie, TV, book, game and music reviews. It has a review list with search and category filter chips, a single review page at `review.html?slug=`, an empty state until the first review is added, the shared footer, banner, tip card, theme switch, 404 page, web manifest and offline worker. The reviews live in `reviews.js` in that repo.
