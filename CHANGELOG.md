@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-22
 
+### 01:12 ET
+
+- Move the Updates page and RSS feed into a new `updates` repo at updates.jao.life. The page is at the root of that site and the feed is at updates.jao.life/feed.xml. Remove `updates/` from this repo.
+- Point the Updates card, the RSS link and the footer link on jao.life, the footers and 404 pages of every site, the sitemap and the README at updates.jao.life. Add updates.jao.life to the privacy policy.
+- Add a web manifest, offline worker (`updates-page-v1`), 404 page, README and changelog to the updates repo. Bump the page caches: `jao-page-v38`, `calc-page-v16`, `origin-checker-v34`, `frame-v24`, `media-page-v32`, `midnight-page-v12`, `privacy-page-v28`, `resume-page-v16`, `review-page-v6`, `video-v19`. Update the Updated dates to December 22, 2026.
+
 ### 00:22 ET
 
 - Remove the date from the Avengers: Doomsday review on review.jao.life, make the review `date` field optional, and bump the review cache to `review-page-v5`.
