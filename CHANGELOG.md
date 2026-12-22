@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-22
 
+### 01:30 ET
+
+- Add redirect stubs at `jao.life/updates/` and `jao.life/updates/feed.xml` in this repo, so old bookmarks and RSS readers reach updates.jao.life: the page uses an instant meta refresh to updates.jao.life, and the old feed path serves an RSS XML redirect to `https://updates.jao.life/feed.xml`.
+- Bump the updates cache to `updates-page-v2` and note the redirect paths in the README.
+
 ### 01:12 ET
 
 - Move the Updates page and RSS feed into a new `updates` repo at updates.jao.life. The page is at the root of that site and the feed is at updates.jao.life/feed.xml. Remove `updates/` from this repo.
