@@ -2,12 +2,14 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-23
+
+### 04:35 ET
+
+- Remove the 01:30 ET update block from the Updates page and the RSS feed. Keep the feed at 75 items.
+- Bump the updates cache to `updates-page-v3` and update the Updated date on updates.jao.life to December 23, 2026.
+
 ## 2026-12-22
-
-### 01:30 ET
-
-- Add redirect stubs at `jao.life/updates/` and `jao.life/updates/feed.xml` in this repo, so old bookmarks and RSS readers reach updates.jao.life: the page uses an instant meta refresh to updates.jao.life, and the old feed path serves an RSS XML redirect to `https://updates.jao.life/feed.xml`.
-- Bump the updates cache to `updates-page-v2` and note the redirect paths in the README.
 
 ### 01:12 ET
 
