@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 03:55 ET
+
+- Add a GitHub Actions workflow at `.github/workflows/update-submodules.yml` that moves the thirteen `repos/` submodule pointers to the latest commit on each child repo's `main` branch. It runs every 15 minutes and can be started by hand. Update the README for the workflow.
+
 ### 03:50 ET
 
 - Add the other thirteen repos as git submodules under `repos/`: `banner`, `calc`, `check`, `css`, `frame`, `media`, `midnight`, `privacy`, `resume`, `review`, `Tip`, `updates` and `video`. Update the README for the submodules and the clone and update steps.

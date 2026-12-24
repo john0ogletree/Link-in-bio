@@ -1,0 +1,47 @@
+name: Update submodules
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-submodules
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Move submodule pointers to the latest main
+        run: |
+          set -e
+          git config user.name 'john0ogletree'
+          git config user.email 'jo783750@gmail.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+            git submodule sync --recursive
+            git submodule update --init --recursive --remote
+            if [ -z "$(git status --porcelain)" ]; then
+              echo "All submodules are current."
+              exit 0
+            fi
+            git add -- repos
+            git commit -m 'Update submodule pointers'
+            if git push origin HEAD:main; then
+              echo "Moved the submodule pointers."
+              exit 0
+            fi
+            echo "Push failed. Trying again."
+            sleep 5
+          done
+          echo "Could not move the submodule pointers." >&2
+          exit 1

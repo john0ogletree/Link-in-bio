@@ -36,9 +36,11 @@ git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
 
 If the repo is already cloned, run `git submodule update --init --recursive`.
 
+A workflow in `.github/workflows/update-submodules.yml` moves all thirteen pointers to the latest commit on each submodule's `main` branch. It runs every 15 minutes, so a change on a child repo's `main` branch moves its pointer here with no extra step. You can also start it by hand from the Actions tab with "Run workflow". The workflow commits with the message "Update submodule pointers" and pushes to `main`. If two pushes meet, it fetches, resets and tries again, up to five times.
+
 After you pull this repo, run `git submodule update --init --recursive` if the pointers moved. `git pull --recurse-submodules` does both steps in one command.
 
-To move the pointers to the latest commit on each submodule's `main` branch, run these commands on `main`:
+To move the pointers to the latest commit on each submodule's `main` branch by hand, run these commands on `main`:
 
 ```
 git submodule update --remote
