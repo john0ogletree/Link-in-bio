@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 04:58 ET
+
+- Make the child workflow at `.github/workflows/update-root-submodule.yml` fail when this repo has no `repos/<name>` submodule entry, so a wrong folder name cannot add a new pointer by mistake.
+- Add a daily run at 11:23 UTC (6:23 ET) to `.github/workflows/update-submodules.yml`. If a run fails, the workflow opens an issue titled "Submodule pointer update failed" with a link to the run log, or adds a comment to the open issue if there is one. Update the README for both workflows.
+
 ### 04:10 ET
 
 - Add a workflow at `.github/workflows/update-root-submodule.yml` to each of the thirteen child repos. When `main` changes in a child repo, it moves that repo's `repos/` pointer in this repo right away. It uses the deploy key "Submodule pointer updates" in this repo; the private key is the `ROOT_DEPLOY_KEY` secret in each child repo.
