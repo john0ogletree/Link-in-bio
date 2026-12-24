@@ -28,6 +28,10 @@ This repo has no git submodules. The other thirteen repos are separate repos, ea
 - [john0ogletree/updates](https://github.com/john0ogletree/updates) — the updates log at updates.jao.life.
 - [john0ogletree/video](https://github.com/john0ogletree/video) — the vanilla video player utility at video.jao.life.
 
+## Updates sync
+
+`updates.jao.life` builds its page and RSS feed from the repo `CHANGELOG.md` files. This repo and each child repo with a changelog have `.github/workflows/signal-updates.yml`. When `CHANGELOG.md` changes on `main`, that workflow sends a repository dispatch event named `changelog-updated` to `john0ogletree/updates`. Add a secret named `UPDATES_DISPATCH_TOKEN` to each of those repos: a GitHub token with write access to `john0ogletree/updates`. Without that secret, the workflow prints a warning, and the `updates` repo sync still runs every 15 minutes. The ten child repos with a changelog are banner, calc, check, css, frame, midnight, privacy, resume, review and video. `media` and `Tip` have no changelog.
+
 ## Screen sizes
 
 The page is a single centered column up to 600 px wide, like a link-in-bio page. It starts with a profile header: a round avatar, the name and the bio. Below it are the featured Resume button, a pill-shaped search box, the stacked link buttons and the privacy link. The page fills the screen at every width, and its text, spacing and padding scale in a straight line with the screen width.

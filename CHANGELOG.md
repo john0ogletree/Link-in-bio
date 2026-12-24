@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 06:46 ET
+
+- Make `updates.jao.life` build itself from the repo changelogs. A workflow in the `updates` repo, `.github/workflows/sync-updates.yml`, reads each source `CHANGELOG.md` every 15 minutes and on a repository dispatch, adds new time blocks to the page, rebuilds `feed.xml` with the newest 75 blocks, updates the footer date and bumps the `updates-page-v21` cache when something changes.
+- Add `.github/workflows/signal-updates.yml` to this repo and to the ten child repos with a changelog: banner, calc, check, css, frame, midnight, privacy, resume, review and video. A change to `CHANGELOG.md` on `main` sends a repository dispatch named `changelog-updated` to the `updates` repo. The instant signal needs the `UPDATES_DISPATCH_TOKEN` secret in each repo; without it the workflow prints a warning and the 15-minute sync still runs. Update the README.
+
 ### 05:42 ET
 
 - Remove every submodule link from this repo: delete the thirteen `repos/` entries, the `.gitmodules` file and the workflow at `.github/workflows/update-submodules.yml`. The thirteen child repos stay as separate repos, with no pointer in this repo. Update the README for the separate repos.
