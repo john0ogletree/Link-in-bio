@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-23
 
+### 21:40 ET
+
+- Add text size buttons, reading time, a reading progress bar, previous and next review links, related reviews, a spoiler fold, sort chips, a 4 stars and up filter, a `/` search key chip, a Clear search button, reviews-by-year and month headings, Copy review and Share image buttons, card Share buttons, a listening outline, the Best of page at `best.html`, the RSS feed at `feed.xml`, optional part scores, Review structured data and print styles to `review.jao.life`.
+- Add the matching `.page-review` styles to `css.jao.life/kernel.css` and bump the review cache to `review-page-v13`.
+
 ### 21:25 ET
 
 - Add a Listen to review button in the review title row on `review.jao.life`, beside the Share this review button. It reads the review aloud with the browser's built-in speech voice, with no network request from the site, and hides on a browser with no speech. Bump the review cache to `review-page-v12`.
