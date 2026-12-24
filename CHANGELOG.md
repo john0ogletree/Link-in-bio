@@ -4,6 +4,14 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 09:05 ET
+
+- Rename the Frame tool to Storyline at `storyline.jao.life` and the repo `john0ogletree/frame` to `john0ogletree/storyline`. Update its title, text, file name (`storyline.js`), local storage keys, cache name (`storyline-v1`) and README. The old `frame.jao.life` links stop working.
+- Update the Storyline card on jao.life with the new link and favicon, update `sitemap.xml`, and bump the page cache to `jao-page-v39`. Update the README.
+- Move the icons, share card and screenshots from `media.jao.life/frame/` to `media.jao.life/storyline/` in the `media` repo, update its index and README, and bump its cache to `media-page-v34`.
+- Rename the shared stylesheet hooks in `css.jao.life/kernel.css` from `.page-frame` to `.page-storyline` and `.motion-off-frame` to `.motion-off-storyline`, and update the css README.
+- Change the `updates` repo sync source from `frame` to `storyline` and update its README.
+
 ### 08:56 ET
 
 - Add a changelog check to `.github/workflows/signal-updates.yml` in this repo and in the ten child repos with a changelog: banner, calc, check, css, frame, midnight, privacy, resume, review and video. The workflow now runs on every push to `main`. If a push changes a site file (any file except `.github/`, `README.md` and `CHANGELOG.md`), the check fails unless `CHANGELOG.md` also gets a new `### HH:MM ET` block. It sends the dispatch only when `CHANGELOG.md` changed. On a first push or a force push, it prints a warning and skips the check.

@@ -18,7 +18,7 @@ This repo has no git submodules. The other thirteen repos are separate repos, ea
 - [john0ogletree/calc](https://github.com/john0ogletree/calc) — the private calculator at calc.jao.life.
 - [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at check.jao.life.
 - [john0ogletree/css](https://github.com/john0ogletree/css) — the shared stylesheet at css.jao.life.
-- [john0ogletree/frame](https://github.com/john0ogletree/frame) — the Frame text update tool at frame.jao.life.
+- [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — the Storyline text update tool at storyline.jao.life.
 - [john0ogletree/media](https://github.com/john0ogletree/media) — the pictures at media.jao.life.
 - [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — the daily countdown at midnight.jao.life.
 - [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at privacy.jao.life.
@@ -32,7 +32,7 @@ This repo has no git submodules. The other thirteen repos are separate repos, ea
 
 `updates.jao.life` builds its page and RSS feed from the repo `CHANGELOG.md` files. This repo and each child repo with a changelog have `.github/workflows/signal-updates.yml`. It runs on every push to `main`. When `CHANGELOG.md` changes, that workflow sends a repository dispatch event named `changelog-updated` to `john0ogletree/updates`. Add a secret named `UPDATES_DISPATCH_TOKEN` to each of those repos: a GitHub token with write access to `john0ogletree/updates`. Without that secret, the workflow prints a warning, and the `updates` repo sync still runs every 15 minutes.
 
-The same workflow checks each push to `main`. If the push changes a site file, the check fails unless `CHANGELOG.md` also gets a new time block (`### HH:MM ET`). Site files are every changed file except `.github/`, `README.md` and `CHANGELOG.md`. On a first push or a force push, the workflow prints a warning and skips the check. A failed check stops the dispatch, so add the changelog entry and push again. The ten child repos with a changelog are banner, calc, check, css, frame, midnight, privacy, resume, review and video. `media` and `Tip` have no changelog.
+The same workflow checks each push to `main`. If the push changes a site file, the check fails unless `CHANGELOG.md` also gets a new time block (`### HH:MM ET`). Site files are every changed file except `.github/`, `README.md` and `CHANGELOG.md`. On a first push or a force push, the workflow prints a warning and skips the check. A failed check stops the dispatch, so add the changelog entry and push again. The ten child repos with a changelog are banner, calc, check, css, midnight, privacy, resume, review, storyline and video. `media` and `Tip` have no changelog.
 
 ## Screen sizes
 
