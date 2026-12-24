@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 04:10 ET
+
+- Add a workflow at `.github/workflows/update-root-submodule.yml` to each of the thirteen child repos. When `main` changes in a child repo, it moves that repo's `repos/` pointer in this repo right away. It uses the deploy key "Submodule pointer updates" in this repo; the private key is the `ROOT_DEPLOY_KEY` secret in each child repo.
+- Remove the 15-minute schedule from `.github/workflows/update-submodules.yml`, so it now runs only on a manual run. Update the README for both workflows.
+
 ### 03:55 ET
 
 - Add a GitHub Actions workflow at `.github/workflows/update-submodules.yml` that moves the thirteen `repos/` submodule pointers to the latest commit on each child repo's `main` branch. It runs every 15 minutes and can be started by hand. Update the README for the workflow.
