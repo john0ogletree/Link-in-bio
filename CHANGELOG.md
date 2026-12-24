@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 10:03 ET
+
+- Load the Storyline shared stylesheet as `css.jao.life/kernel.css?v=2` and bump the Storyline cache to `storyline-v3`, so browsers show the new studio look at once instead of a cached copy. Update the Storyline README.
+
 ### 09:29 ET
 
 - Give `storyline.jao.life` a new studio look: soft gradient backdrop, rounded cards, pill controls, restyled fields, platform icons, swatches and download buttons, and a preview that stays in view on wide screens. Update the shared `.page-storyline` styles and colour tokens in `css.jao.life/kernel.css`, the Storyline meta theme colours, and bump the Storyline cache to `storyline-v2`. Update the Storyline and css READMEs.
