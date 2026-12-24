@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-23
 
+### 20:40 ET
+
+- Add a Share this review button at the end of each review article on `review.jao.life`. It shares the review link and title, with a copy fallback.
+- Add `.review-article-share` styles under `.page-review` in `css.jao.life/kernel.css` and bump the review cache to `review-page-v9`.
+
 ### 20:00 ET
 
 - Add cover art for the Frasier review at `media.jao.life/review/covers/frasier.jpg` (1200 × 675), from a cast photo of the show. List it on media.jao.life and keep it in the media offline cache. Bump the media cache to `media-page-v33` and update the media Updated date to December 23, 2026.
