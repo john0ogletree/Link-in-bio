@@ -3,7 +3,7 @@ name: Update submodules
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 11 * * *'
+    - cron: '*/5 * * * *'
 
 permissions:
   contents: write
