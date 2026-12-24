@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 05:32 ET
+
+- Add a Picture control to `frame.jao.life`: add an image with your post, up to 20 MB. The picture shows whole in a rounded box above the words inside the 4:5 safe zone, and the words shrink to fit below it. The picture stays on the device and is not saved in the draft, My look or the shelf. Update the Updated date on `frame.jao.life` to December 24, 2026 and bump its page cache to `frame-v27`.
+
 ### 05:06 ET
 
 - Move pointer updates to one workflow in this repo, `.github/workflows/update-submodules.yml`. It now runs every five minutes, and can still be started by hand. It uses only the built-in token of this repo.
