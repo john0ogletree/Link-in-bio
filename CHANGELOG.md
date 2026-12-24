@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 09:29 ET
+
+- Give `storyline.jao.life` a new studio look: soft gradient backdrop, rounded cards, pill controls, restyled fields, platform icons, swatches and download buttons, and a preview that stays in view on wide screens. Update the shared `.page-storyline` styles and colour tokens in `css.jao.life/kernel.css`, the Storyline meta theme colours, and bump the Storyline cache to `storyline-v2`. Update the Storyline and css READMEs.
+
 ### 09:05 ET
 
 - Rename the Frame tool to Storyline at `storyline.jao.life` and the repo `john0ogletree/frame` to `john0ogletree/storyline`. Update its title, text, file name (`storyline.js`), local storage keys, cache name (`storyline-v1`) and README. The old `frame.jao.life` links stop working.
