@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 18:05 ET
+
+- Make the `storyline.jao.life` preview panel on wide screens only as wide as the stage and its padding, centered in its column, so it no longer leaves empty dark space around the stage. Update the shared `.page-storyline` styles in `css.jao.life/kernel.css`, load the shared stylesheet as `kernel.css?v=6` and bump the Storyline cache to `storyline-v7`. Update the Storyline and css READMEs.
+
 ### 16:45 ET
 
 - Make the `storyline.jao.life` layout more compact: a smaller masthead and title, studio bar, starter cards, editor, preview, downloads and shelf, with tighter gaps and padding. Update the shared `.page-storyline` styles in `css.jao.life/kernel.css`, load the shared stylesheet as `kernel.css?v=5` and bump the Storyline cache to `storyline-v6`. Update the Storyline and css READMEs.
