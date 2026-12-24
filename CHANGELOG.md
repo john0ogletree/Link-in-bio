@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-23
 
+### 22:25 ET
+
+- Add part scores to the Frasier and Avengers: Doomsday reviews on `review.jao.life`, so the Score by part table shows on both review pages. Bump the review cache to `review-page-v15`.
+
 ### 21:45 ET
 
 - Fix the kind headings on the Best of page on `review.jao.life` and bump the review cache to `review-page-v14`.
