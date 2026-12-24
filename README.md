@@ -12,21 +12,40 @@ The page has a search box that filters the cards as you type. On a device with a
 
 ## Repositories
 
-The other thirteen repos are separate. They are not submodules of this repo.
+This repo links to the other thirteen repos as git submodules under `repos/`. Each one keeps its own history and sits in its own folder. The `.gitmodules` file lists each repo and its folder.
 
-- `banner` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
-- `calc` — [john0ogletree/calc](https://github.com/john0ogletree/calc), the private calculator at calc.jao.life.
-- `check` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
-- `css` — [john0ogletree/css](https://github.com/john0ogletree/css), the shared stylesheet at css.jao.life.
-- `frame` — [john0ogletree/frame](https://github.com/john0ogletree/frame), the Frame text update tool at frame.jao.life.
-- `media` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
-- `midnight` — [john0ogletree/midnight](https://github.com/john0ogletree/midnight), the daily countdown at midnight.jao.life.
-- `privacy` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
-- `resume` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
-- `review` — [john0ogletree/review](https://github.com/john0ogletree/review), the movie, TV, book, game and music reviews at review.jao.life.
-- `Tip` — [john0ogletree/Tip](https://github.com/john0ogletree/Tip), the tip dialog at tip.jao.life.
-- `updates` — [john0ogletree/updates](https://github.com/john0ogletree/updates), the updates log at updates.jao.life.
-- `video` — [john0ogletree/video](https://github.com/john0ogletree/video), the vanilla video player utility at video.jao.life.
+- `repos/banner/` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
+- `repos/calc/` — [john0ogletree/calc](https://github.com/john0ogletree/calc), the private calculator at calc.jao.life.
+- `repos/check/` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
+- `repos/css/` — [john0ogletree/css](https://github.com/john0ogletree/css), the shared stylesheet at css.jao.life.
+- `repos/frame/` — [john0ogletree/frame](https://github.com/john0ogletree/frame), the Frame text update tool at frame.jao.life.
+- `repos/media/` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
+- `repos/midnight/` — [john0ogletree/midnight](https://github.com/john0ogletree/midnight), the daily countdown at midnight.jao.life.
+- `repos/privacy/` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
+- `repos/resume/` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
+- `repos/review/` — [john0ogletree/review](https://github.com/john0ogletree/review), the movie, TV, book, game and music reviews at review.jao.life.
+- `repos/Tip/` — [john0ogletree/Tip](https://github.com/john0ogletree/Tip), the tip dialog at tip.jao.life.
+- `repos/updates/` — [john0ogletree/updates](https://github.com/john0ogletree/updates), the updates log at updates.jao.life.
+- `repos/video/` — [john0ogletree/video](https://github.com/john0ogletree/video), the vanilla video player utility at video.jao.life.
+
+To get the folders with their files, clone with submodules:
+
+```
+git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
+```
+
+If the repo is already cloned, run `git submodule update --init --recursive`.
+
+After you pull this repo, run `git submodule update --init --recursive` if the pointers moved. `git pull --recurse-submodules` does both steps in one command.
+
+To move the pointers to the latest commit on each submodule's `main` branch, run these commands on `main`:
+
+```
+git submodule update --remote
+git add repos
+git commit -m "Update submodule pointers"
+git push
+```
 
 ## Screen sizes
 

@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 03:50 ET
+
+- Add the other thirteen repos as git submodules under `repos/`: `banner`, `calc`, `check`, `css`, `frame`, `media`, `midnight`, `privacy`, `resume`, `review`, `Tip`, `updates` and `video`. Update the README for the submodules and the clone and update steps.
+
 ### 00:48 ET
 
 - Remove the optional `date` field from `review.jao.life`: no date on cards or review pages, no month headings, no reviews-by-year line, no `datePublished` in the Review data and no date sorting. The default sort is now Title A–Z, then Highest rated and Lowest rated. Bump the review cache to `review-page-v18`.
