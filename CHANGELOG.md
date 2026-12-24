@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 10:58 ET
+
+- Give `storyline.jao.life` a clearly new look: an ink masthead with a large serif title, studio bar and intro, a warm paper backdrop, an ink preview panel, cream editor and shelf cards, serif headings and field labels, round platform buttons, pill controls and a lime main download button. Update the shared `.page-storyline` styles and colour tokens in `css.jao.life/kernel.css`, the Storyline markup, manifest and meta theme colours, load the shared stylesheet as `kernel.css?v=3` and bump the Storyline cache to `storyline-v4`. Update the Storyline and css READMEs.
+
 ### 10:03 ET
 
 - Load the Storyline shared stylesheet as `css.jao.life/kernel.css?v=2` and bump the Storyline cache to `storyline-v3`, so browsers show the new studio look at once instead of a cached copy. Update the Storyline README.
