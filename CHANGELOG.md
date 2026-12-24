@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 00:48 ET
+
+- Remove the optional `date` field from `review.jao.life`: no date on cards or review pages, no month headings, no reviews-by-year line, no `datePublished` in the Review data and no date sorting. The default sort is now Title A–Z, then Highest rated and Lowest rated. Bump the review cache to `review-page-v18`.
+
 ### 00:42 ET
 
 - Fix the share, copy and image links on the review pages of `review.jao.life`, so each link has one slash, as in `https://review.jao.life/r/frasier-1993-2004/`. Bump the review cache to `review-page-v17`.
