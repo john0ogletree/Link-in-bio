@@ -12,42 +12,21 @@ The page has a search box that filters the cards as you type. On a device with a
 
 ## Repositories
 
-This repo links to the other thirteen repos as git submodules under `repos/`. Each one keeps its own history and sits in its own folder. The `.gitmodules` file lists each repo and its folder.
+This repo has no git submodules. The other thirteen repos are separate repos, each with its own history and no pointer in this repo.
 
-- `repos/banner/` — [john0ogletree/banner](https://github.com/john0ogletree/banner), the deadline notice strip.
-- `repos/calc/` — [john0ogletree/calc](https://github.com/john0ogletree/calc), the private calculator at calc.jao.life.
-- `repos/check/` — [john0ogletree/check](https://github.com/john0ogletree/check), the Origin Checker at check.jao.life.
-- `repos/css/` — [john0ogletree/css](https://github.com/john0ogletree/css), the shared stylesheet at css.jao.life.
-- `repos/frame/` — [john0ogletree/frame](https://github.com/john0ogletree/frame), the Frame text update tool at frame.jao.life.
-- `repos/media/` — [john0ogletree/media](https://github.com/john0ogletree/media), the pictures at media.jao.life.
-- `repos/midnight/` — [john0ogletree/midnight](https://github.com/john0ogletree/midnight), the daily countdown at midnight.jao.life.
-- `repos/privacy/` — [john0ogletree/privacy](https://github.com/john0ogletree/privacy), the privacy policy at privacy.jao.life.
-- `repos/resume/` — [john0ogletree/resume](https://github.com/john0ogletree/resume), the resume at resume.jao.life.
-- `repos/review/` — [john0ogletree/review](https://github.com/john0ogletree/review), the movie, TV, book, game and music reviews at review.jao.life.
-- `repos/Tip/` — [john0ogletree/Tip](https://github.com/john0ogletree/Tip), the tip dialog at tip.jao.life.
-- `repos/updates/` — [john0ogletree/updates](https://github.com/john0ogletree/updates), the updates log at updates.jao.life.
-- `repos/video/` — [john0ogletree/video](https://github.com/john0ogletree/video), the vanilla video player utility at video.jao.life.
-
-To get the folders with their files, clone with submodules:
-
-```
-git clone --recurse-submodules https://github.com/john0ogletree/Link-in-bio.git
-```
-
-If the repo is already cloned, run `git submodule update --init --recursive`.
-
-One workflow in this repo, at `.github/workflows/update-submodules.yml`, moves all thirteen pointers to the latest commit on each submodule's `main` branch. It runs every five minutes, and you can start it by hand from the Actions tab with "Run workflow". It uses only the built-in `GITHUB_TOKEN` of this repo, so no child repo needs a workflow, a deploy key or a secret. It commits with the message "Update submodule pointers" and pushes to `main`. When the push meets another push, it fetches, resets and tries again, up to five times. A child repo change shows in this repo at the next run, so usually within five minutes. If a run fails, the workflow opens an issue in this repo titled "Submodule pointer update failed" with a link to the run log. If that issue is already open, it adds a comment to the issue instead of opening a new one.
-
-After you pull this repo, run `git submodule update --init --recursive` if the pointers moved. `git pull --recurse-submodules` does both steps in one command.
-
-To move the pointers to the latest commit on each submodule's `main` branch by hand, run these commands on `main`:
-
-```
-git submodule update --remote
-git add repos
-git commit -m "Update submodule pointers"
-git push
-```
+- [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at banner.jao.life.
+- [john0ogletree/calc](https://github.com/john0ogletree/calc) — the private calculator at calc.jao.life.
+- [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at check.jao.life.
+- [john0ogletree/css](https://github.com/john0ogletree/css) — the shared stylesheet at css.jao.life.
+- [john0ogletree/frame](https://github.com/john0ogletree/frame) — the Frame text update tool at frame.jao.life.
+- [john0ogletree/media](https://github.com/john0ogletree/media) — the pictures at media.jao.life.
+- [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — the daily countdown at midnight.jao.life.
+- [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at privacy.jao.life.
+- [john0ogletree/resume](https://github.com/john0ogletree/resume) — the resume at resume.jao.life.
+- [john0ogletree/review](https://github.com/john0ogletree/review) — the movie, TV, book, game and music reviews at review.jao.life.
+- [john0ogletree/Tip](https://github.com/john0ogletree/Tip) — the tip dialog at tip.jao.life.
+- [john0ogletree/updates](https://github.com/john0ogletree/updates) — the updates log at updates.jao.life.
+- [john0ogletree/video](https://github.com/john0ogletree/video) — the vanilla video player utility at video.jao.life.
 
 ## Screen sizes
 
