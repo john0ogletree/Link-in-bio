@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 18:20 ET
+
+- Move the shared helper script to `js.jao.life` and load it as `https://js.jao.life/site.js?v=1`. Allow `https://js.jao.life` in the content security policy, keep the same address in `sw.js`, bump the cache to `jao-page-v40` and update the README.
+
 ### 18:05 ET
 
 - Make the `storyline.jao.life` preview panel on wide screens only as wide as the stage and its padding, centered in its column, so it no longer leaves empty dark space around the stage. Update the shared `.page-storyline` styles in `css.jao.life/kernel.css`, load the shared stylesheet as `kernel.css?v=6` and bump the Storyline cache to `storyline-v7`. Update the Storyline and css READMEs.
