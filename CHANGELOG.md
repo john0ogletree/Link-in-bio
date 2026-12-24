@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-23
 
+### 21:45 ET
+
+- Fix the kind headings on the Best of page on `review.jao.life` and bump the review cache to `review-page-v14`.
+
 ### 21:40 ET
 
 - Add text size buttons, reading time, a reading progress bar, previous and next review links, related reviews, a spoiler fold, sort chips, a 4 stars and up filter, a `/` search key chip, a Clear search button, reviews-by-year and month headings, Copy review and Share image buttons, card Share buttons, a listening outline, the Best of page at `best.html`, the RSS feed at `feed.xml`, optional part scores, Review structured data and print styles to `review.jao.life`.
