@@ -4,6 +4,11 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-23
 
+### 21:15 ET
+
+- Move the Share this review button to the top of each review article on `review.jao.life`, above the title.
+- Move the `.review-article-share` row in `css.jao.life/kernel.css` to match and bump the review cache to `review-page-v10`.
+
 ### 20:40 ET
 
 - Add a Share this review button at the end of each review article on `review.jao.life`. It shares the review link and title, with a copy fallback.
