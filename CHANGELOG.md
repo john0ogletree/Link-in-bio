@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 20:43 ET
+
+- Change the Storyline card text to say 3:4 safe zone and bump the page cache to `jao-page-v42`, to match the Storyline 3:4 feed post.
+
 ### 20:24 ET
 
 - Change `storyline.jao.life` from a 4:5 feed post to a 4:3 feed post, update the Storyline card text to say 4:3 safe zone, and bump the page cache to `jao-page-v41`.
