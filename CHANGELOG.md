@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-24
 
+### 20:24 ET
+
+- Change `storyline.jao.life` from a 4:5 feed post to a 4:3 feed post, update the Storyline card text to say 4:3 safe zone, and bump the page cache to `jao-page-v41`.
+
 ### 18:20 ET
 
 - Move the shared helper script to `js.jao.life` and load it as `https://js.jao.life/site.js?v=1`. Allow `https://js.jao.life` in the content security policy, keep the same address in `sw.js`, bump the cache to `jao-page-v40` and update the README.
