@@ -67,22 +67,6 @@
       <button type="button" class="site-btn" data-copy="101508141507120520180505@proton.me" data-copied-label="Email copied"><span class="action-label">Copy email</span></button>
     </div>
 
-    <!-- Search Bar -->
-    <div class="search-container position-relative flex items-center w-full mb-calc-10px-0-4vw">
-      <svg class="search-icon position-absolute left-calc-13px-0-4vw w-calc-16px-0-2vw h-calc-16px-0-2vw text-text-secondary pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-      <input type="text" id="linkSearch" class="search-input webkit-appearance-none appearance-none w-full min-h-max-44px-calc-38px-0-75vw p-0-calc-42px-0-5vw-0-calc-38px-0-85-25fb border-1 rounded-pill bg-surface-2 text-text-primary font-inherit text-max-12px-calc-12px-0-2vw leading-1-2 outline-none transition-background-color-0-15s-ease-border-8df9 placeholder-color-text-secondary placeholder-opacity-1 focus-bg-surface-hover focus-border-color-accent focus-shadow-0-0-0-3px-var-accent-ring motion-reduce:transition-none-2" placeholder="Search links..." aria-label="Search links" aria-keyshortcuts="/" autocomplete="off">
-      <button type="button" id="clearSearch" class="clear-btn position-absolute right-calc-7px-0-25vw hidden items-center justify-center w-32px h-32px p-close border-0 rounded-50pct bg-clear text-text-secondary cursor-pointer transition-color-0-15s-ease-background-color-13d8 visible-display-flex hover-bg-accent-ring hover-color-text-primary focus-visible-outline-3 focus-visible-outline-offset-1 motion-reduce:transition-none-2" aria-label="Clear search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-15px h-15px">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-      <kbd id="searchHint" class="search-hint position-absolute right-calc-7px-0-25vw hidden flex items-center justify-center w-32px h-32px border-1 rounded-calc-8px-0-22vw bg-surface text-text-secondary text-max-12px-calc-12px-0-2vw leading-1 pointer-events-none" aria-hidden="true">/</kbd>
-    </div>
-
     <!-- Filter chips -->
     <div class="filter-row" role="group" aria-label="Filter links">
       <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
@@ -271,56 +255,40 @@
           <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">What changed on jao.life, newest first</span>
         </span>
       </a>
+      <a class="link-card flex items-center gap-calc-8px-0-45vw w-full p-calc-9px-0-35vw-calc-10px-0-45vw border-1 rounded-calc-13px-0-35vw bg-surface-2 text-text-primary text-left underline-none shadow-card-shadow transition-background-color-0-16s-ease-border-9a87 hover-bg-surface-hover-2 hover-border-color-border-hover hover-shadow-card-shadow-hover hover-transform-translatey-1px active-transform-translatey-0-2 focus-visible-outline-3 focus-visible-outline-offset-3 motion-reduce:transition-none-2 motion-reduce:hover-transform-none" href="https://search.jao.life/" target="_blank" rel="noopener noreferrer" data-group="projects">
+        <div class="link-favicon flex items-center justify-center flex-none w-min-46px-calc-32px-0-85vw h-min-46px-calc-32px-0-85vw border-1px-solid-var-favicon-border rounded-calc-8px-0-22vw bg-favicon-bg overflow-hidden" aria-hidden="true"><img src="https://media.jao.life/jao/favicon.svg" width="24" height="24" alt="" class="w-full h-100pct-3"></div>
+        <span class="bio-link-body flex flex-col gap-3px flex-1 min-w-0">
+          <span class="bio-link-head flex flex-wrap items-center gap-4px-8px min-w-0">
+            <span class="bio-link-title text-max-14px-calc-12-8px-0-22vw weight-650-9 tracking-0-01em leading-2 text-text-primary">Search</span>
+            <span class="badge" title="Android 12 · Snow Cone"><span class="font-bold">Android 12</span>Snow Cone</span>
+          </span>
+          <span class="link-subtext text-max-12px-calc-11-3px-0-18vw weight-400 leading-1-4 text-text-secondary wrap-1">Search my sites: pages, reviews, updates &amp; links</span>
+        </span>
+      </a>
     </div>
 
     <p class="no-results hidden p-calc-16px-0-8vw border-1px-dashed-var-border rounded-calc-13px-0-35vw text-text-secondary text-max-12px-calc-12px-0-15vw text-center" id="noResults">No matching links found.</p>
 
     <footer class="site-foot">
       <p>About this site: my links, projects and socials on one page. No cookies, no accounts, no tracking. Your theme choice is saved in this browser only.</p>
-      <p>Updated December 22, 2026.</p>
-      <nav class="foot-links" aria-label="Site links"><a href="https://updates.jao.life/">Updates</a> <a href="https://privacy.jao.life/">Privacy policy</a></nav>
+      <p>Updated December 26, 2026.</p>
+      <nav class="foot-links" aria-label="Site links"><a href="https://search.jao.life/">Search</a> <a href="https://updates.jao.life/">Updates</a> <a href="https://privacy.jao.life/">Privacy policy</a></nav>
     </footer>
   </main>
 
   <script>
     (function () {
-      const searchInput = document.getElementById('linkSearch');
-      const clearBtn = document.getElementById('clearSearch');
-      const hint = document.getElementById('searchHint');
-      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const cards = document.querySelectorAll('.link-card');
       const noResults = document.getElementById('noResults');
       const chips = document.querySelectorAll('.filter-chip');
       let activeFilter = 'all';
-      hint.classList.toggle('hidden', !finePointer);
-
-      // A typed word can carry an ending ("replaces", "projects"). A word that
-      // starts the other one still counts, as long as it is the same word with
-      // an ending on it: "replaces" answers "replace", but "conversation"
-      // stays apart from "conversational".
-      function matchesText(haystack, form) {
-        if (haystack.includes(form)) return true;
-        if (form.length < 5) return false;
-        return haystack.split(/[^\p{L}\p{N}]+/u).some((word) => (
-          word.length >= 5
-          && (word.startsWith(form) || form.startsWith(word))
-          && Math.abs(word.length - form.length) <= 1
-        ));
-      }
 
       function filterLinks() {
-        const query = searchInput.value.trim().toLowerCase();
         let visibleCount = 0;
 
-        clearBtn.classList.toggle('visible', query.length > 0);
-        hint.classList.toggle('hidden', !(finePointer && query.length === 0));
-
         cards.forEach((card) => {
-          const text = card.textContent.toLowerCase();
-          const href = (card.getAttribute('href') || card.getAttribute('data-href') || '').toLowerCase();
           const group = card.getAttribute('data-group') || '';
-          const inGroup = activeFilter === 'all' || group === activeFilter;
-          const isMatch = inGroup && (matchesText(text, query) || href.includes(query));
+          const isMatch = activeFilter === 'all' || group === activeFilter;
 
           card.style.display = isMatch ? 'flex' : 'none';
           if (isMatch) visibleCount++;
@@ -329,30 +297,12 @@
         noResults.style.display = visibleCount === 0 ? 'block' : 'none';
       }
 
-      searchInput.addEventListener('input', filterLinks);
-
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
           activeFilter = chip.getAttribute('data-filter') || 'all';
           chips.forEach((other) => other.setAttribute('aria-pressed', other === chip ? 'true' : 'false'));
           filterLinks();
         });
-      });
-
-      clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        filterLinks();
-        searchInput.focus();
-      });
-
-      // The "/" key jumps to the search box, like on many other sites. It does
-      // nothing while the visitor types in a field or holds a modifier key.
-      document.addEventListener('keydown', (event) => {
-        if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
-        const target = event.target;
-        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
-        event.preventDefault();
-        searchInput.focus();
       });
 
     })();
