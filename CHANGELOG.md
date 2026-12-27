@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-27
 
+### 09:12 ET
+
+- Add a work in progress notice under the profile header and a line in the footer of jao.life. The notice uses the `.site-wip` rule in `kernel.css`. Bump the page cache to `jao-page-v49` and update the README.
+
+## 2026-12-27
+
 ### 16:05 ET
 
 - Add the search repo and site `search.jao.life` back. Add the Search card and the Search footer link, bring back the `.search-*` class mention in the README and the search repo to the repo list, update the repo counts to sixteen other repos and seventeen in the updates sync, bump the page cache to `jao-page-v48` and update the README.
