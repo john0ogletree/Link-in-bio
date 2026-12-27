@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-27
 
+### 15:20 ET
+
+- Add the new `map` repo to the README repo list: a simple map at `map.jao.life`. Update the repo counts to fifteen other repos and sixteen in the updates sync.
+
 ### 15:00 ET
 
 - Remove the `.search-*` class mention from the README, since the search site is deleted and its styles are gone from `kernel.css`.

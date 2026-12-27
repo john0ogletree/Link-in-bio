@@ -12,13 +12,14 @@ The page follows the light or dark setting of the device, and a service worker k
 
 ## Repositories
 
-This repo has no git submodules. The other fourteen repos are separate repos, each with its own history and no pointer in this repo.
+This repo has no git submodules. The other fifteen repos are separate repos, each with its own history and no pointer in this repo.
 
 - [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at banner.jao.life.
 - [john0ogletree/calc](https://github.com/john0ogletree/calc) — the private calculator at calc.jao.life.
 - [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at check.jao.life.
 - [john0ogletree/css](https://github.com/john0ogletree/css) — the shared stylesheet at css.jao.life.
 - [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at js.jao.life.
+- [john0ogletree/map](https://github.com/john0ogletree/map) — a simple map at map.jao.life.
 - [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — the Storyline text update tool at storyline.jao.life.
 - [john0ogletree/media](https://github.com/john0ogletree/media) — the pictures at media.jao.life.
 - [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — the daily countdown at midnight.jao.life.
@@ -31,7 +32,7 @@ This repo has no git submodules. The other fourteen repos are separate repos, ea
 
 ## Updates sync
 
-`updates.jao.life` builds its page and RSS feed from the commit history of all fifteen repos. Each commit is one entry, newest first, and bot and merge commits are hidden. The `updates` repo runs the sync every 15 minutes, so a new commit shows on the next run. No other repo has a workflow or a secret for it.
+`updates.jao.life` builds its page and RSS feed from the commit history of all sixteen repos. Each commit is one entry, newest first, and bot and merge commits are hidden. The `updates` repo runs the sync every 15 minutes, so a new commit shows on the next run. No other repo has a workflow or a secret for it.
 
 ## Screen sizes
 
