@@ -2,6 +2,12 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-27
+
+### 14:30 ET
+
+- Delete the search repository and site `search.jao.life`. Remove the Search card and the Search footer link, update the Updated date to December 27, 2026, bump the page cache to `jao-page-v46` and update the README.
+
 ## 2026-12-26
 
 ### 19:40 ET
