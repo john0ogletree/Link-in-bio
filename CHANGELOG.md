@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-26
 
+### 19:40 ET
+
+- Change the Search card text to say it searches the MCU film lineup, bump the page cache to `jao-page-v45` and update the README.
+
 ### 18:25 ET
 
 - Move search to its own site and repo at `search.jao.life`. Remove the search box, its clear button, `/` chip and script from the link page, keep the filter chips, add a Search link card and footer link, update the Updated date to December 26, 2026, bump the page cache to `jao-page-v44` and update the README.
