@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-27
 
+### 15:50 ET
+
+- Add a Map card and a Map footer link that open `map.jao.life`, a simple map. Bump the page cache to `jao-page-v47` and update the README.
+
+## 2026-12-27
+
 ### 15:20 ET
 
 - Add the new `map` repo to the README repo list: a simple map at `map.jao.life`. Update the repo counts to fifteen other repos and sixteen in the updates sync.
