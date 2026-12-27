@@ -4,6 +4,12 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-27
 
+### 15:00 ET
+
+- Remove the `.search-*` class mention from the README, since the search site is deleted and its styles are gone from `kernel.css`.
+
+## 2026-12-27
+
 ### 14:30 ET
 
 - Delete the search repository and site `search.jao.life`. Remove the Search card and the Search footer link, update the Updated date to December 27, 2026, bump the page cache to `jao-page-v46` and update the README.
