@@ -51,18 +51,25 @@ This folder is the phone version you asked for.
 - `dns-records.md` — the DNS, router, and PTR records you need for internet mail.
 - `.gitignore` — keeps mail and logs out of git.
 
-## Step 1: Put this folder on the phone
+## Step 1: Get the folder on the phone
 
-Copy the `phone` folder to the phone, for example to `~/phone` in Termux.
-You can copy it over USB, download it to the phone's Download folder, or clone a git repo that holds it.
-If it is in the Download folder, run `termux-setup-storage` in Termux first, then use `~/storage/downloads/phone`.
+The easy way is to clone it with git in Termux:
+
+```sh
+pkg install -y git
+git clone https://github.com/john0ogletree/Link-in-bio.git
+cd ~/Link-in-bio/phone
+```
+
+You can also copy the `phone` folder to the phone, for example to `~/phone`.
+If it is in the phone's Download folder, run `termux-setup-storage` first, then use `~/storage/downloads/phone`.
 
 ## Step 2: Install the server
 
-Open Termux and run:
+Open Termux, go to the `phone` folder from Step 1, and run:
 
 ```sh
-cd ~/phone
+cd ~/Link-in-bio/phone
 bash setup-termux.sh
 ```
 
