@@ -1,0 +1,217 @@
+# Mail server on your phone with Termux
+
+This folder runs your own mail server for **john@jao.life** on an Android phone, with no rented server.
+It uses **Maddy**, a free mail server program. Maddy runs in a small Debian Linux setup inside Termux, made by `proot-distro`.
+You start it from Termux. A mail app on the phone reads mail from it and sends mail through it.
+
+## Read this first
+
+A phone is not a normal place to run a mail server. These limits are real:
+
+| What you want | Will it work? |
+| --- | --- |
+| Read and send mail on the phone itself, or between devices on your home Wi-Fi | Yes. Use a mail app with server `127.0.0.1` on the same phone, or the phone's Wi-Fi address on other devices. |
+| Send mail to people on Gmail and other services | It can work, but mobile data almost always blocks port 25. Home internet often blocks it too. Mail sent from a home address that has no reverse DNS often lands in spam. For reliable sending, use a **relay**: an email company that sends the mail for you with a login. Step 5 shows how. |
+| Receive mail from other people on the internet | Only if your phone can be reached on port 25. Mobile data cannot do this. On home Wi-Fi you need a public IPv4 address, an ISP that allows port 25, a router port forward, and a DNS record. Step 6 shows how. |
+| Stay on all day | Android stops apps to save power. Set Termux to have no battery limit and keep the wake lock on. Keep the phone on and on Wi-Fi. |
+
+If you need reliable mail for `jao.life` from any network, the rented-server setup in [../mail/README.md](../mail/README.md) is the better choice.
+This folder is the phone version you asked for.
+
+## Plain words
+
+- **Termux:** a terminal app for Android. It runs Linux tools on the phone, with no root.
+- **Container:** a small Linux system kept in its own folder. Here it is Debian, inside Termux, made by `proot-distro`.
+- **Maddy:** the mail server program. It handles SMTP (sending and receiving mail) and IMAP (reading mail in an app).
+- **Port:** a numbered door on the phone. Android lets Termux use only doors above 1024, so this setup uses `2525`, `4650`, `2587`, and `9930`.
+- **SMTP:** the way mail travels from one server to another, and the way a mail app sends mail.
+- **IMAP:** the way a mail app reads mail kept on the server.
+- **TLS:** the lock that keeps mail private on the way. A **certificate** proves the server's name.
+- **Self-signed certificate:** a certificate that the phone makes for itself. No public authority signs it. A mail app will warn about it once. You can accept it in the app.
+- **Relay:** another mail company that sends your mail for you. You log in to it from your server. It signs your mail with DKIM and has its own good name.
+- **DNS, MX, SPF, DKIM, DMARC:** records in the name list for `jao.life`. They tell other servers where mail goes and how to prove your mail is real. `dns-records.md` explains each one.
+- **PTR record (reverse DNS):** a record that turns an IP address back into a name. Home and mobile plans usually do not give you one. Many mail servers want it before they trust mail from you.
+- **127.0.0.1:** the phone itself. In a mail app, this means "the mail server on this phone".
+- **LAN address:** the phone's address on your Wi-Fi, like `192.168.1.50`. Other devices on the same Wi-Fi use it to reach the phone.
+
+## What you need
+
+- An Android phone with an arm64 or x86_64 CPU and about 1.5 GB of free space.
+- **Termux** from [F-Droid](https://f-droid.org/en/packages/com.termux/) or [the Termux GitHub releases](https://github.com/termux/termux-app/releases). Do not use the old Play Store version.
+- A mail app that can accept a self-signed certificate. **K-9 Mail** or **Thunderbird for Android** can. The Gmail app is a poor fit for a local server.
+- About 10 minutes.
+- For mail to or from the internet: access to DNS for `jao.life` and, for sending, a relay account (optional but strongly recommended).
+
+## Files in this folder
+
+- `setup-termux.sh` — runs in Termux. Installs `proot-distro`, makes the Debian container, and calls the inside setup.
+- `install-inside.sh` — runs in the container. Installs Maddy 0.9.8, makes the self-signed certificate, asks for your password, and creates `john@jao.life`.
+- `maddy.conf` — the server settings. Ports: `2525` for mail from other servers, `4650` and `2587` for sending from your app, `9930` for reading mail in your app.
+- `start-mail.sh` — starts the server from Termux.
+- `dns-records.md` — the DNS, router, and PTR records you need for internet mail.
+- `.gitignore` — keeps mail and logs out of git.
+
+## Step 1: Put this folder on the phone
+
+Copy the `phone` folder to the phone, for example to `~/phone` in Termux.
+You can copy it over USB, download it to the phone's Download folder, or clone a git repo that holds it.
+If it is in the Download folder, run `termux-setup-storage` in Termux first, then use `~/storage/downloads/phone`.
+
+## Step 2: Install the server
+
+Open Termux and run:
+
+```sh
+cd ~/phone
+bash setup-termux.sh
+```
+
+First time only, this takes a few minutes. It does these jobs:
+
+1. Installs `proot-distro` and `tmux` in Termux.
+2. Downloads a Debian 13 container named `mail-phone`.
+3. Inside the container, installs tools and downloads Maddy 0.9.8 for your phone CPU. It checks the file's SHA-256 checksum.
+4. Writes `/etc/maddy/maddy.conf` and makes a self-signed certificate for `mail.jao.life`, `localhost`, and `127.0.0.1`.
+5. Checks the settings. It makes a DKIM key for `jao.life` at this point.
+6. Asks you to type a strong password for `john@jao.life`. The password does not show on screen.
+7. Creates the mailbox and its folders (Inbox, Sent, Drafts, Junk, Trash, Archive).
+
+Run it again later to repair the install. It keeps your settings, certificate, mailbox, and password if they exist.
+
+## Step 3: Start the server
+
+```sh
+bash start-mail.sh
+```
+
+Keep that window open while you use mail. Log lines show in the window. Press `Ctrl+C` to stop the server.
+
+To keep it running when you close the Termux window, use `tmux` (it is installed in Step 2):
+
+```sh
+tmux new -s mail
+bash start-mail.sh
+```
+
+Then press `Ctrl+B`, then `D` to leave it running. To come back, run `tmux attach -t mail`.
+The start script turns on the Termux wake lock. Also open Android Settings → Apps → Termux → Battery and choose **Unrestricted** (the words may differ). Do this or Android may stop the server when the screen is off.
+
+To start it after a reboot, install the Termux:Boot add-on and make `~/.termux/boot/start-mail.sh`:
+
+```sh
+#!/data/data/com.termux/files/usr/bin/sh
+termux-wake-lock
+proot-distro login mail-phone -- /usr/local/bin/run-mailserver.sh
+```
+
+Make the file runnable with `chmod +x ~/.termux/boot/start-mail.sh`.
+
+## Step 4: Add the account to your mail app
+
+In K-9 Mail or Thunderbird for Android, add an account by hand with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Email address | `john@jao.life` |
+| Password | the password you chose in Step 2 |
+| User name | `john@jao.life` |
+| Incoming mail | IMAP, server `127.0.0.1`, port `9930`, TLS/SSL |
+| Outgoing mail | SMTP, server `127.0.0.1`, port `4650`, TLS/SSL (or port `2587`, STARTTLS) |
+
+When the app tests the connection, it will warn that the certificate is not trusted. That is the self-signed certificate from Step 2. Inspect it and accept it permanently. K-9 Mail asks this during the incoming and outgoing server check. Accept it for both.
+
+On another device on the same Wi-Fi, use the phone's Wi-Fi address (like `192.168.1.50`) instead of `127.0.0.1`, and the same ports. You can find the phone's Wi-Fi address in the phone's Wi-Fi details or in your router's list of devices.
+
+Try it now: send a message from the app to `john@jao.life` and read it in the Inbox. That works on the phone alone, with no internet mail.
+
+## Step 5 (optional): Send mail to other people
+
+As installed, Maddy sends mail straight to the other side's mail server on port 25.
+Mobile data almost always blocks port 25. Home internet often blocks it. A home address also has no PTR record, so Gmail and others may reject the mail or mark it as spam.
+
+**The better way: use a relay.** Sign up with an email service that gives you SMTP login details. Examples are SMTP2GO, Brevo, Resend, Postmark, and Mailgun. Pick one and follow its domain setup for `jao.life`:
+
+- Add the SPF include it gives you to the `jao.life` TXT record, or replace the SPF record with the one it gives you.
+- Add the DKIM TXT record it gives you.
+- Add the DMARC record in `dns-records.md`.
+
+Then tell Maddy to send all outgoing mail through the relay. Edit the config inside the container:
+
+```sh
+proot-distro login mail-phone
+nano /etc/maddy/maddy.conf
+```
+
+Find the `target.remote outbound_delivery { ... }` block and replace the whole block with these lines, using the relay details:
+
+```text
+target.smtp outbound_delivery {
+    targets tls://RELAY_SERVER:465
+    auth plain RELAY_USERNAME RELAY_PASSWORD
+}
+```
+
+If your relay uses STARTTLS on port 587, use `targets tcp://RELAY_SERVER:587` instead.
+Save the file with `Ctrl+O`, Enter, then `Ctrl+X`. Leave the container with `exit`. Stop the server in Termux with `Ctrl+C`, then start it again with `bash start-mail.sh`.
+The settings are checked on start. If maddy reports an error, read the line it names and fix it.
+
+**If you do not use a relay:** your phone must reach port 25 out. Add the SPF record from `dns-records.md`, the DKIM record from `/var/lib/maddy/dkim_keys/jao.life_default.dns`, and the DMARC record. Ask your ISP for a PTR record. Without a PTR record, many receivers will still refuse or filter your mail.
+
+## Step 6 (optional): Receive mail from the internet
+
+This needs a real public IPv4 address and port 25 open. It does not work on mobile data. It also does not work on home internet that uses CGNAT or blocks port 25. Check with your ISP first.
+
+1. Give the phone a fixed address on your Wi-Fi with a DHCP reservation in your router.
+2. In the router, forward port 25 to the phone:
+   - WAN TCP `25` → phone port `2525` (mail from other servers).
+   - Optional, only if you want to use a mail app while away from home: WAN `465` → phone `4650`, WAN `587` → phone `2587`, WAN `993` → phone `9930`.
+3. At your DNS provider, point `mail.jao.life` to your home IPv4 address, and set the MX record for `jao.life` to `mail.jao.life` with priority 10. Leave the records for the web site alone. If your home IP changes, update the A record.
+4. Add the SPF, DKIM, DMARC, and PTR records in `dns-records.md` so that mail you send is accepted.
+5. Test from another network: send a message to `john@jao.life` from Gmail. Read the log in Termux.
+
+The self-signed certificate works for incoming mail on port 25 because mail servers can fall back to unencrypted mail when a certificate is not trusted. Use the real certificate only if you later run this behind a server with a proper certificate.
+
+If you have no public address or port 25 is blocked, receiving directly on the phone is not possible. Use the rented-server setup in [../mail/README.md](../mail/README.md) instead.
+
+## Care, backup, and changes
+
+- **Stop the server:** press `Ctrl+C` in the Termux window that runs it. If it runs in tmux, stop it there.
+- **Logs:** they show in the Termux window. Look there when mail fails.
+- **Change the password:**
+
+  ```sh
+  proot-distro login mail-phone -- maddy --config /etc/maddy/maddy.conf creds password john@jao.life
+  ```
+
+  Type the new password and press Enter. Then change it in your mail app too.
+- **See the mail and settings folders:** `proot-distro login mail-phone` opens a shell in the container. Mail is in `/var/lib/maddy`. Type `exit` to leave.
+- **Backup:**
+
+  ```sh
+  proot-distro login mail-phone -- tar czf /root/mail-backup.tar.gz -C /var/lib maddy
+  proot-distro copy mail-phone:/root/mail-backup.tar.gz ./mail-backup.tar.gz
+  ```
+
+  Keep the backup file safe. It holds your mail and your DKIM private key.
+- **Re-run setup:** `bash setup-termux.sh` again. It keeps your existing `/etc/maddy/maddy.conf`, certificate, password, and mail.
+- **Reset everything:** `proot-distro remove mail-phone` deletes the container and all mail on the phone.
+- **Security:** use a strong password. Keep the phone locked and updated. Do not forward ports 465, 587, or 993 in your router unless you need to reach the server from outside your home. Treat the accepted certificate as private to your setup; if the app reports that the certificate changed, stop and check.
+
+## If something fails
+
+- **`setup-termux.sh` fails while downloading Debian:** check your internet and free storage space. Run `pkg update -y && pkg upgrade -y` in Termux and try again.
+- **The server stops right away:** read the lines in the Termux window. A wrong setting in `/etc/maddy/maddy.conf` is the common cause. Run `maddy --config /etc/maddy/maddy.conf verify-config` inside the container to check.
+- **The app cannot connect:** the server must be running (`bash start-mail.sh`). On the same phone use `127.0.0.1`; on another device use the phone's Wi-Fi address. Check the ports: `9930` for reading, `4650` for sending.
+- **The app warns about the certificate:** accept the self-signed certificate during setup. If you accept it once and maddy later shows a new one (for example after you remove the container), accept it again.
+- **Mail to Gmail bounces or lands in spam:** port 25 is blocked or you have no PTR record. Use a relay (Step 5) and its SPF and DKIM records.
+- **Mail from the internet does not arrive:** port 25 is not reaching the phone. Check the router forward, the ISP, that your address is public and not CGNAT, the A and MX records, and that the server runs. Mobile data never works for this.
+- **Forgot the password:** set a new one with the password command under "Care, backup, and changes".
+
+## Sources
+
+- Maddy install guide: <https://maddy.email/tutorials/setting-up/>
+- Maddy SMTP target (relay) reference: <https://maddy.email/reference/targets/smtp/>
+- Maddy releases (downloads and checksums): <https://github.com/foxcpp/maddy/releases/tag/v0.9.8>
+- Termux: <https://termux.dev/>
+- proot-distro: <https://github.com/termux/proot-distro>
+- K-9 Mail server settings: <https://docs.k9mail.app/en/current/accounts/incoming_imap>

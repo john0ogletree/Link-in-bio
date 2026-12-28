@@ -1,0 +1,4 @@
+# Mail, logs, and keys live inside the Debian container on the phone.
+# Do not put them in this folder.
+*.log
+*.tar.gz
