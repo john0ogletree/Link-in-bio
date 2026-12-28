@@ -68,13 +68,14 @@ bash setup-termux.sh
 
 First time only, this takes a few minutes. It does these jobs:
 
-1. Installs `proot-distro` and `tmux` in Termux.
-2. Downloads a Debian 13 container named `mail-phone`.
-3. Inside the container, installs tools and downloads Maddy 0.9.8 for your phone CPU. It checks the file's SHA-256 checksum.
-4. Writes `/etc/maddy/maddy.conf` and makes a self-signed certificate for `mail.jao.life`, `localhost`, and `127.0.0.1`.
-5. Checks the settings. It makes a DKIM key for `jao.life` at this point.
-6. Asks you to type a strong password for `john@jao.life`. The password does not show on screen.
-7. Creates the mailbox and its folders (Inbox, Sent, Drafts, Junk, Trash, Archive).
+1. Updates Termux first with `pkg update` and `pkg upgrade`. Always update Termux before you add packages, or a new package can fail with a missing library error.
+2. Installs `proot-distro` and `tmux` in Termux.
+3. Downloads a Debian 13 container named `mail-phone`.
+4. Inside the container, installs tools and downloads Maddy 0.9.8 for your phone CPU. It checks the file's SHA-256 checksum.
+5. Writes `/etc/maddy/maddy.conf` and makes a self-signed certificate for `mail.jao.life`, `localhost`, and `127.0.0.1`.
+6. Checks the settings. It makes a DKIM key for `jao.life` at this point.
+7. Asks you to type a strong password for `john@jao.life`. The password does not show on screen.
+8. Creates the mailbox and its folders (Inbox, Sent, Drafts, Junk, Trash, Archive).
 
 Run it again later to repair the install. It keeps your settings, certificate, mailbox, and password if they exist.
 
@@ -199,6 +200,15 @@ If you have no public address or port 25 is blocked, receiving directly on the p
 
 ## If something fails
 
+- **`CANNOT LINK EXECUTABLE "ssh-keygen": library "libcrypto.so.4" not found`:** Termux is part updated. It has a new OpenSSH package and an old OpenSSL package. Fix it in Termux with:
+
+  ```sh
+  pkg update -y
+  pkg upgrade -y
+  pkg install -y openssl
+  ```
+
+  If the error stays, run `pkg reinstall -y openssh openssl`. If a download fails or a package is still old, run `termux-change-repo`, pick another mirror, then run the three commands again. After that, run `bash setup-termux.sh` again.
 - **`setup-termux.sh` fails while downloading Debian:** check your internet and free storage space. Run `pkg update -y && pkg upgrade -y` in Termux and try again.
 - **The server stops right away:** read the lines in the Termux window. A wrong setting in `/etc/maddy/maddy.conf` is the common cause. Run `maddy --config /etc/maddy/maddy.conf verify-config` inside the container to check.
 - **The app cannot connect:** the server must be running (`bash start-mail.sh`). On the same phone use `127.0.0.1`; on another device use the phone's Wi-Fi address. Check the ports: `9930` for reading, `4650` for sending.

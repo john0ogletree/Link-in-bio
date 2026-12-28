@@ -18,9 +18,12 @@ if [[ ! -f "$HERE/install-inside.sh" || ! -f "$HERE/maddy.conf" ]]; then
   exit 1
 fi
 
+echo "==> Updating Termux packages"
+pkg update -y
+pkg upgrade -y
+
 if ! command -v proot-distro >/dev/null 2>&1; then
   echo "==> Installing proot-distro and tmux"
-  pkg update -y
   pkg install -y proot-distro tmux
 else
   echo "proot-distro is already installed."
