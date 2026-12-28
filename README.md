@@ -32,7 +32,7 @@ There is no login and no app to install.
 - A large **Resume** button and a stack of link cards.
 - Filter buttons named **All**, **Projects**, **Social**, and **Support**.
 - A contact bar under the Resume card with **Email me** and **Copy email**.
-- Cards that open Updates, Reviews, Search, and Map.
+- Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Map, Updates, and Search.
 - A deadline notice strip at the bottom. From 1 to 25 December, the strip also shows a countdown to Christmas.
 - A footer with an **About this site** note, an updated date, links to Map, Search, Updates, and the privacy policy, and an **Auto / Light / Dark** theme switch.
 
@@ -47,7 +47,7 @@ It has no framework, no build step, and no `package.json`.
 - The bottom notice strip comes from `banner.jao.life`.
 - The tip dialog comes from `tip.jao.life`.
 
-The page sets no cookies and has no analytics. The only saved choice is the theme, kept in this browser only, in local storage under `jao-theme`.
+The page sets no cookies and has no analytics. It saves the theme choice in this browser only, in local storage under `jao-theme`.
 A safety rule on the page limits which other sites it may load files from.
 
 A **service worker** saves a copy of the page, the shared style sheet, and the shared files in your browser.
@@ -116,4 +116,4 @@ The Pixel 8 and the OnePlus 11 are 4 px apart, so they look the same here.
 
 This is `jao/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to jao.life is shared.
 
-The phone pictures live in the `media` repo at `media.jao.life`. They show the live page on several phone sizes.
+The phone pictures live in the `media` repo at `media.jao.life`. They show an earlier view of the page on several phone sizes, with the old search box and without the current filter buttons and contact bar.
