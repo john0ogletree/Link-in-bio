@@ -2,68 +2,118 @@
 
 My link page at [jao.life](https://jao.life).
 
-## What this is
+## In plain words
 
-Files: `index.html`, `sw.js`, `manifest.webmanifest`, `404.html`, `robots.txt`, `sitemap.xml`. Its styles come from the shared stylesheet at `css.jao.life`, one global utility-first file with base tokens, shared utilities and the single-purpose classes that the pages put on their elements, including the link-in-bio page styles (`.page-links`, `.bio-*`, `.lead-card`, `.link-card`, `.search-*`, `.link-favicon`). `index.html` is a single-column link-in-bio page with a profile header, a work in progress notice, a featured Resume button and stacked link cards. The notice uses the `.site-wip` rule in `kernel.css` and a line in the footer. There is no build step, no framework and no `package.json`. The notice banner at the bottom is a script from the `banner` repo, served at `banner.jao.life`. From 1 to 25 December the strip also shows a countdown to Christmas above the notice. The tab icon is in the `media` repo, served at `media.jao.life`, at `jao/favicon.svg`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white. The share card is in the `media` repo, served at `media.jao.life`, at `jao/og.png`. The Resume lead card and every link card show a favicon in a small tile: the site's own favicon for the jao.life sites, and a local SVG copy from `media.jao.life/links/` for GoFundMe, Chuffed, GitHub, Bluesky, Facebook, Instagram, Threads, TikTok, X and Twitch. A web manifest adds the page to a phone home screen and opens it full screen, with app icons and screenshots from `media.jao.life/jao/`. The page sets no cookies, has no analytics and uses a content security policy. The only saved value is the theme choice in this browser's local storage. The footer has an About this site note, an Updated December 27, 2026 line, links to Map, Search, Updates and the privacy policy, and an Auto, Light and Dark theme switch. The switch comes from the shared helper script at `js.jao.life/site.js?v=1` and saves the choice in this browser only, under `jao-theme` in local storage. The footer links to the privacy policy at `privacy.jao.life`. The site also has `404.html` (the shared not-found page), `robots.txt`, `sitemap.xml` (listing jao.life, Updates and every site), and a Person entry in JSON-LD in the head. The tip dialog comes from the `Tip` repo, served at `tip.jao.life`.
+jao.life is my main page on the web. It works like a single page of links.
+You can open my resume, find my projects, follow me, or send a tip.
+There is no login and no app to install.
 
-Above the cards are filter chips (All, Projects, Social, Support) that narrow the list. A contact bar under the Resume card has an Email me link and a Copy email button. An Updates card opens updates.jao.life, a separate site and repo with a public page built from the commit history of every repo and a link to its RSS feed at updates.jao.life/feed.xml. A Reviews card opens review.jao.life, my movie, TV, book, game and music reviews. A Search card and a footer link open search.jao.life, a separate site and repo that searches the MCU film lineup. A Map card and a footer link open map.jao.life, a simple Leaflet and OpenStreetMap map.
+## Words used in this README
 
-The page follows the light or dark setting of the device, and a service worker keeps the page, the shared stylesheet and its shared files so it still opens on a slow or dead link, even from a link with extra text or the index.html path. The worker also clears the banner's saved hide choice, so the strip shows again on each visit. When a new worker replaces an old one, it loads any open tab again once the old cache is gone, so a page with the old class names cannot stay on screen without its styles.
+- **Repository (repo):** a project folder on GitHub.
+- **Style sheet:** a file that tells web pages how to look: colours, text sizes, spacing, and layout.
+- **Helper script:** a small set of instructions that the browser runs.
+- **Service worker:** a small helper that saves copies of a page and its files in the browser for offline use.
+- **Web manifest:** a small setup file. It gives a page a name, colours, and icons, and lets a visitor add the page to a phone home screen.
+- **Tab icon:** the small picture in a browser tab. **Home-screen icons:** the pictures on a phone's main screen. **Share card:** the picture shown when a link is shared.
+- **Local storage (`localStorage`):** a small storage box inside the browser. It keeps data on this device only, not on a server.
+- **Cookie:** a small file a website can ask your browser to store so it can remember you later. **Analytics:** tools that count visitors and see how people use a site. **Tracking:** tools that follow what you do across sites.
+- **Commit:** one saved change in a project folder. **Merge commit:** a saved change that joins two lines of work.
+- **RSS feed:** a simple file that news readers can follow to get new entries.
+- **Workflow:** an automated job that runs on GitHub. **Secret:** a private password or key kept out of the files.
+- **Submodule:** a link from one project folder to another project folder. This repo has none.
+- **Framework:** a large ready-made code library. **Build step:** a separate step that prepares files before a site can run. **`package.json`:** a file that lists code tools.
+- **Pixel (px):** a tiny dot on a screen or in a picture.
 
-## Repositories
+## What the page shows
 
-This repo has no git submodules. The other sixteen repos are separate repos, each with its own history and no pointer in this repo.
+- A round profile picture, my name, and a short bio.
+- A notice that the site is still a work in progress.
+- A large **Resume** button and a stack of link cards.
+- Filter buttons named **All**, **Projects**, **Social**, and **Support**.
+- A contact bar under the Resume card with **Email me** and **Copy email**.
+- Cards that open Updates, Reviews, Search, and Map.
+- A deadline notice strip at the bottom. From 1 to 25 December, the strip also shows a countdown to Christmas.
+- A footer with an **About this site** note, an updated date, links to Map, Search, Updates, and the privacy policy, and an **Auto / Light / Dark** theme switch.
+
+## What this site is made of
+
+The site uses plain files: `index.html`, `sw.js`, `manifest.webmanifest`, `404.html`, `robots.txt`, and `sitemap.xml`.
+It has no framework, no build step, and no `package.json`.
+
+- The shared style sheet comes from `css.jao.life`.
+- A small helper script comes from `js.jao.life/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
+- Pictures, icons, and the share card come from `media.jao.life`.
+- The bottom notice strip comes from `banner.jao.life`.
+- The tip dialog comes from `tip.jao.life`.
+
+The page sets no cookies and has no analytics. The only saved choice is the theme, kept in this browser only, in local storage under `jao-theme`.
+A safety rule on the page limits which other sites it may load files from.
+
+A **service worker** saves a copy of the page, the shared style sheet, and the shared files in your browser.
+This lets the page open on a slow or missing connection. When a new copy replaces an old one, an open tab reloads once so old styles do not stay on screen.
+The worker also clears the banner's saved hide choice, so the strip shows again on each visit.
+
+## Other repositories (project folders)
+
+This repo has no submodules. The other sixteen repos are separate. Each one has its own history and no pointer in this repo.
 
 - [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at banner.jao.life.
-- [john0ogletree/calc](https://github.com/john0ogletree/calc) — the private calculator at calc.jao.life.
-- [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at check.jao.life.
-- [john0ogletree/css](https://github.com/john0ogletree/css) — the shared stylesheet at css.jao.life.
+- [john0ogletree/calc](https://github.com/john0ogletree/calc) — a private calculator at calc.jao.life.
+- [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at check.jao.life. It looks for hidden signs in a file.
+- [john0ogletree/css](https://github.com/john0ogletree/css) — the shared style sheet at css.jao.life.
 - [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at js.jao.life.
 - [john0ogletree/map](https://github.com/john0ogletree/map) — a simple map at map.jao.life.
-- [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — the Storyline text update tool at storyline.jao.life.
-- [john0ogletree/media](https://github.com/john0ogletree/media) — the pictures at media.jao.life.
-- [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — the daily countdown at midnight.jao.life.
+- [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at storyline.jao.life.
+- [john0ogletree/media](https://github.com/john0ogletree/media) — pictures, icons, and share cards at media.jao.life.
+- [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — a daily countdown to midnight at midnight.jao.life.
 - [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at privacy.jao.life.
-- [john0ogletree/resume](https://github.com/john0ogletree/resume) — the resume at resume.jao.life.
-- [john0ogletree/review](https://github.com/john0ogletree/review) — the movie, TV, book, game and music reviews at review.jao.life.
-- [john0ogletree/search](https://github.com/john0ogletree/search) — the MCU film lineup and its search at search.jao.life.
+- [john0ogletree/resume](https://github.com/john0ogletree/resume) — my resume at resume.jao.life.
+- [john0ogletree/review](https://github.com/john0ogletree/review) — reviews of movies, TV, books, games, and music at review.jao.life.
+- [john0ogletree/search](https://github.com/john0ogletree/search) — a catalog of films, TV, and music with links at search.jao.life.
 - [john0ogletree/Tip](https://github.com/john0ogletree/Tip) — the tip dialog at tip.jao.life.
-- [john0ogletree/updates](https://github.com/john0ogletree/updates) — the updates log at updates.jao.life.
-- [john0ogletree/video](https://github.com/john0ogletree/video) — the vanilla video player utility at video.jao.life.
+- [john0ogletree/updates](https://github.com/john0ogletree/updates) — the list of changes at updates.jao.life.
+- [john0ogletree/video](https://github.com/john0ogletree/video) — a video player utility at video.jao.life.
 
 ## Updates sync
 
-`updates.jao.life` builds its page and RSS feed from the commit history of all seventeen repos. Each commit is one entry, newest first, and bot and merge commits are hidden. The `updates` repo runs the sync every 15 minutes, so a new commit shows on the next run. No other repo has a workflow or a secret for it.
+`updates.jao.life` builds its page and RSS feed from the saved changes (commits) in all seventeen repos.
+Each commit is one entry, newest first. Robot commits and merge commits are hidden.
+The `updates` repo runs the sync every 15 minutes. A new commit shows on the next run.
+No other repo has a workflow or a secret for it.
 
 ## Screen sizes
 
-The page is a single centered column up to 600 px wide, like a link-in-bio page. It starts with a profile header: a round avatar, the name and the bio. Below it are the featured Resume button, the stacked link buttons and the privacy link. The page fills the screen at every width, and its text, spacing and padding scale in a straight line with the screen width.
+The page is one centered column up to 600 px wide. It starts with the profile header, then the Resume button, the link cards, and the privacy link.
+The page fills the screen at every width. Text, spacing, and padding grow with the screen width.
 
 The page has no sideways scroll from 200 px to 2560 px.
 
-On a screen under 360 px tall, such as a watch, the tip chip steps aside and the only thing at the bottom is the rolling deadline notice. It keeps to one short line, which rolls across the strip.
+On a screen under 360 px tall, such as a watch, the tip button moves aside. The deadline notice stays at the bottom on one short line and rolls across the strip.
 
-At 240 px wide and below, the page keeps clear space at the end, so the bottom notice strip does not cover the Privacy policy link in the footer.
+At 240 px wide and below, the page leaves extra clear space at the end. The bottom notice strip then does not cover the Privacy policy link.
 
-The banner is in its own repo, at `banner.jao.life`. It holds the Android deadline notice. The words roll across the strip. The bar gets warmer as the deadline comes: dark while the date is far, brown in the last 30 days, red in the last week, and deep maroon on the day and after it. On that day the words also move to the past tense. The banner handles that itself; this page just loads its script.
+The notice strip is in its own repo at `banner.jao.life`. Its bar gets warmer as the deadline comes: dark while the date is far, brown in the last 30 days, red in the last week, and deep maroon on the day and after it.
+On that day, the words also move to the past tense. The banner handles that itself. This page only loads its script.
 
 ## Phone sizes
 
 <img src="https://media.jao.life/jao/phones.png" width="760" alt="The link page on six phone sizes, from the iPhone 4 to the Surface Duo">
 
-iPhone 4 (320 × 480), iPhone SE (375 × 667), iPhone 15 (393 × 852), iPhone 15 Pro Max (430 × 932), Galaxy Z Flip (415 × 1015) and Surface Duo (540 × 720). Every phone is drawn at the same scale, so a 320 px phone looks smaller than a 540 px one.
+iPhone 4 (320 × 480), iPhone SE (375 × 667), iPhone 15 (393 × 852), iPhone 15 Pro Max (430 × 932), Galaxy Z Flip (415 × 1015), and Surface Duo (540 × 720).
+Every phone is drawn at the same scale, so a 320 px phone looks smaller than a 540 px phone.
 
 ## Android sizes
 
 <img src="https://media.jao.life/jao/phones-android.png" width="760" alt="The link page on four Android phone sizes">
 
-Galaxy S23 (360 × 780), Pixel 8 (412 × 915), Pixel 8 Pro (448 × 998) and OnePlus 11 (412 × 919). The Pixel 8 and the OnePlus 11 are 4 px apart, so they look the same here.
+Galaxy S23 (360 × 780), Pixel 8 (412 × 915), Pixel 8 Pro (448 × 998), and OnePlus 11 (412 × 919).
+The Pixel 8 and the OnePlus 11 are 4 px apart, so they look the same here.
 
 ## Share card
 
 <img src="https://media.jao.life/jao/og.png" width="520" alt="The share card for the page">
 
-This is `jao/og.png` in the `media` repo, 1200 × 630. It is the image that other sites show when a link to jao.life is shared.
+This is `jao/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to jao.life is shared.
 
-The phone pictures live in the `media` repo, served at `media.jao.life`. They show the live page on several phone sizes.
-
+The phone pictures live in the `media` repo at `media.jao.life`. They show the live page on several phone sizes.
