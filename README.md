@@ -116,4 +116,4 @@ The Pixel 8 and the OnePlus 11 are 4 px apart, so they look the same here.
 
 This is `jao/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to jao.life is shared.
 
-The phone pictures live in the `media` repo at `media.jao.life`. They show an earlier view of the page on several phone sizes, with the old search box and without the current filter buttons and contact bar.
+The phone pictures live in the `media` repo at `media.jao.life`. They show the current page on several phone sizes, with the contact bar and filter buttons.
