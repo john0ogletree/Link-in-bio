@@ -15,7 +15,7 @@ A phone is not a normal place to run a mail server. These limits are real:
 | Receive mail from other people on the internet | Only if your phone can be reached on port 25. Mobile data cannot do this. On home Wi-Fi you need a public IPv4 address, an ISP that allows port 25, a router port forward, and a DNS record. Step 6 shows how. |
 | Stay on all day | Android stops apps to save power. Set Termux to have no battery limit and keep the wake lock on. Keep the phone on and on Wi-Fi. |
 
-If you need reliable mail for `jao.life` from any network, the rented-server setup in [../mail/README.md](../mail/README.md) is the better choice.
+If you need reliable mail for `jao.life` from any network, the rented-server setup in [my `mail` repo](https://github.com/john0ogletree/mail) is the better choice.
 This folder is the phone version you asked for.
 
 ## Plain words
@@ -179,7 +179,7 @@ This needs a real public IPv4 address and port 25 open. It does not work on mobi
 
 The self-signed certificate works for incoming mail on port 25 because mail servers can fall back to unencrypted mail when a certificate is not trusted. Use the real certificate only if you later run this behind a server with a proper certificate.
 
-If you have no public address or port 25 is blocked, receiving directly on the phone is not possible. Use the rented-server setup in [../mail/README.md](../mail/README.md) instead.
+If you have no public address or port 25 is blocked, receiving directly on the phone is not possible. Use the rented-server setup in [my `mail` repo](https://github.com/john0ogletree/mail) instead.
 
 ## Care, backup, and changes
 

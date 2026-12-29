@@ -1,2 +1,0 @@
-# Mail, logs, keys, and the TLS certificate stay on the server. Never commit them.
-docker-data/
