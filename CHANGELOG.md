@@ -4,7 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-29
 
-### 01:05 ET
+### 18:40 ET
+
+- Make `kernel.css` utility-only: remove every defined shared and page class, move page colour and font settings to `data-page` attribute selectors, use `data-*` attributes for script hooks, and add the missing single-purpose utilities. Convert every site's markup and scripts to utility classes. Update the READMEs, changelogs and caches in all sites.
+
 
 - Show a holiday countdown in the bottom strip all year: it counts down to the next holiday and shows a greeting on the day. The holidays cover US federal holidays plus Valentine's Day, St. Patrick's Day, Easter, Mother's Day, Father's Day, Halloween, and New Year's Eve. Update the README.
 
