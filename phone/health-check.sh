@@ -45,10 +45,47 @@ fi
 echo
 
 # 3. The mail ports
+# A plain SMTP port gets a QUIT after the greeting.
+# A TLS port gets a real TLS handshake and a QUIT or LOGOUT.
+# This way the check does not add error lines to the server log.
+smtp_plain_open() {
+  local port="$1" line=""
+  { exec 3<>"/dev/tcp/$HOST/$port"; } 2>/dev/null || return 1
+  IFS= read -r -t 3 line <&3 || true
+  printf 'QUIT\r\n' >&3 2>/dev/null || true
+  exec 3<&- 3>&-
+  [[ "$line" == 220* ]]
+}
+
+tls_port_open() {
+  local port="$1" proto="$2" reply=""
+  if [[ "$installed" -ne 1 ]]; then
+    return 1
+  fi
+  if [[ "$proto" == "smtp" ]]; then
+    reply="$(printf 'QUIT\r\n' | timeout 8 proot-distro login "$CONTAINER" -- \
+      openssl s_client -quiet -ign_eof -connect "$HOST:$port" 2>/dev/null || true)"
+    [[ "$reply" == *220* && "$reply" == *221* ]]
+  else
+    reply="$(printf 'a1 LOGOUT\r\n' | timeout 8 proot-distro login "$CONTAINER" -- \
+      openssl s_client -quiet -ign_eof -connect "$HOST:$port" 2>/dev/null || true)"
+    [[ "$reply" == *OK* && "$reply" == *BYE* ]]
+  fi
+}
+
+check_port() {
+  case "$1" in
+    2525|2587) smtp_plain_open "$1" ;;
+    4650) tls_port_open "$1" smtp ;;
+    9930) tls_port_open "$1" imap ;;
+    *) return 1 ;;
+  esac
+}
+
 echo "Ports on $HOST:"
 ports_ok=1
 for port in $PORTS; do
-  if timeout 2 bash -c "exec 3<>/dev/tcp/$HOST/$port" >/dev/null 2>&1; then
+  if check_port "$port"; then
     echo "  $port: listening"
   else
     echo "  $port: not listening"

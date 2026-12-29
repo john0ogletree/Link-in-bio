@@ -302,7 +302,7 @@ If you have no public address or port 25 is blocked, receiving directly on the p
 - **Check the server health:** run `bash health-check.sh` in Termux. It reports:
   - whether the `mail-phone` container is installed,
   - whether the Maddy server process runs, and its process number,
-  - whether ports `2525`, `4650`, `2587`, and `9930` listen on `127.0.0.1`,
+  - whether ports `2525`, `4650`, `2587`, and `9930` listen on `127.0.0.1`. The check says hello and goodbye the right way for each port (with TLS on the TLS ports), so it does not add error lines to the server log,
   - the end date of the TLS certificate and how many days are left,
   - the last log lines.
 
