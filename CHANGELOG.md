@@ -2,6 +2,12 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-29
+
+### 00:45 ET
+
+- Show the Christmas countdown on the same horizontal line as the deadline notice in the banner strip, in place of the second line above it. Make the `.jao-banner-count` styles inline in `css.jao.life/kernel.css`, load the shared style sheet as `kernel.css?v=12` on the Storyline page and bump the Storyline cache to `storyline-v18`. Update the README.
+
 ## 2026-12-27
 
 ### 09:12 ET
