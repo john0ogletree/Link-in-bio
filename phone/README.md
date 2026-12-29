@@ -47,7 +47,9 @@ This folder is the phone version you asked for.
 - `setup-termux.sh` — runs in Termux. Installs `proot-distro`, makes the Debian container, and calls the inside setup.
 - `install-inside.sh` — runs in the container. Installs Maddy 0.9.8, makes the self-signed certificate, asks for your password, and creates `john@jao.life`.
 - `maddy.conf` — the server settings. Ports: `2525` for mail from other servers, `4650` and `2587` for sending from your app, `9930` for reading mail in your app.
-- `start-mail.sh` — starts the server from Termux.
+- `start-mail.sh` — starts the server from Termux. Battery saver by default. `--awake` holds the wake lock. `--for MINUTES` stops it after that time.
+- `schedule-mail.sh` — runs the server in always-on mode for set hours each day, then stops it.
+- `mail-schedule.conf` — the hours for the schedule. Default: `08:00` to `22:00`.
 - `dns-records.md` — the DNS, router, and PTR records you need for internet mail.
 - `.gitignore` — keeps mail and logs out of git.
 
@@ -120,6 +122,35 @@ bash start-mail.sh --awake
 
 The stop script releases the wake lock when you press `Ctrl+C`. In always-on mode, the Termux notification shows `1 session (wake lock held)`. Do not swipe the notification away.
 
+To start it for a set time only, add `--for` and the number of minutes:
+
+```sh
+bash start-mail.sh --awake --for 840
+```
+
+This runs always-on mode for 840 minutes (14 hours), then stops the server and turns the wake lock off.
+
+### Schedule (8:00 to 22:00 by default)
+
+To run the server in always-on mode for set hours each day, use the schedule script:
+
+```sh
+bash schedule-mail.sh
+```
+
+Keep the window open, or run it in tmux like the server. Press `Ctrl+C` to stop the schedule and the server.
+
+The schedule runs the server with the wake lock from 8:00 to 22:00, then stops it. From 22:00 to 8:00 the server is off and the phone can sleep. The hours are in `mail-schedule.conf`:
+
+```text
+START=08:00
+END=22:00
+```
+
+Edit that file to change the hours. Use 24-hour time with two digits, like `07:30` or `23:00`. A window that crosses midnight also works, like `START=23:00` and `END=07:00`. Restart the schedule after you change the file.
+
+If the phone is asleep when the start time comes, the schedule cannot wake the phone by itself. It starts the server when the phone next wakes up. Inside the window it still stops at the end time.
+
 ### Start after a reboot
 
 Install the Termux:Boot add-on, open it once, and set it to **Unrestricted** too. Then make `~/.termux/boot/start-mail.sh`:
@@ -127,15 +158,16 @@ Install the Termux:Boot add-on, open it once, and set it to **Unrestricted** too
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
 export PATH="$PREFIX/bin:$PATH"
-exec "$HOME/Link-in-bio/phone/start-mail.sh" >> "$HOME/mail-boot.log" 2>&1
+exec "$HOME/Link-in-bio/phone/schedule-mail.sh" >> "$HOME/mail-boot.log" 2>&1
 ```
 
-Make the file runnable with `chmod +x ~/.termux/boot/start-mail.sh`. This starts the server in battery saver mode. To start it in always-on mode after a reboot, add `--awake` after `start-mail.sh`.
+Make the file runnable with `chmod +x ~/.termux/boot/start-mail.sh`. This starts the schedule after a reboot, so the server runs from 8:00 to 22:00. To start the server in battery saver mode after a reboot instead, use `start-mail.sh` in place of `schedule-mail.sh`. To start it in always-on mode with no schedule, use `start-mail.sh --awake`.
 
 After a reboot, check the log with `tail -n 20 ~/mail-boot.log`. Do not start a second copy if one is already running (`tmux ls`).
 
 ### More ways to save battery
 
+- Use the schedule so the wake lock is on only during your chosen hours.
 - Stop the server with `Ctrl+C` when you do not need mail. Start it again when you do.
 - Use battery saver mode and open your mail app only when you want to read or send mail on the phone.
 - Turn off the always-on `--awake` mode if you do not need mail from the internet all day.
@@ -247,7 +279,9 @@ If you have no public address or port 25 is blocked, receiving directly on the p
 - **The app cannot connect:** the server must be running (`bash start-mail.sh`). On the same phone use `127.0.0.1`; on another device use the phone's Wi-Fi address. Check the ports: `9930` for reading, `4650` for sending.
 - **The app warns about the certificate:** accept the self-signed certificate during setup. If you accept it once and maddy later shows a new one (for example after you remove the container), accept it again.
 - **Mail to Gmail bounces or lands in spam:** port 25 is blocked or you have no PTR record. Use a relay (Step 5) and its SPF and DKIM records.
-- **Mail from the internet does not arrive:** port 25 is not reaching the phone, or the phone is asleep in battery saver mode. Check the router forward, the ISP, that your address is public and not CGNAT, the A and MX records, and that the server runs. For mail all day, start the server with `bash start-mail.sh --awake`. Mobile data never works for this.
+- **Mail from the internet does not arrive:** port 25 is not reaching the phone, the phone is asleep in battery saver mode, or the time is outside the schedule window. Check the router forward, the ISP, that your address is public and not CGNAT, the A and MX records, and that the server runs. Check `mail-schedule.conf` for the hours. Mobile data never works for this.
+- **The schedule did not start at the set time:** the phone was asleep. The start runs when the phone next wakes up. Open Termux to wake it, or start the schedule again.
+- **The schedule fails on start:** read the line it prints. `mail-schedule.conf` needs `START=` and `END=` lines with times like `08:00`. The two times must be different.
 - **Forgot the password:** set a new one with the password command under "Care, backup, and changes".
 
 ## Sources
