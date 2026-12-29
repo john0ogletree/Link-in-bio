@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-29
 
+### 00:48 ET
+
+- Add a countdown to New Year to the banner line: from 26 to 31 December it counts down to New Year, and on 1 January it says `Happy New Year`. Update the README.
+
 ### 00:45 ET
 
 - Show the Christmas countdown on the same horizontal line as the deadline notice in the banner strip, in place of the second line above it. Make the `.jao-banner-count` styles inline in `css.jao.life/kernel.css`, load the shared style sheet as `kernel.css?v=12` on the Storyline page and bump the Storyline cache to `storyline-v18`. Update the README.
