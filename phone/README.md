@@ -50,6 +50,7 @@ This folder is the phone version you asked for.
 - `start-mail.sh` — starts the server from Termux. Battery saver by default. `--awake` holds the wake lock. `--for MINUTES` stops it after that time.
 - `schedule-mail.sh` — runs the server in always-on mode for set hours each day, then stops it.
 - `mail-schedule.conf` — the hours for the schedule. Default: `08:00` to `22:00`.
+- `health-check.sh` — shows if the container is installed, if the server runs, if the mail ports listen, the certificate end date, and the last log lines.
 - `dns-records.md` — the DNS, router, and PTR records you need for internet mail.
 - `.gitignore` — keeps mail and logs out of git.
 
@@ -298,6 +299,16 @@ If you have no public address or port 25 is blocked, receiving directly on the p
 
 ## Care, backup, and changes
 
+- **Check the server health:** run `bash health-check.sh` in Termux. It reports:
+  - whether the `mail-phone` container is installed,
+  - whether the Maddy server process runs, and its process number,
+  - whether ports `2525`, `4650`, `2587`, and `9930` listen on `127.0.0.1`,
+  - the end date of the TLS certificate and how many days are left,
+  - the last log lines.
+
+  It ends with `Health: OK` when all checks pass, or with a line that tells you to read the report above. It exits with code 0 when healthy and 1 when not.
+
+  For the log lines, keep the server in the tmux session named `mail`, or start it by the boot script that writes `~/mail-boot.log`. If the server runs in a plain Termux window, the check cannot see the log and says so.
 - **Stop the server:** press `Ctrl+C` in the Termux window that runs it. If it runs in tmux, stop it there.
 - **Logs:** they show in the Termux window. Look there when mail fails.
 - **Change the password:**
@@ -332,7 +343,7 @@ If you have no public address or port 25 is blocked, receiving directly on the p
 
   If the error stays, run `pkg reinstall -y openssh openssl`. If a download fails or a package is still old, run `termux-change-repo`, pick another mirror, then run the three commands again. After that, run `bash setup-termux.sh` again.
 - **`setup-termux.sh` fails while downloading Debian:** check your internet and free storage space. Run `pkg update -y && pkg upgrade -y` in Termux and try again.
-- **The server stops right away:** read the lines in the Termux window. A wrong setting in `/etc/maddy/maddy.conf` is the common cause. Run `maddy --config /etc/maddy/maddy.conf verify-config` inside the container to check.
+- **The server stops right away:** run `bash health-check.sh` to see what is up. Read the lines in the Termux window. A wrong setting in `/etc/maddy/maddy.conf` is the common cause. Run `maddy --config /etc/maddy/maddy.conf verify-config` inside the container to check.
 - **The app cannot connect:** the server must be running (`bash start-mail.sh`). On the same phone use `127.0.0.1`; on another device use the phone's Wi-Fi address. Check the ports: `9930` for reading, `4650` for sending.
 - **The app warns about the certificate:** accept the self-signed certificate during setup. If you accept it once and maddy later shows a new one (for example after you remove the container), accept it again.
 - **Mail to Gmail bounces or lands in spam:** port 25 is blocked or you have no PTR record. Use a relay (Step 5) and its SPF and DKIM records.
