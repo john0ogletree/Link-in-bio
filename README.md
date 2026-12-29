@@ -93,7 +93,7 @@ On a screen under 360 px tall, such as a watch, the tip button moves aside. The 
 
 At 240 px wide and below, the page leaves extra clear space at the end. The bottom notice strip then does not cover the Privacy policy link.
 
-The notice strip is in its own repo at `banner.jao.life`. Its bar gets warmer as the deadline comes: dark while the date is far, brown in the last 30 days, red in the last week, and deep maroon on the day and after it.
+The notice strip is in its own repo at `banner.jao.life`. The strip stays dark. Its countdown and notice text get warmer as the deadline comes: white while the date is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
 On that day, the words also move to the past tense. The banner handles that itself. This page only loads its script.
 
 ## Phone sizes

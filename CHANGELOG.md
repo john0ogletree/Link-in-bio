@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-29
 
+### 00:57 ET
+
+- Keep the banner strip dark at every urgency level and color the countdown and notice text instead, from white to amber, light red, and pink-red as the deadline comes. Remove the brown, red, and maroon strip backgrounds and their unused classes in `css.jao.life/kernel.css`, load the shared style sheet as `kernel.css?v=13` on the Storyline page and bump the Storyline cache to `storyline-v19`. Update the README.
+
 ### 00:48 ET
 
 - Add a countdown to New Year to the banner line: from 26 to 31 December it counts down to New Year, and on 1 January it says `Happy New Year`. Update the README.
