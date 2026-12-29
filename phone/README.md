@@ -13,7 +13,7 @@ A phone is not a normal place to run a mail server. These limits are real:
 | Read and send mail on the phone itself, or between devices on your home Wi-Fi | Yes. Use a mail app with server `127.0.0.1` on the same phone, or the phone's Wi-Fi address on other devices. |
 | Send mail to people on Gmail and other services | It can work, but mobile data almost always blocks port 25. Home internet often blocks it too. Mail sent from a home address that has no reverse DNS often lands in spam. For reliable sending, use a **relay**: an email company that sends the mail for you with a login. Step 5 shows how. |
 | Receive mail from other people on the internet | Only if your phone can be reached on port 25. Mobile data cannot do this. On home Wi-Fi you need a public IPv4 address, an ISP that allows port 25, a router port forward, and a DNS record. Step 6 shows how. |
-| Stay on all day | Android stops apps to save power. Set Termux to have no battery limit and keep the wake lock on. Keep the phone on and on Wi-Fi. |
+| Stay on all day | Android sleeps apps to save power. Battery saver mode (default) holds no wake lock: the server runs while the phone is awake and pauses when the phone sleeps. Always-on mode holds the wake lock: mail comes in all day, but the battery drains faster. |
 
 If you need reliable mail for `jao.life` from any network, the rented-server setup in [my `mail` repo](https://github.com/john0ogletree/mail) is the better choice.
 This folder is the phone version you asked for.
@@ -102,17 +102,43 @@ bash start-mail.sh
 ```
 
 Then press `Ctrl+B`, then `D` to leave it running. To come back, run `tmux attach -t mail`.
-The start script turns on the Termux wake lock. Also open Android Settings → Apps → Termux → Battery and choose **Unrestricted** (the words may differ). Do this or Android may stop the server when the screen is off.
+### Battery saver mode (default)
 
-To start it after a reboot, install the Termux:Boot add-on and make `~/.termux/boot/start-mail.sh`:
+Plain `bash start-mail.sh` does not hold a wake lock. The phone can sleep, so the battery drains very little. The server pauses while the phone sleeps and starts again when you pick up the phone. Mail on the phone itself works each time you open your mail app. Maddy uses almost no power while it waits.
+
+Keep Termux in the **Unrestricted** battery group so Android does not stop the server for real: Android Settings → Apps → Termux → Battery → **Unrestricted** (the words may differ). This lets Termux stay in memory. It does not keep the CPU awake.
+
+Check that no wake lock is on: the Termux notification must not say `wake lock held`. If it does, run `termux-wake-unlock` in Termux.
+
+### Always-on mode
+
+Use this only if mail from the internet must arrive all day. It holds the Termux wake lock, so the CPU stays on and the battery drains faster:
+
+```sh
+bash start-mail.sh --awake
+```
+
+The stop script releases the wake lock when you press `Ctrl+C`. In always-on mode, the Termux notification shows `1 session (wake lock held)`. Do not swipe the notification away.
+
+### Start after a reboot
+
+Install the Termux:Boot add-on, open it once, and set it to **Unrestricted** too. Then make `~/.termux/boot/start-mail.sh`:
 
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
-termux-wake-lock
-proot-distro login mail-phone -- /usr/local/bin/run-mailserver.sh
+export PATH="$PREFIX/bin:$PATH"
+exec "$HOME/Link-in-bio/phone/start-mail.sh" >> "$HOME/mail-boot.log" 2>&1
 ```
 
-Make the file runnable with `chmod +x ~/.termux/boot/start-mail.sh`.
+Make the file runnable with `chmod +x ~/.termux/boot/start-mail.sh`. This starts the server in battery saver mode. To start it in always-on mode after a reboot, add `--awake` after `start-mail.sh`.
+
+After a reboot, check the log with `tail -n 20 ~/mail-boot.log`. Do not start a second copy if one is already running (`tmux ls`).
+
+### More ways to save battery
+
+- Stop the server with `Ctrl+C` when you do not need mail. Start it again when you do.
+- Use battery saver mode and open your mail app only when you want to read or send mail on the phone.
+- Turn off the always-on `--awake` mode if you do not need mail from the internet all day.
 
 ## Step 4: Add the account to your mail app
 
@@ -221,7 +247,7 @@ If you have no public address or port 25 is blocked, receiving directly on the p
 - **The app cannot connect:** the server must be running (`bash start-mail.sh`). On the same phone use `127.0.0.1`; on another device use the phone's Wi-Fi address. Check the ports: `9930` for reading, `4650` for sending.
 - **The app warns about the certificate:** accept the self-signed certificate during setup. If you accept it once and maddy later shows a new one (for example after you remove the container), accept it again.
 - **Mail to Gmail bounces or lands in spam:** port 25 is blocked or you have no PTR record. Use a relay (Step 5) and its SPF and DKIM records.
-- **Mail from the internet does not arrive:** port 25 is not reaching the phone. Check the router forward, the ISP, that your address is public and not CGNAT, the A and MX records, and that the server runs. Mobile data never works for this.
+- **Mail from the internet does not arrive:** port 25 is not reaching the phone, or the phone is asleep in battery saver mode. Check the router forward, the ISP, that your address is public and not CGNAT, the A and MX records, and that the server runs. For mail all day, start the server with `bash start-mail.sh --awake`. Mobile data never works for this.
 - **Forgot the password:** set a new one with the password command under "Care, backup, and changes".
 
 ## Sources
