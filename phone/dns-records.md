@@ -28,11 +28,12 @@ Your relay service tells you its exact records. They are usually these:
 | --- | --- | --- | --- |
 | TXT | `@` | `jao.life` | The SPF record from the relay, like `v=spf1 include:relay.example.com ~all` |
 | TXT | (name from the relay) | from the relay | The DKIM record from the relay, or add the relay's DNS records as it asks |
+| TXT | `default._domainkey` | `default._domainkey.jao.life` | The text in `/var/lib/maddy/dkim_keys/jao.life_default.dns` |
 | TXT | `_dmarc` | `_dmarc.jao.life` | `v=DMARC1; p=none; rua=mailto:john@jao.life` |
 
 Have only one SPF record for `jao.life`. If you already have one, join the two into one record.
 Start DMARC with `p=none`. Later change it to `p=quarantine` when tests pass.
-You do not need the DKIM key from `/var/lib/maddy/dkim_keys/` when the relay signs mail for you.
+Add the `default._domainkey` record as well: Maddy signs your mail before it hands the mail to the relay, so that signature must pass too. The relay's own DKIM record is still needed.
 
 ### Way B: send straight from the phone
 

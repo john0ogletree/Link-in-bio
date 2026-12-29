@@ -203,20 +203,39 @@ Try it now: send a message from the app to `john@jao.life` and read it in the In
 As installed, Maddy sends mail straight to the other side's mail server on port 25.
 Mobile data almost always blocks port 25. Home internet often blocks it. A home address also has no PTR record, so Gmail and others may reject the mail or mark it as spam.
 
-**The better way: use a relay.** Sign up with an email service that gives you SMTP login details. Examples are SMTP2GO, Brevo, Resend, Postmark, and Mailgun. Pick one and follow its domain setup for `jao.life`:
+**The better way: use a relay.** A relay is an email company that sends your mail for you. Maddy hands each outgoing message to the relay with your login. The relay signs the message and sends it out from its own name. Your phone then needs only a normal internet connection.
 
-- Add the SPF include it gives you to the `jao.life` TXT record, or replace the SPF record with the one it gives you.
-- Add the DKIM TXT record it gives you.
-- Add the DMARC record in `dns-records.md`.
+Sign up with a relay that gives you SMTP login details. Examples are SMTP2GO, Brevo, Resend, Postmark, and Mailgun. At the relay's site, add the domain `jao.life` and finish its domain setup. From the relay's pages, note these values:
 
-Then tell Maddy to send all outgoing mail through the relay. Edit the config inside the container:
+| What you need | Where to find it |
+| --- | --- |
+| SMTP server name | The relay's SMTP or sending page. |
+| Port | Use `465` with TLS, or `587` with STARTTLS. Some relays also give other ports, like `2525`. |
+| User name | The relay's SMTP user name. It may not be `john@jao.life`. |
+| Password | The relay's SMTP password or API key. |
+| SPF, DKIM, and DMARC records | The relay's domain setup page. |
+
+The relay can read your outgoing mail. Pick a company you trust.
+
+### Step 5.1: Add the relay's DNS records
+
+At your DNS provider, add or change these records (see `dns-records.md`):
+
+- **SPF:** keep only one TXT record for `jao.life`. If a record already starts with `v=spf1`, add the relay's `include:` part to that record. Do not add a second SPF record.
+- **DKIM:** add the record from the relay. Some relays ask for CNAME records instead of TXT.
+- **DMARC:** add the record from `dns-records.md`.
+- **Maddy's own DKIM key:** add the TXT record `default._domainkey` with the text from `/var/lib/maddy/dkim_keys/jao.life_default.dns`. Maddy signs your mail before it gives the mail to the relay, so this signature must pass too.
+
+### Step 5.2: Point Maddy at the relay
+
+Open a shell in the container:
 
 ```sh
 proot-distro login mail-phone
 nano /etc/maddy/maddy.conf
 ```
 
-Find the `target.remote outbound_delivery { ... }` block and replace the whole block with these lines, using the relay details:
+Find the block that starts with `target.remote outbound_delivery {` and its closing `}` just above `target.queue remote_queue {`. Replace that whole block with these lines, using the relay's values:
 
 ```text
 target.smtp outbound_delivery {
@@ -225,9 +244,39 @@ target.smtp outbound_delivery {
 }
 ```
 
-If your relay uses STARTTLS on port 587, use `targets tcp://RELAY_SERVER:587` instead.
-Save the file with `Ctrl+O`, Enter, then `Ctrl+X`. Leave the container with `exit`. Stop the server in Termux with `Ctrl+C`, then start it again with `bash start-mail.sh`.
-The settings are checked on start. If maddy reports an error, read the line it names and fix it.
+- Use the exact server name from the relay.
+- The user name and password are the relay's SMTP login, not your phone mailbox password.
+- If the password has a space or `#`, wrap the user name and password in double quotes, like `auth plain "RELAY_USERNAME" "RELAY_PASSWORD"`.
+- If your relay uses STARTTLS on port 587 (or another port), use `targets tcp://RELAY_SERVER:587` instead.
+- Leave the `target.queue remote_queue` block as it is. It sends queued mail to `&outbound_delivery`.
+
+Save the file with `Ctrl+O`, Enter, then `Ctrl+X`. Then check the settings and leave the container:
+
+```sh
+cd /var/lib/maddy
+maddy --config /etc/maddy/maddy.conf verify-config
+exit
+```
+
+It must print `No errors detected`. If it prints an error, read the line it names and fix the file.
+
+If you want a fresh container install to use the relay too, make the same edit in `~/Link-in-bio/phone/maddy.conf`. Setup keeps an existing `/etc/maddy/maddy.conf`, so running `setup-termux.sh` again does not erase your relay edit.
+
+### Step 5.3: Restart the server
+
+In the Termux window that runs the server (or tmux), press `Ctrl+C`. Start it again the way you normally do: `bash start-mail.sh`, `bash start-mail.sh --awake`, or `bash schedule-mail.sh`.
+
+The relay changes how mail leaves the phone, not the battery modes. The server still must run when your mail app sends.
+
+### Step 5.4: Test sending
+
+1. In K-9 Mail, send a message to another address you own, like a Gmail address. Keep the Termux window in view to read the log.
+2. Read the message in the other mailbox. If it does not arrive in a few minutes, read the log. Maddy prints the relay's reply and its error code.
+3. In Gmail, open the message menu and choose **Show original**. SPF, DKIM, and DMARC should each say PASS. Or send a test to [mail-tester.com](https://www.mail-tester.com) and read the score.
+
+If the log says the login failed, the relay user name or password is wrong. If it says the sender is not allowed, add or verify `jao.life` at the relay, and check that the From address is `john@jao.life`. If the connection fails, check the server name and port, and check that the phone has internet.
+
+If the phone is offline, Maddy keeps your mail in its queue and sends it when the phone is back online.
 
 **If you do not use a relay:** your phone must reach port 25 out. Add the SPF record from `dns-records.md`, the DKIM record from `/var/lib/maddy/dkim_keys/jao.life_default.dns`, and the DMARC record. Ask your ISP for a PTR record. Without a PTR record, many receivers will still refuse or filter your mail.
 
