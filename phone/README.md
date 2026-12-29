@@ -304,7 +304,8 @@ If you have no public address or port 25 is blocked, receiving directly on the p
   - whether the Maddy server process runs, and its process number,
   - whether ports `2525`, `4650`, `2587`, and `9930` listen on `127.0.0.1`. The check says hello and goodbye the right way for each port (with TLS on the TLS ports), so it does not add error lines to the server log,
   - the end date of the TLS certificate and how many days are left,
-  - the last log lines.
+  - the last log lines,
+  - the schedule hours in `mail-schedule.conf`. If the time is outside that window and the server is off, the check says this is planned and reports `Health: OK (outside the schedule window, server off as planned)`. If the time is inside the window and the server is off, it reports a problem. If the server runs outside the window, the check tests it as normal.
 
   It ends with `Health: OK` when all checks pass, or with a line that tells you to read the report above. It exits with code 0 when healthy and 1 when not.
 
