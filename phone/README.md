@@ -104,6 +104,7 @@ bash start-mail.sh
 ```
 
 Then press `Ctrl+B`, then `D` to leave it running. To come back, run `tmux attach -t mail`.
+
 ### Battery saver mode (default)
 
 Plain `bash start-mail.sh` does not hold a wake lock. The phone can sleep, so the battery drains very little. The server pauses while the phone sleeps and starts again when you pick up the phone. Mail on the phone itself works each time you open your mail app. Maddy uses almost no power while it waits.
@@ -164,6 +165,13 @@ exec "$HOME/Link-in-bio/phone/schedule-mail.sh" >> "$HOME/mail-boot.log" 2>&1
 Make the file runnable with `chmod +x ~/.termux/boot/start-mail.sh`. This starts the schedule after a reboot, so the server runs from 8:00 to 22:00. To start the server in battery saver mode after a reboot instead, use `start-mail.sh` in place of `schedule-mail.sh`. To start it in always-on mode with no schedule, use `start-mail.sh --awake`.
 
 After a reboot, check the log with `tail -n 20 ~/mail-boot.log`. Do not start a second copy if one is already running (`tmux ls`).
+
+### Battery and charging
+
+The phone does not need a charger for this setup. It runs on its own battery, so plug it in only when you can, like at night.
+The schedule keeps the wake lock off outside the window. From 22:00 to 8:00 the server is off and the phone can sleep. Inside the window the wake lock keeps the CPU awake while the screen is off, which uses more battery than battery saver mode.
+
+If the battery is low, stop the server or use battery saver mode. Mail on the phone still works each time you open your mail app.
 
 ### More ways to save battery
 
