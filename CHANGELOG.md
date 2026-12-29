@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-29
 
+### 01:05 ET
+
+- Show a holiday countdown in the bottom strip all year: it counts down to the next holiday and shows a greeting on the day. The holidays cover US federal holidays plus Valentine's Day, St. Patrick's Day, Easter, Mother's Day, Father's Day, Halloween, and New Year's Eve. Update the README.
+
 ### 00:57 ET
 
 - Keep the banner strip dark at every urgency level and color the countdown and notice text instead, from white to amber, light red, and pink-red as the deadline comes. Remove the brown, red, and maroon strip backgrounds and their unused classes in `css.jao.life/kernel.css`, load the shared style sheet as `kernel.css?v=13` on the Storyline page and bump the Storyline cache to `storyline-v19`. Update the README.

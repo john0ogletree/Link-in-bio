@@ -33,7 +33,7 @@ There is no login and no app to install.
 - Filter buttons named **All**, **Projects**, **Social**, and **Support**.
 - A contact bar under the Resume card with **Email me** and **Copy email**.
 - Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Map, Updates, and Search.
-- A deadline notice strip at the bottom. From 1 December to 1 January, the strip shows a countdown to Christmas, then New Year, on the same line as the notice.
+- A deadline notice strip at the bottom. It also shows a countdown to the next holiday, or a greeting on the holiday itself, on the same line as the notice.
 - A footer with an **About this site** note, an updated date, links to Map, Search, Updates, and the privacy policy, and an **Auto / Light / Dark** theme switch.
 
 ## What this site is made of
