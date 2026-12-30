@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-30
 
+### 15:24 ET
+
+- Add the icon, map, and search pages to `sitemap.xml`.
+
 ### 14:38 ET
 
 - Update the remaining jao.life page titles, labels, and description text to use the GitHub Pages addresses, and bump the page cache to `jao-page-v55`.
