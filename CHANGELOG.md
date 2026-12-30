@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-30
 
+### 09:36 ET
+
+- Make every site load all of its style sheets from `css.jao.life`: move the map, Leaflet, video player, media, and Tip styles there and point each page at them.
+
 ### 09:03 ET
 
 - Restore the regular style sheet on css.jao.life and the matching class names and script hooks across the converted sites instead of the utility-only markup. Keep the reduced-motion banner wrap fix.
