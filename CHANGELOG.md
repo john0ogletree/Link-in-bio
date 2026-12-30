@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-30
 
+### 14:38 ET
+
+- Update the remaining jao.life page titles, labels, and description text to use the GitHub Pages addresses, and bump the page cache to `jao-page-v55`.
+
 ### 13:51 ET
 
 - Move the links page and all sites from jao.life to GitHub Pages. Point page, style, script, icon, media, feed, and manifest links at their new GitHub Pages paths, use `'self'` in the content security policy, update the README, and bump the page cache to `jao-page-v54`.

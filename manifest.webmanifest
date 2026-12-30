@@ -1,7 +1,7 @@
 {
   "name": "John Ogletree — Links",
-  "short_name": "jao.life",
-  "description": "Independent developer, designer and creator — links to projects, socials and the jao.life ecosystem.",
+  "short_name": "john0ogletree.github.io",
+  "description": "Independent developer, designer and creator — links to projects, socials and the john0ogletree.github.io sites.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

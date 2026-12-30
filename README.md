@@ -1,10 +1,10 @@
-# jao.life
+# john0ogletree.github.io/Link-in-bio
 
-My link page at [jao.life](https://john0ogletree.github.io/Link-in-bio).
+My link page at [john0ogletree.github.io/Link-in-bio](https://john0ogletree.github.io/Link-in-bio).
 
 ## In plain words
 
-jao.life is my main page on the web. It works like a single page of links.
+john0ogletree.github.io/Link-in-bio is my main page on the web. It works like a single page of links.
 You can open my resume, find my projects, follow me, or send a tip.
 There is no login and no app to install.
 
@@ -115,6 +115,6 @@ The Pixel 8 and the OnePlus 11 are 4 px apart, so they look the same here.
 
 <img src="https://john0ogletree.github.io/media/jao/og.png" width="520" alt="The share card for the page">
 
-This is `jao/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to jao.life is shared.
+This is `jao/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to john0ogletree.github.io/Link-in-bio is shared.
 
 The phone pictures live in the `media` repo at `john0ogletree.github.io/media`. They show the current page on several phone sizes, with the contact bar and filter buttons.
