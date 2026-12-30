@@ -1,6 +1,6 @@
 # jao.life
 
-My link page at [jao.life](https://jao.life).
+My link page at [jao.life](https://john0ogletree.github.io/Link-in-bio).
 
 ## In plain words
 
@@ -41,11 +41,11 @@ There is no login and no app to install.
 The site uses plain files: `index.html`, `sw.js`, `manifest.webmanifest`, `404.html`, `robots.txt`, and `sitemap.xml`.
 It has no framework, no build step, and no `package.json`.
 
-- The shared style sheets and the links page style sheet come from `css.jao.life`.
-- A small helper script comes from `js.jao.life/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
-- Icons come from `icon.jao.life`. Pictures and the share card come from `media.jao.life`.
-- The bottom notice strip comes from `banner.jao.life`.
-- The tip dialog comes from `tip.jao.life`.
+- The shared style sheets and the links page style sheet come from `john0ogletree.github.io/css`.
+- A small helper script comes from `john0ogletree.github.io/js/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
+- Icons come from `john0ogletree.github.io/icon`. Pictures and the share card come from `john0ogletree.github.io/media`.
+- The bottom notice strip comes from `john0ogletree.github.io/banner`.
+- The tip dialog comes from `john0ogletree.github.io/Tip`.
 
 The page sets no cookies and has no analytics. It saves the theme choice in this browser only, in local storage under `jao-theme`.
 A safety rule on the page limits which other sites it may load files from.
@@ -58,27 +58,27 @@ The worker also clears the banner's saved hide choice, so the strip shows again 
 
 This repo has no submodules. The other seventeen repos are separate. Each one has its own history and no pointer in this repo.
 
-- [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at banner.jao.life.
-- [john0ogletree/calc](https://github.com/john0ogletree/calc) — a private calculator at calc.jao.life.
-- [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at check.jao.life. It looks for hidden signs in a file.
-- [john0ogletree/css](https://github.com/john0ogletree/css) — the shared and per-site style sheets at css.jao.life.
-- [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at js.jao.life.
-- [john0ogletree/map](https://github.com/john0ogletree/map) — a simple map at map.jao.life.
-- [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at storyline.jao.life.
-- [john0ogletree/icon](https://github.com/john0ogletree/icon) — tab icons, home-screen icons, and link card icons at icon.jao.life.
-- [john0ogletree/media](https://github.com/john0ogletree/media) — pictures and share cards at media.jao.life.
-- [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — a daily countdown to midnight at midnight.jao.life.
-- [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at privacy.jao.life.
-- [john0ogletree/resume](https://github.com/john0ogletree/resume) — my resume at resume.jao.life.
-- [john0ogletree/review](https://github.com/john0ogletree/review) — reviews of movies, TV, books, games, and music at review.jao.life.
-- [john0ogletree/search](https://github.com/john0ogletree/search) — a catalog of films, TV, and music with links at search.jao.life.
-- [john0ogletree/Tip](https://github.com/john0ogletree/Tip) — the tip dialog at tip.jao.life.
-- [john0ogletree/updates](https://github.com/john0ogletree/updates) — the list of changes at updates.jao.life.
-- [john0ogletree/video](https://github.com/john0ogletree/video) — a video player utility at video.jao.life.
+- [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at john0ogletree.github.io/banner.
+- [john0ogletree/calc](https://github.com/john0ogletree/calc) — a private calculator at john0ogletree.github.io/calc.
+- [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at john0ogletree.github.io/check. It looks for hidden signs in a file.
+- [john0ogletree/css](https://github.com/john0ogletree/css) — the shared and per-site style sheets at john0ogletree.github.io/css.
+- [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at john0ogletree.github.io/js.
+- [john0ogletree/map](https://github.com/john0ogletree/map) — a simple map at john0ogletree.github.io/map.
+- [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at john0ogletree.github.io/storyline.
+- [john0ogletree/icon](https://github.com/john0ogletree/icon) — tab icons, home-screen icons, and link card icons at john0ogletree.github.io/icon.
+- [john0ogletree/media](https://github.com/john0ogletree/media) — pictures and share cards at john0ogletree.github.io/media.
+- [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — a daily countdown to midnight at john0ogletree.github.io/midnight.
+- [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at john0ogletree.github.io/privacy.
+- [john0ogletree/resume](https://github.com/john0ogletree/resume) — my resume at john0ogletree.github.io/resume.
+- [john0ogletree/review](https://github.com/john0ogletree/review) — reviews of movies, TV, books, games, and music at john0ogletree.github.io/review.
+- [john0ogletree/search](https://github.com/john0ogletree/search) — a catalog of films, TV, and music with links at john0ogletree.github.io/search.
+- [john0ogletree/Tip](https://github.com/john0ogletree/Tip) — the tip dialog at john0ogletree.github.io/Tip.
+- [john0ogletree/updates](https://github.com/john0ogletree/updates) — the list of changes at john0ogletree.github.io/updates.
+- [john0ogletree/video](https://github.com/john0ogletree/video) — a video player utility at john0ogletree.github.io/video.
 
 ## Updates sync
 
-`updates.jao.life` builds its page and RSS feed from the saved changes (commits) in all seventeen repos.
+`john0ogletree.github.io/updates` builds its page and RSS feed from the saved changes (commits) in all seventeen repos.
 Each commit is one entry, newest first. Robot commits and merge commits are hidden.
 The `updates` repo runs the sync every 15 minutes. A new commit shows on the next run.
 No other repo has a workflow or a secret for it.
@@ -94,27 +94,27 @@ On a screen under 360 px tall, such as a watch, the tip button moves aside. The 
 
 At 240 px wide and below, the page leaves extra clear space at the end. The bottom notice strip then does not cover the Privacy policy link.
 
-The notice strip is in its own repo at `banner.jao.life`. The strip stays dark. Its countdown and notice text get warmer as the deadline comes: white while the date is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
+The notice strip is in its own repo at `john0ogletree.github.io/banner`. The strip stays dark. Its countdown and notice text get warmer as the deadline comes: white while the date is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
 On that day, the words also move to the past tense. The banner handles that itself. This page only loads its script.
 
 ## Phone sizes
 
-<img src="https://media.jao.life/jao/phones.png" width="760" alt="The link page on six phone sizes, from the iPhone 4 to the Surface Duo">
+<img src="https://john0ogletree.github.io/media/jao/phones.png" width="760" alt="The link page on six phone sizes, from the iPhone 4 to the Surface Duo">
 
 iPhone 4 (320 × 480), iPhone SE (375 × 667), iPhone 15 (393 × 852), iPhone 15 Pro Max (430 × 932), Galaxy Z Flip (415 × 1015), and Surface Duo (540 × 720).
 Every phone is drawn at the same scale, so a 320 px phone looks smaller than a 540 px phone.
 
 ## Android sizes
 
-<img src="https://media.jao.life/jao/phones-android.png" width="760" alt="The link page on four Android phone sizes">
+<img src="https://john0ogletree.github.io/media/jao/phones-android.png" width="760" alt="The link page on four Android phone sizes">
 
 Galaxy S23 (360 × 780), Pixel 8 (412 × 915), Pixel 8 Pro (448 × 998), and OnePlus 11 (412 × 919).
 The Pixel 8 and the OnePlus 11 are 4 px apart, so they look the same here.
 
 ## Share card
 
-<img src="https://media.jao.life/jao/og.png" width="520" alt="The share card for the page">
+<img src="https://john0ogletree.github.io/media/jao/og.png" width="520" alt="The share card for the page">
 
 This is `jao/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to jao.life is shared.
 
-The phone pictures live in the `media` repo at `media.jao.life`. They show the current page on several phone sizes, with the contact bar and filter buttons.
+The phone pictures live in the `media` repo at `john0ogletree.github.io/media`. They show the current page on several phone sizes, with the contact bar and filter buttons.

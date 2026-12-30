@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jao.life/sitemap.xml
+Sitemap: https://john0ogletree.github.io/Link-in-bio/sitemap.xml

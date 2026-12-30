@@ -2,20 +2,20 @@
   "name": "John Ogletree — Links",
   "short_name": "jao.life",
   "description": "Independent developer, designer and creator — links to projects, socials and the jao.life ecosystem.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b0d0c",
   "theme_color": "#0b0d0c",
   "icons": [
     {
-      "src": "https://icon.jao.life/jao/icon-192.png",
+      "src": "https://john0ogletree.github.io/icon/jao/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://icon.jao.life/jao/icon-512.png",
+      "src": "https://john0ogletree.github.io/icon/jao/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -23,14 +23,14 @@
   ],
   "screenshots": [
     {
-      "src": "https://media.jao.life/jao/screenshot-phone.png",
+      "src": "https://john0ogletree.github.io/media/jao/screenshot-phone.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "The link page on a phone: the resume card, contact bar, filter buttons and link cards"
     },
     {
-      "src": "https://media.jao.life/jao/screenshot-wide.png",
+      "src": "https://john0ogletree.github.io/media/jao/screenshot-wide.png",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
