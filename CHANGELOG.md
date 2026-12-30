@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-30
 
+### 12:18 ET
+
+- Remove all utility classes from the jao.life pages and style sheets. Use semantic class names in every page, script, and CSS file; the shared `kernel.css` now has only base component styles with no utility layer. Bump the page cache to `jao-page-v51`.
+
 ### 10:01 ET
 
 - Split `css.jao.life/kernel.css` into a shared core and per-site style sheets. The links page now loads `links.css` and the service worker keeps it for offline use.
@@ -29,7 +33,6 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 ### 18:40 ET
 
 - Make `kernel.css` utility-only: remove every defined shared and page class, move page colour and font settings to `data-page` attribute selectors, use `data-*` attributes for script hooks, and add the missing single-purpose utilities. Convert every site's markup and scripts to utility classes. Update the READMEs, changelogs and caches in all sites.
-
 
 - Show a holiday countdown in the bottom strip all year: it counts down to the next holiday and shows a greeting on the day. The holidays cover US federal holidays plus Valentine's Day, St. Patrick's Day, Easter, Mother's Day, Father's Day, Halloween, and New Year's Eve. Update the README.
 
