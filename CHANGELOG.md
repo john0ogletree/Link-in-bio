@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-30
 
+### 15:34 ET
+
+- Update the Bluesky profile links in `index.html` to the new handle `john0ogletree.bsky.social`, and bump the page cache to `jao-page-v56`.
+
 ### 15:24 ET
 
 - Add the icon, map, and search pages to `sitemap.xml`.
