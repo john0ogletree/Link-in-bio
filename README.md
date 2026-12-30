@@ -43,7 +43,7 @@ It has no framework, no build step, and no `package.json`.
 
 - The shared style sheets and the links page style sheet come from `css.jao.life`.
 - A small helper script comes from `js.jao.life/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
-- Pictures, icons, and the share card come from `media.jao.life`.
+- Icons come from `icon.jao.life`. Pictures and the share card come from `media.jao.life`.
 - The bottom notice strip comes from `banner.jao.life`.
 - The tip dialog comes from `tip.jao.life`.
 
@@ -56,7 +56,7 @@ The worker also clears the banner's saved hide choice, so the strip shows again 
 
 ## Other repositories (project folders)
 
-This repo has no submodules. The other sixteen repos are separate. Each one has its own history and no pointer in this repo.
+This repo has no submodules. The other seventeen repos are separate. Each one has its own history and no pointer in this repo.
 
 - [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at banner.jao.life.
 - [john0ogletree/calc](https://github.com/john0ogletree/calc) — a private calculator at calc.jao.life.
@@ -65,7 +65,8 @@ This repo has no submodules. The other sixteen repos are separate. Each one has 
 - [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at js.jao.life.
 - [john0ogletree/map](https://github.com/john0ogletree/map) — a simple map at map.jao.life.
 - [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at storyline.jao.life.
-- [john0ogletree/media](https://github.com/john0ogletree/media) — pictures, icons, and share cards at media.jao.life.
+- [john0ogletree/icon](https://github.com/john0ogletree/icon) — tab icons, home-screen icons, and link card icons at icon.jao.life.
+- [john0ogletree/media](https://github.com/john0ogletree/media) — pictures and share cards at media.jao.life.
 - [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — a daily countdown to midnight at midnight.jao.life.
 - [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at privacy.jao.life.
 - [john0ogletree/resume](https://github.com/john0ogletree/resume) — my resume at resume.jao.life.

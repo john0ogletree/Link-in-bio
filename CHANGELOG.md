@@ -4,6 +4,9 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-30
 
+### 12:47 ET
+
+- Load icons from `icon.jao.life` instead of `media.jao.life`, allow `icon.jao.life` in the content security policy image list, and bump the page cache to `jao-page-v52`.
 ### 12:18 ET
 
 - Remove all utility classes from the jao.life pages and style sheets. Use semantic class names in every page, script, and CSS file; the shared `kernel.css` now has only base component styles with no utility layer. Bump the page cache to `jao-page-v51`.
