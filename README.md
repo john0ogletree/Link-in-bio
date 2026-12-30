@@ -43,7 +43,7 @@ It has no framework, no build step, and no `package.json`.
 
 - The shared style sheets and the links page style sheet come from `john0ogletree.github.io/css`.
 - A small helper script comes from `john0ogletree.github.io/js/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
-- Icons come from `john0ogletree.github.io/icon`. Pictures and the share card come from `john0ogletree.github.io/media`.
+- Icons come from `john0ogletree.github.io/icon`. Pictures and share cards come from separate single-image repos under `john0ogletree.github.io`, listed at `john0ogletree.github.io/media`.
 - The bottom notice strip comes from `john0ogletree.github.io/banner`.
 - The tip dialog comes from `john0ogletree.github.io/Tip`.
 
@@ -56,7 +56,7 @@ The worker also clears the banner's saved hide choice, so the strip shows again 
 
 ## Other repositories (project folders)
 
-This repo has no submodules. The other sixteen repos are separate. Each one has its own history and no pointer in this repo.
+This repo has no submodules. The other fifty-one repos are separate. Each one has its own history and no pointer in this repo.
 
 - [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at john0ogletree.github.io/banner.
 - [john0ogletree/calc](https://github.com/john0ogletree/calc) — a private calculator at john0ogletree.github.io/calc.
@@ -65,7 +65,8 @@ This repo has no submodules. The other sixteen repos are separate. Each one has 
 - [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at john0ogletree.github.io/js.
 - [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at john0ogletree.github.io/storyline.
 - [john0ogletree/icon](https://github.com/john0ogletree/icon) — tab icons, home-screen icons, and link card icons at john0ogletree.github.io/icon.
-- [john0ogletree/media](https://github.com/john0ogletree/media) — pictures and share cards at john0ogletree.github.io/media.
+- [john0ogletree/media](https://github.com/john0ogletree/media) — the pictures gallery at john0ogletree.github.io/media. Each picture is also in its own single-file repo.
+- Single-image repos: `calc-og`, `calc-screenshot-phone`, `calc-screenshot-wide`, `check-og`, `check-screenshot-phone`, `check-screenshot-wide`, `jao-og`, `jao-phones`, `jao-phones-android`, `jao-screenshot-phone`, `jao-screenshot-wide`, `midnight-og`, `midnight-screenshot-phone`, `midnight-screenshot-wide`, `og`, `privacy-og`, `privacy-screenshot-phone`, `privacy-screenshot-wide`, `resume-og`, `resume-phones`, `resume-phones-android`, `resume-print-a4`, `resume-print-head`, `resume-screenshot-phone`, `resume-screenshot-wide`, `review-avengers-doomsday`, `review-frasier`, `review-og`, `screenshot-phone`, `screenshot-wide`, `storyline-og`, `storyline-screenshot-phone`, `storyline-screenshot-wide`, `tip-og`, `video-og` — one picture each at its repo root and at john0ogletree.github.io/<repo>/<file>.
 - [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — a daily countdown to midnight at john0ogletree.github.io/midnight.
 - [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at john0ogletree.github.io/privacy.
 - [john0ogletree/resume](https://github.com/john0ogletree/resume) — my resume at john0ogletree.github.io/resume.
@@ -77,7 +78,7 @@ This repo has no submodules. The other sixteen repos are separate. Each one has 
 
 ## Updates sync
 
-`john0ogletree.github.io/updates` builds its page and RSS feed from the saved changes (commits) in all sixteen repos.
+`john0ogletree.github.io/updates` builds its page and RSS feed from the saved changes (commits) in all fifty-one repos.
 Each commit is one entry, newest first. Robot commits and merge commits are hidden.
 The `updates` repo runs the sync every 15 minutes. A new commit shows on the next run.
 No other repo has a workflow or a secret for it.
@@ -98,22 +99,22 @@ On that day, the words also move to the past tense. The banner handles that itse
 
 ## Phone sizes
 
-<img src="https://john0ogletree.github.io/media/jao/phones.png" width="760" alt="The link page on six phone sizes, from the iPhone 4 to the Surface Duo">
+<img src="https://john0ogletree.github.io/jao-phones/phones.png" width="760" alt="The link page on six phone sizes, from the iPhone 4 to the Surface Duo">
 
 iPhone 4 (320 × 480), iPhone SE (375 × 667), iPhone 15 (393 × 852), iPhone 15 Pro Max (430 × 932), Galaxy Z Flip (415 × 1015), and Surface Duo (540 × 720).
 Every phone is drawn at the same scale, so a 320 px phone looks smaller than a 540 px phone.
 
 ## Android sizes
 
-<img src="https://john0ogletree.github.io/media/jao/phones-android.png" width="760" alt="The link page on four Android phone sizes">
+<img src="https://john0ogletree.github.io/jao-phones-android/phones-android.png" width="760" alt="The link page on four Android phone sizes">
 
 Galaxy S23 (360 × 780), Pixel 8 (412 × 915), Pixel 8 Pro (448 × 998), and OnePlus 11 (412 × 919).
 The Pixel 8 and the OnePlus 11 are 4 px apart, so they look the same here.
 
 ## Share card
 
-<img src="https://john0ogletree.github.io/media/jao/og.png" width="520" alt="The share card for the page">
+<img src="https://john0ogletree.github.io/jao-og/og.png" width="520" alt="The share card for the page">
 
-This is `jao/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to john0ogletree.github.io/Link-in-bio is shared.
+This is `og.png` in the `jao-og` repo, 1200 × 630. It is the picture that other sites show when a link to john0ogletree.github.io/Link-in-bio is shared.
 
-The phone pictures live in the `media` repo at `john0ogletree.github.io/media`. They show the current page on several phone sizes, with the contact bar and filter buttons.
+The phone pictures live in the single-image repos `jao-phones` and `jao-phones-android` at `john0ogletree.github.io/jao-phones` and `john0ogletree.github.io/jao-phones-android`. They show the current page on several phone sizes, with the contact bar and filter buttons.

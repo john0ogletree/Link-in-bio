@@ -23,14 +23,14 @@
   ],
   "screenshots": [
     {
-      "src": "https://john0ogletree.github.io/media/jao/screenshot-phone.png",
+      "src": "https://john0ogletree.github.io/jao-screenshot-phone/screenshot-phone.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "The link page on a phone: the resume card, contact bar, filter buttons and link cards"
     },
     {
-      "src": "https://john0ogletree.github.io/media/jao/screenshot-wide.png",
+      "src": "https://john0ogletree.github.io/jao-screenshot-wide/screenshot-wide.png",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
