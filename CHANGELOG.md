@@ -2,6 +2,12 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-30
+
+### 09:03 ET
+
+- Restore the regular style sheet on css.jao.life and the matching class names and script hooks across the converted sites instead of the utility-only markup. Keep the reduced-motion banner wrap fix.
+
 ## 2026-12-29
 
 ### 23:19 ET
