@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-29
 
+### 23:19 ET
+
+- Fix the banner on narrow phones with reduced motion on: wrap the countdown and announcement instead of cutting off the announcement, and add the matching wrap utilities to `css.jao.life/kernel.css`.
+
 ### 23:11 ET
 
 - Fix the layout and script problems found in browser checks of the utility-only sites: restore the manual Light and Dark theme colors and print colors in `css.jao.life/kernel.css`, fix calculator key colors and error spacing, links page spacing, duplicate `font-inherit` rules, the banner countdown under reduced motion, theme switch spacing, tip card title line height, the privacy and resume content security policy hashes, centered calculator and Midnight badges, video badge letter spacing, and media footer colors. Update the changelogs in the changed sites.
