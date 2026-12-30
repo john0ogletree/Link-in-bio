@@ -32,9 +32,9 @@ There is no login and no app to install.
 - A large **Resume** button and a stack of link cards.
 - Filter buttons named **All**, **Projects**, **Social**, and **Support**.
 - A contact bar under the Resume card with **Email me** and **Copy email**.
-- Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Map, Updates, Search, and Icons.
+- Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Updates, Search, and Icons.
 - A deadline notice strip at the bottom. It also shows a countdown to the next holiday, or a greeting on the holiday itself, on the same line as the notice.
-- A footer with an **About this site** note, an updated date, links to Map, Search, Updates, and the privacy policy, and an **Auto / Light / Dark** theme switch.
+- A footer with an **About this site** note, an updated date, links to Search, Updates, and the privacy policy, and an **Auto / Light / Dark** theme switch.
 
 ## What this site is made of
 
@@ -56,14 +56,13 @@ The worker also clears the banner's saved hide choice, so the strip shows again 
 
 ## Other repositories (project folders)
 
-This repo has no submodules. The other seventeen repos are separate. Each one has its own history and no pointer in this repo.
+This repo has no submodules. The other sixteen repos are separate. Each one has its own history and no pointer in this repo.
 
 - [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at john0ogletree.github.io/banner.
 - [john0ogletree/calc](https://github.com/john0ogletree/calc) — a private calculator at john0ogletree.github.io/calc.
 - [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at john0ogletree.github.io/check. It looks for hidden signs in a file.
 - [john0ogletree/css](https://github.com/john0ogletree/css) — the shared and per-site style sheets at john0ogletree.github.io/css.
 - [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at john0ogletree.github.io/js.
-- [john0ogletree/map](https://github.com/john0ogletree/map) — a simple map at john0ogletree.github.io/map.
 - [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at john0ogletree.github.io/storyline.
 - [john0ogletree/icon](https://github.com/john0ogletree/icon) — tab icons, home-screen icons, and link card icons at john0ogletree.github.io/icon.
 - [john0ogletree/media](https://github.com/john0ogletree/media) — pictures and share cards at john0ogletree.github.io/media.
@@ -78,7 +77,7 @@ This repo has no submodules. The other seventeen repos are separate. Each one ha
 
 ## Updates sync
 
-`john0ogletree.github.io/updates` builds its page and RSS feed from the saved changes (commits) in all seventeen repos.
+`john0ogletree.github.io/updates` builds its page and RSS feed from the saved changes (commits) in all sixteen repos.
 Each commit is one entry, newest first. Robot commits and merge commits are hidden.
 The `updates` repo runs the sync every 15 minutes. A new commit shows on the next run.
 No other repo has a workflow or a secret for it.
