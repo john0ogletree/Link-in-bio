@@ -41,7 +41,7 @@ There is no login and no app to install.
 The site uses plain files: `index.html`, `sw.js`, `manifest.webmanifest`, `404.html`, `robots.txt`, and `sitemap.xml`.
 It has no framework, no build step, and no `package.json`.
 
-- The shared style sheet comes from `css.jao.life`.
+- The shared style sheets and the links page style sheet come from `css.jao.life`.
 - A small helper script comes from `js.jao.life/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
 - Pictures, icons, and the share card come from `media.jao.life`.
 - The bottom notice strip comes from `banner.jao.life`.
@@ -50,7 +50,7 @@ It has no framework, no build step, and no `package.json`.
 The page sets no cookies and has no analytics. It saves the theme choice in this browser only, in local storage under `jao-theme`.
 A safety rule on the page limits which other sites it may load files from.
 
-A **service worker** saves a copy of the page, the shared style sheet, and the shared files in your browser.
+A **service worker** saves a copy of the page, the shared style sheets, and the shared files in your browser.
 This lets the page open on a slow or missing connection. When a new copy replaces an old one, an open tab reloads once so old styles do not stay on screen.
 The worker also clears the banner's saved hide choice, so the strip shows again on each visit.
 
@@ -61,7 +61,7 @@ This repo has no submodules. The other sixteen repos are separate. Each one has 
 - [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at banner.jao.life.
 - [john0ogletree/calc](https://github.com/john0ogletree/calc) — a private calculator at calc.jao.life.
 - [john0ogletree/check](https://github.com/john0ogletree/check) — the Origin Checker at check.jao.life. It looks for hidden signs in a file.
-- [john0ogletree/css](https://github.com/john0ogletree/css) — the shared style sheet at css.jao.life.
+- [john0ogletree/css](https://github.com/john0ogletree/css) — the shared and per-site style sheets at css.jao.life.
 - [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at js.jao.life.
 - [john0ogletree/map](https://github.com/john0ogletree/map) — a simple map at map.jao.life.
 - [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at storyline.jao.life.

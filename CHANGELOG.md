@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-30
 
+### 10:01 ET
+
+- Split `css.jao.life/kernel.css` into a shared core and per-site style sheets. The links page now loads `links.css` and the service worker keeps it for offline use.
+
 ### 09:36 ET
 
 - Make every site load all of its style sheets from `css.jao.life`: move the map, Leaflet, video player, media, and Tip styles there and point each page at them.
