@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-31
 
+### 15:46 ET
+
+- Add the Minesweeper link card and the Minesweeper share card picture card to the link page, add the new repo and picture repo to the README, update the repo and picture counts, and bump the page cache to `jao-page-v61`.
+
 ### 15:18 ET
 
 - Make the link page fill the screen at every width by dropping the 600 px column cap in `links.css`, update the README, and bump the page cache to `jao-page-v60`.
