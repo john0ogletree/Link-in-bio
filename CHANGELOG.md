@@ -2,6 +2,12 @@
 
 Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first. Changes on the same day are split into time blocks.
 
+## 2026-12-31
+
+### 15:07 ET
+
+- Add 35 picture link cards to the link page, one for each picture in the single-image repos, with a small picture tile, the picture title, and its repo and file. Add a **Pictures** filter chip to show them. Update the README and bump the page cache to `jao-page-v59`.
+
 ## 2026-12-30
 
 ### 16:31 ET

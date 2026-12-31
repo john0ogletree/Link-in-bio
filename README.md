@@ -30,9 +30,10 @@ There is no login and no app to install.
 - A round profile picture, my name, and a short bio.
 - A notice that the site is still a work in progress.
 - A large **Resume** button and a stack of link cards.
-- Filter buttons named **All**, **Projects**, **Social**, and **Support**.
+- Filter buttons named **All**, **Projects**, **Social**, **Support**, and **Pictures**.
 - A contact bar under the Resume card with **Email me** and **Copy email**.
 - Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Updates, Search, and Icons.
+- Picture link cards for the 35 pictures in the single-image repos: share cards, install screenshots, phone strips, print views, and review covers. Each card shows a small tile of the picture and links to the picture file. The **Pictures** filter chip shows only these cards.
 - A deadline notice strip at the bottom. It also shows a countdown to the next holiday, or a greeting on the holiday itself, on the same line as the notice.
 - A footer with an **About this site** note, an updated date, links to Search, Updates, and the privacy policy, and an **Auto / Light / Dark** theme switch.
 
