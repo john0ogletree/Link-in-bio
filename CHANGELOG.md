@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-31
 
+### 15:18 ET
+
+- Make the link page fill the screen at every width by dropping the 600 px column cap in `links.css`, update the README, and bump the page cache to `jao-page-v60`.
+
 ### 15:07 ET
 
 - Add 35 picture link cards to the link page, one for each picture in the single-image repos, with a small picture tile, the picture title, and its repo and file. Add a **Pictures** filter chip to show them. Update the README and bump the page cache to `jao-page-v59`.

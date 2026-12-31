@@ -86,7 +86,7 @@ No other repo has a workflow or a secret for it.
 
 ## Screen sizes
 
-The page is one centered column up to 600 px wide. It starts with the profile header, then the Resume button, the link cards, and the privacy link.
+The page fills the full screen width and has no column cap. It starts with the profile header, then the Resume button, the link cards, and the privacy link.
 The page fills the screen at every width. Text, spacing, and padding grow with the screen width.
 
 The page has no sideways scroll from 200 px to 2560 px.
