@@ -6,7 +6,7 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ### 15:50 ET
 
-- Add the Minesweeper phone and wide screenshot picture cards, add the two new screenshot repos to the README, update the repo and picture counts, and bump the page cache to `jao-page-v62`.
+- Add the Minesweeper phone and wide screenshot picture cards, add the two new screenshot repos to the README, update the repo and picture counts, update the footer date to 31 December 2026, and bump the page cache to `jao-page-v63`.
 
 ### 15:46 ET
 
