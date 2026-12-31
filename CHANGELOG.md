@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-31
 
+### 16:36 ET
+
+- Redraw the Origin Checker and Privacy Policy install screenshots from the live full-width pages, so the wide pictures no longer show the old centered column. The privacy picture now shows the 31 December 2026 date and the Minesweeper mention. Note the redrawn pictures in the media README.
+
 ### 15:50 ET
 
 - Add the Minesweeper phone and wide screenshot picture cards, add the two new screenshot repos to the README, update the repo and picture counts, update the footer date to 31 December 2026, and bump the page cache to `jao-page-v63`.
