@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-31
 
+### 18:30 ET
+
+- Add the Snake site at john0ogletree.github.io/snake with its own repo and the classic game: arrow keys and touch controls to steer, a score, and a best score saved in this browser only under `jao-snake-best`. Add the Snake icons, the `snake.css` page styles, the Snake share card and phone and wide install screenshots, the Snake link card and three picture cards on the link page, a sitemap entry, and a privacy policy note. Add the new repos to the README and the picture check, update the repo and picture counts, and bump the page cache to `jao-page-v64`.
+
 ### 16:36 ET
 
 - Redraw the Origin Checker and Privacy Policy install screenshots from the live full-width pages, so the wide pictures no longer show the old centered column. The privacy picture now shows the 31 December 2026 date and the Minesweeper mention. Note the redrawn pictures in the media README.
