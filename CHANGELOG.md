@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 17:36 ET
+
+- Add the shared search box from `search.embed.js` to every other site except the games: it filters the cards on Pictures and Icons, filters the change entries on Updates, and highlights matching words in the page text on Calculator, Origin Checker, Storyline, Midnight, Privacy Policy, Resume, Video, Tip, Markdown Preview, Notes Pad, and Flash Cards. Move the search box styles from `links.css` to `kernel.css`, update the `search` script and README, and bump the page cache on each site that keeps one.
+
 ### 16:48 ET
 
 - Add autocomplete to the link search box from the `search` repo: a list of card titles and badge names shows under the field as you type, with arrow keys, Enter or Tab, or a tap to pick one. Add the list styles to `links.css` and note it in the README.

@@ -46,7 +46,7 @@ It has no framework, no build step, and no `package.json`.
 - The shared style sheets and the links page style sheet come from `john0ogletree.github.io/css`.
 - A small helper script comes from `john0ogletree.github.io/js/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
 - Icons come from `john0ogletree.github.io/icon`. Pictures and share cards come from separate single-image repos under `john0ogletree.github.io`, listed at `john0ogletree.github.io/media`.
-- The search box script comes from `john0ogletree.github.io/search/search.embed.js`. It adds the search field and narrows the link cards. It keeps nothing and sends nothing.
+- The search box script comes from `john0ogletree.github.io/search/search.embed.js`. It adds the search field and narrows the link cards. Every other site except the games loads the same script: list pages filter their cards or change entries, and text pages highlight the matching words. It keeps nothing and sends nothing. Its styles are in `kernel.css`.
 - The bottom notice strip comes from `john0ogletree.github.io/banner`.
 - The tip dialog comes from `john0ogletree.github.io/Tip`.
 
