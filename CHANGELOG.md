@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 16:48 ET
+
+- Add autocomplete to the link search box from the `search` repo: a list of card titles and badge names shows under the field as you type, with arrow keys, Enter or Tab, or a tap to pick one. Add the list styles to `links.css` and note it in the README.
+
 ### 16:38 ET
 
 - Add the `/` key to jump to the link search box, keep Escape to clear it, and show a small `/` key hint inside the empty field on a device with a mouse or trackpad. Add the hint styles to `links.css` and update both READMEs.

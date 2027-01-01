@@ -30,7 +30,7 @@ There is no login and no app to install.
 - A round profile picture, my name, and a short bio.
 - A notice that the site is still a work in progress.
 - A large **Resume** button and a stack of link cards.
-- A search box above the filter buttons. It narrows the link cards as you type and works with the filter buttons. It looks in each card's words and in its Android badge words, such as Android 16 and Baklava. Press `/` to jump to the search box. Escape clears it. On a device with a mouse or trackpad, a small `/` key hint shows inside the empty field.
+- A search box above the filter buttons. It narrows the link cards as you type and works with the filter buttons. It looks in each card's words and in its Android badge words, such as Android 16 and Baklava. Press `/` to jump to the search box. Escape clears it. On a device with a mouse or trackpad, a small `/` key hint shows inside the empty field. As you type, a short list of suggestions shows under the field. Pick one with the arrow keys and Enter or Tab, or tap it.
 - Filter buttons named **All**, **Projects**, **Social**, **Support**, and **Pictures**.
 - A contact bar under the Resume card with **Email me** and **Copy email**.
 - Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Updates, Search, Icons, Minesweeper, Snake, 2048, and Markdown Preview.
