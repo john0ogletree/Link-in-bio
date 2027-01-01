@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 01:19 ET
+
+- Move the Tip share card to `tip-og/og-v2.png` and point the Tip page share links, the pictures page and the link page at the new address, so old copies with Chime stop showing. Bump the page caches to `jao-page-v67` and `media-page-v53`.
+
 ### 00:50 ET
 
 - Remove Chime from the tip card and the payment text on the link page. The tip dialog now offers PayPal, Cash App, Venmo and Bitcoin. Redraw the Tip share card without Chime and update its alt text on the pictures page, and bump the page caches to `jao-page-v66` and `media-page-v52`.
