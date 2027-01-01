@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 16:38 ET
+
+- Add the `/` key to jump to the link search box, keep Escape to clear it, and show a small `/` key hint inside the empty field on a device with a mouse or trackpad. Add the hint styles to `links.css` and update both READMEs.
+
 ### 16:24 ET
 
 - Add a search box to the link page from the `search` repo (`search.embed.js`). It filters the link cards as you type, looks in each card's words and its Android badge words, and works with the group filter buttons. Add the search box styles to `links.css`, note it in the README, and bump the page cache to `jao-page-v69`.
