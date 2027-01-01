@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 16:24 ET
+
+- Add a search box to the link page from the `search` repo (`search.embed.js`). It filters the link cards as you type, looks in each card's words and its Android badge words, and works with the group filter buttons. Add the search box styles to `links.css`, note it in the README, and bump the page cache to `jao-page-v69`.
+
 ### 16:05 ET
 
 - Add the Markdown Preview site at john0ogletree.github.io/markdown with its own repo and the tool: type Markdown on the left and see the formatted result on the right, with headings, bold and italic text, inline code, code blocks, bullet and numbered lists, quotes, divider lines, and http and https links only. Typed HTML shows as plain text. Add a Clear button, a draft saved in this browser only under `jao-markdown-draft`, and an offline copy named `markdown-v1`. Add `markdown.css`, the Markdown Preview icons, the share card and the phone and wide install screenshots, the Markdown Preview link card and three picture cards on the link page, a sitemap entry, and a privacy policy note. Add the new repos to the README and the picture check, update the repo and picture counts, update the footer date to January 1, 2027, and bump the page cache to `jao-page-v68`.

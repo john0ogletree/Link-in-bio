@@ -30,6 +30,7 @@ There is no login and no app to install.
 - A round profile picture, my name, and a short bio.
 - A notice that the site is still a work in progress.
 - A large **Resume** button and a stack of link cards.
+- A search box above the filter buttons. It narrows the link cards as you type and works with the filter buttons. It looks in each card's words and in its Android badge words, such as Android 16 and Baklava.
 - Filter buttons named **All**, **Projects**, **Social**, **Support**, and **Pictures**.
 - A contact bar under the Resume card with **Email me** and **Copy email**.
 - Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Updates, Search, Icons, Minesweeper, Snake, 2048, and Markdown Preview.
@@ -45,6 +46,7 @@ It has no framework, no build step, and no `package.json`.
 - The shared style sheets and the links page style sheet come from `john0ogletree.github.io/css`.
 - A small helper script comes from `john0ogletree.github.io/js/site.js?v=1`. It adds the theme switch and handles copy, share, and print buttons.
 - Icons come from `john0ogletree.github.io/icon`. Pictures and share cards come from separate single-image repos under `john0ogletree.github.io`, listed at `john0ogletree.github.io/media`.
+- The search box script comes from `john0ogletree.github.io/search/search.embed.js`. It adds the search field and narrows the link cards. It keeps nothing and sends nothing.
 - The bottom notice strip comes from `john0ogletree.github.io/banner`.
 - The tip dialog comes from `john0ogletree.github.io/Tip`.
 
@@ -93,6 +95,7 @@ No other repo has a workflow or a secret for it.
 The page fills the full screen width and has no column cap. It starts with the profile header, then the Resume button, the link cards, and the privacy link.
 The page fills the screen at every width. Text, spacing, and padding grow with the screen width.
 
+The search box is at least 44 px tall and has no sideways scroll at 240 px wide.
 The page has no sideways scroll from 200 px to 2560 px.
 
 On a screen under 360 px tall, such as a watch, the tip button moves aside. The deadline notice stays at the bottom on one short line and rolls across the strip.
