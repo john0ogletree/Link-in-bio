@@ -32,8 +32,8 @@ There is no login and no app to install.
 - A large **Resume** button and a stack of link cards.
 - Filter buttons named **All**, **Projects**, **Social**, **Support**, and **Pictures**.
 - A contact bar under the Resume card with **Email me** and **Copy email**.
-- Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Updates, Search, Icons, Minesweeper, Snake, and 2048.
-- Picture link cards for the 44 pictures in the single-image repos: share cards, install screenshots, phone strips, print views, and review covers. Each card shows a small tile of the picture and links to the picture file. The **Pictures** filter chip shows only these cards.
+- Link cards for projects, social sites, and support causes. The project cards include my resume, Origin Checker, Calculator, Midnight, Storyline, Video, Reviews, Updates, Search, Icons, Minesweeper, Snake, 2048, and Markdown Preview.
+- Picture link cards for the 47 pictures in the single-image repos: share cards, install screenshots, phone strips, print views, and review covers. Each card shows a small tile of the picture and links to the picture file. The **Pictures** filter chip shows only these cards.
 - A deadline notice strip at the bottom. It also shows a countdown to the next holiday, or a greeting on the holiday itself, on the same line as the notice.
 - A footer with an **About this site** note, an updated date, links to Search, Updates, and the privacy policy, and an **Auto / Light / Dark** theme switch.
 
@@ -57,7 +57,7 @@ The worker also clears the banner's saved hide choice, so the strip shows again 
 
 ## Other repositories (project folders)
 
-This repo has no submodules. The other sixty-three repos are separate. Each one has its own history and no pointer in this repo.
+This repo has no submodules. The other sixty-seven repos are separate. Each one has its own history and no pointer in this repo.
 
 - [john0ogletree/2048](https://github.com/john0ogletree/2048) — a 2048 tile puzzle at john0ogletree.github.io/2048.
 - [john0ogletree/banner](https://github.com/john0ogletree/banner) — the deadline notice strip at john0ogletree.github.io/banner.
@@ -67,8 +67,9 @@ This repo has no submodules. The other sixty-three repos are separate. Each one 
 - [john0ogletree/js](https://github.com/john0ogletree/js) — the shared helper script at john0ogletree.github.io/js.
 - [john0ogletree/storyline](https://github.com/john0ogletree/storyline) — a tool to write a text update for Instagram at john0ogletree.github.io/storyline.
 - [john0ogletree/icon](https://github.com/john0ogletree/icon) — tab icons, home-screen icons, and link card icons at john0ogletree.github.io/icon.
+- [john0ogletree/markdown](https://github.com/john0ogletree/markdown) — Markdown Preview, a simple text tool at john0ogletree.github.io/markdown.
 - [john0ogletree/media](https://github.com/john0ogletree/media) — the pictures gallery at john0ogletree.github.io/media. Each picture is also in its own single-file repo.
-- Single-image repos: `2048-og`, `2048-screenshot-phone`, `2048-screenshot-wide`, `calc-og`, `calc-screenshot-phone`, `calc-screenshot-wide`, `check-og`, `check-screenshot-phone`, `check-screenshot-wide`, `jao-og`, `jao-phones`, `jao-phones-android`, `jao-screenshot-phone`, `jao-screenshot-wide`, `midnight-og`, `midnight-screenshot-phone`, `midnight-screenshot-wide`, `minesweeper-og`, `minesweeper-screenshot-phone`, `minesweeper-screenshot-wide`, `snake-og`, `snake-screenshot-phone`, `snake-screenshot-wide`, `og`, `privacy-og`, `privacy-screenshot-phone`, `privacy-screenshot-wide`, `resume-og`, `resume-phones`, `resume-phones-android`, `resume-print-a4`, `resume-print-head`, `resume-screenshot-phone`, `resume-screenshot-wide`, `review-avengers-doomsday`, `review-frasier`, `review-og`, `screenshot-phone`, `screenshot-wide`, `storyline-og`, `storyline-screenshot-phone`, `storyline-screenshot-wide`, `tip-og`, `video-og` — one picture each at its repo root and at john0ogletree.github.io/<repo>/<file>.
+- Single-image repos: `2048-og`, `2048-screenshot-phone`, `2048-screenshot-wide`, `calc-og`, `calc-screenshot-phone`, `calc-screenshot-wide`, `check-og`, `check-screenshot-phone`, `check-screenshot-wide`, `jao-og`, `jao-phones`, `jao-phones-android`, `jao-screenshot-phone`, `jao-screenshot-wide`, `midnight-og`, `midnight-screenshot-phone`, `midnight-screenshot-wide`, `minesweeper-og`, `minesweeper-screenshot-phone`, `minesweeper-screenshot-wide`, `markdown-og`, `markdown-screenshot-phone`, `markdown-screenshot-wide`, `snake-og`, `snake-screenshot-phone`, `snake-screenshot-wide`, `og`, `privacy-og`, `privacy-screenshot-phone`, `privacy-screenshot-wide`, `resume-og`, `resume-phones`, `resume-phones-android`, `resume-print-a4`, `resume-print-head`, `resume-screenshot-phone`, `resume-screenshot-wide`, `review-avengers-doomsday`, `review-frasier`, `review-og`, `screenshot-phone`, `screenshot-wide`, `storyline-og`, `storyline-screenshot-phone`, `storyline-screenshot-wide`, `tip-og`, `video-og` — one picture each at its repo root and at john0ogletree.github.io/<repo>/<file>.
 - [john0ogletree/midnight](https://github.com/john0ogletree/midnight) — a daily countdown to midnight at john0ogletree.github.io/midnight.
 - [john0ogletree/minesweeper](https://github.com/john0ogletree/minesweeper) — a classic Minesweeper puzzle at john0ogletree.github.io/minesweeper.
 - [john0ogletree/privacy](https://github.com/john0ogletree/privacy) — the privacy policy at john0ogletree.github.io/privacy.
@@ -82,7 +83,7 @@ This repo has no submodules. The other sixty-three repos are separate. Each one 
 
 ## Updates sync
 
-`john0ogletree.github.io/updates` builds its page and RSS feed from the saved changes (commits) in all sixty-three repos.
+`john0ogletree.github.io/updates` builds its page and RSS feed from the saved changes (commits) in all sixty-seven repos.
 Each commit is one entry, newest first. Robot commits and merge commits are hidden.
 The `updates` repo runs the sync every 15 minutes. A new commit shows on the next run.
 No other repo has a workflow or a secret for it.

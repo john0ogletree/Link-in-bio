@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 16:05 ET
+
+- Add the Markdown Preview site at john0ogletree.github.io/markdown with its own repo and the tool: type Markdown on the left and see the formatted result on the right, with headings, bold and italic text, inline code, code blocks, bullet and numbered lists, quotes, divider lines, and http and https links only. Typed HTML shows as plain text. Add a Clear button, a draft saved in this browser only under `jao-markdown-draft`, and an offline copy named `markdown-v1`. Add `markdown.css`, the Markdown Preview icons, the share card and the phone and wide install screenshots, the Markdown Preview link card and three picture cards on the link page, a sitemap entry, and a privacy policy note. Add the new repos to the README and the picture check, update the repo and picture counts, update the footer date to January 1, 2027, and bump the page cache to `jao-page-v68`.
+
 ### 01:19 ET
 
 - Move the Tip share card to `tip-og/og-v2.png` and point the Tip page share links, the pictures page and the link page at the new address, so old copies with Chime stop showing. Bump the page caches to `jao-page-v67` and `media-page-v53`.
