@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2026-12-31
 
+### 22:20 ET
+
+- Add the 2048 site at john0ogletree.github.io/2048 with its own repo and the tile puzzle: arrow keys, WASD keys and touch controls to slide, a score, a 2048 win line, and a best score saved in this browser only under `jao-2048-best`. Add the 2048 icons, the `2048.css` page styles, the 2048 share card and phone and wide install screenshots, the 2048 link card and three picture cards on the link page, a sitemap entry, and a privacy policy note. Add the new repos to the README and the picture check, update the repo and picture counts, and bump the page cache to `jao-page-v65`.
+
 ### 18:30 ET
 
 - Add the Snake site at john0ogletree.github.io/snake with its own repo and the classic game: arrow keys and touch controls to steer, a score, and a best score saved in this browser only under `jao-snake-best`. Add the Snake icons, the `snake.css` page styles, the Snake share card and phone and wide install screenshots, the Snake link card and three picture cards on the link page, a sitemap entry, and a privacy policy note. Add the new repos to the README and the picture check, update the repo and picture counts, and bump the page cache to `jao-page-v64`.
