@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 23:58 ET
+
+- Combine the Storyline username fields into one. Rename the Footer field to Username, remove the per-icon handle fields and the Use a different handle for an icon box, and draw the one username in the post header, the footer and the studio bar. Remove the `.handle-fields` style, bump the saved copy to `storyline-v38`, and update the Storyline README.
+
 ### 23:33 ET
 
 - Add a post header to Storyline at the top of the 4:5 safe zone, above the small label and the words: three separate blocks for the date, the username (the handle in the footer), and the year progress with the day, a bar and the percent. The header draws on the canvas, so it shows in both previews and in both saved PNG files. Bump the saved copy to `storyline-v37` and update the Storyline README.
