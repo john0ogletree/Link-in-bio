@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-02
 
+### 01:43 ET
+
+- Load the Storyline script as `storyline.js?v=41` and fetch it with `no-cache` in the service worker, so a new deploy shows at once on a phone. Bump the saved copy to `storyline-v41` and update the Storyline README.
+
 ### 01:40 ET
 
 - Put all the Storyline post header fields in one horizontal row: the date and the username on the left, the day and the percent on the right. The row shrinks to fit and takes less height above the words. Bump the saved copy to `storyline-v40` and update the Storyline README.
