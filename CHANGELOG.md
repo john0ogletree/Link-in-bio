@@ -6,7 +6,7 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ### 23:33 ET
 
-- Add three separate divs to the Storyline post header above the post text in the preview: today's date, the username (the handle in the footer), and a year progress bar with the day and percent of the year. Add the post header styles to `storyline.css`, bump the saved copy to `storyline-v36`, and update the Storyline README and the style sheet README.
+- Add a post header to Storyline at the top of the 4:5 safe zone, above the small label and the words: three separate blocks for the date, the username (the handle in the footer), and the year progress with the day, a bar and the percent. The header draws on the canvas, so it shows in both previews and in both saved PNG files. Bump the saved copy to `storyline-v37` and update the Storyline README.
 
 ### 17:36 ET
 
