@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-02
 
+### 01:56 ET
+
+- Take the username out of the Storyline post header and add back the Footer field with per-icon handles for the footer. Add more Storyline icons: Cash App, Venmo, PayPal, Zelle, Ko-fi, Patreon, Substack, Spotify, Pinterest, Reddit, Discord, Telegram, WhatsApp and Email. Restore the `.handle-fields` style, bump the saved copy to `storyline-v42` and update the Storyline README.
+
 ### 01:43 ET
 
 - Load the Storyline script as `storyline.js?v=41` and fetch it with `no-cache` in the service worker, so a new deploy shows at once on a phone. Bump the saved copy to `storyline-v41` and update the Storyline README.
