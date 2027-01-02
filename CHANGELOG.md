@@ -4,6 +4,10 @@ Notable changes to jao.life. Dates and times are Eastern Time (Augusta, Georgia)
 
 ## 2027-01-01
 
+### 23:33 ET
+
+- Add three separate divs to the Storyline header: today's date, the username (the handle in the footer), and a year progress bar with the day and percent of the year. Add the header styles to `storyline.css`, bump the saved copy to `storyline-v35`, and update the Storyline README and the style sheet README.
+
 ### 17:36 ET
 
 - Add the shared search box from `search.embed.js` to every other site except the games: it filters the cards on Pictures and Icons, filters the change entries on Updates, and highlights matching words in the page text on Calculator, Origin Checker, Storyline, Midnight, Privacy Policy, Resume, Video, Tip, Markdown Preview, Notes Pad, and Flash Cards. Move the search box styles from `links.css` to `kernel.css`, update the `search` script and README, and bump the page cache on each site that keeps one.
